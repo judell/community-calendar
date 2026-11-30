@@ -1,18 +1,30 @@
 {
   "city": "lancaster",
-  "generated": "2026-11-29T07:00:19.151373",
+  "generated": "2026-11-30T07:44:09.555702",
   "build": {
-    "generated": "2026-11-29T07:00:19.151373",
-    "total_events": 1969,
-    "prev_total_events": 1986,
-    "delta": -17
+    "generated": "2026-11-30T07:44:09.555702",
+    "total_events": 2033,
+    "prev_total_events": 1969,
+    "delta": 64
   },
   "problems": [
     {
       "severity": 1,
       "kind": "broken_feed",
+      "title": "calvarychurch is serving empty, not ICS",
+      "detail": "was 18 events on 2026-11-29; broken since 2026-11-30",
+      "feed": "calvarychurch",
+      "repro": {
+        "display": "Calvary Church",
+        "source": "https://www.calvarychurch.org/events/?ical=1",
+        "command": "curl -sL -A 'Mozilla/5.0' 'https://www.calvarychurch.org/events/?ical=1' | grep -c 'BEGIN:VEVENT'"
+      }
+    },
+    {
+      "severity": 1,
+      "kind": "broken_feed",
       "title": "candyissweet is serving html, not ICS",
-      "detail": "no good build in recorded history; broken since 2026-09-01",
+      "detail": "no good build in recorded history; broken since 2026-09-02",
       "feed": "candyissweet",
       "repro": {
         "display": "Candy Is Sweet",
@@ -35,8 +47,20 @@
     {
       "severity": 1,
       "kind": "broken_feed",
+      "title": "grandviewwines is serving empty, not ICS",
+      "detail": "was 1 events on 2026-11-29; broken since 2026-11-30",
+      "feed": "grandviewwines",
+      "repro": {
+        "display": "Grandview Vineyard",
+        "source": "https://grandviewwines.com/events/?ical=1",
+        "command": "curl -sL -A 'Mozilla/5.0' 'https://grandviewwines.com/events/?ical=1' | grep -c 'BEGIN:VEVENT'"
+      }
+    },
+    {
+      "severity": 1,
+      "kind": "broken_feed",
       "title": "meetup_lancaster_photography_meetup_group is serving json, not ICS",
-      "detail": "no good build in recorded history; broken since 2026-09-01",
+      "detail": "no good build in recorded history; broken since 2026-09-02",
       "feed": "meetup_lancaster_photography_meetup_group",
       "repro": {
         "display": "Meetup: Lancaster Photography",
@@ -48,7 +72,7 @@
       "severity": 1,
       "kind": "broken_feed",
       "title": "meetup_lancaster_sierra_club is serving json, not ICS",
-      "detail": "no good build in recorded history; broken since 2026-09-01",
+      "detail": "no good build in recorded history; broken since 2026-09-02",
       "feed": "meetup_lancaster_sierra_club",
       "repro": {
         "display": "Meetup: Lancaster Sierra Club",
@@ -60,7 +84,7 @@
       "severity": 1,
       "kind": "broken_feed",
       "title": "meetup_lncphoto is serving json, not ICS",
-      "detail": "no good build in recorded history; broken since 2026-09-01",
+      "detail": "no good build in recorded history; broken since 2026-09-02",
       "feed": "meetup_lncphoto",
       "repro": {
         "display": "Meetup: Lancaster Nature & Culture Photography",
@@ -72,7 +96,7 @@
       "severity": 1,
       "kind": "broken_feed",
       "title": "meetup_meetup_group_phcrfejq is serving json, not ICS",
-      "detail": "no good build in recorded history; broken since 2026-09-01",
+      "detail": "no good build in recorded history; broken since 2026-09-02",
       "feed": "meetup_meetup_group_phcrfejq",
       "repro": {
         "display": "Meetup: Lancaster Social",
@@ -120,7 +144,7 @@
       "severity": 1,
       "kind": "broken_feed",
       "title": "visitlancastercity is serving html, not ICS",
-      "detail": "no good build in recorded history; broken since 2026-09-01",
+      "detail": "no good build in recorded history; broken since 2026-09-02",
       "feed": "visitlancastercity",
       "repro": {
         "display": "Visit Lancaster City",
@@ -131,85 +155,25 @@
     {
       "severity": 2,
       "kind": "newly_silent",
-      "title": "maxpreps_ephrata went silent (valid calendar, 0 events)",
-      "detail": "was 3 events on 2026-11-28",
-      "feed": "maxpreps_ephrata",
+      "title": "meetup_walking_tails went silent (valid calendar, 0 events)",
+      "detail": "was 1 events on 2026-11-29",
+      "feed": "meetup_walking_tails",
       "repro": {
-        "display": "Ephrata",
-        "source": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/pa/ephrata/ephrata-mountaineers/events/\" --name \"Ephrata\" --timezone America/New_York",
-        "command": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/pa/ephrata/ephrata-mountaineers/events/\" --name \"Ephrata\" --timezone America/New_York"
+        "display": "Meetup: Walking Tails",
+        "source": "https://www.meetup.com/walking-tails/events/ical/",
+        "command": "curl -sL -A 'Mozilla/5.0' 'https://www.meetup.com/walking-tails/events/ical/' | grep -c 'BEGIN:VEVENT'"
       }
     },
     {
       "severity": 2,
-      "kind": "newly_silent",
-      "title": "maxpreps_hempfield went silent (valid calendar, 0 events)",
-      "detail": "was 2 events on 2026-11-28",
-      "feed": "maxpreps_hempfield",
+      "kind": "drop",
+      "title": "saintjameslancaster: Events dropped 67% (15 \u2192 5)",
+      "detail": "2026-11-30",
+      "feed": "saintjameslancaster",
       "repro": {
-        "display": "Hempfield",
-        "source": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/pa/landisville/hempfield-black-knights/events/\" --name \"Hempfield\" --timezone America/New_York",
-        "command": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/pa/landisville/hempfield-black-knights/events/\" --name \"Hempfield\" --timezone America/New_York"
-      }
-    },
-    {
-      "severity": 2,
-      "kind": "newly_silent",
-      "title": "maxpreps_lampeter_strasburg went silent (valid calendar, 0 events)",
-      "detail": "was 1 events on 2026-11-27",
-      "feed": "maxpreps_lampeter_strasburg",
-      "repro": {
-        "display": "Lampeter-Strasburg",
-        "source": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/pa/lampeter/lampeter-strasburg-pioneers/events/\" --name \"Lampeter-Strasburg\" --timezone America/New_York",
-        "command": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/pa/lampeter/lampeter-strasburg-pioneers/events/\" --name \"Lampeter-Strasburg\" --timezone America/New_York"
-      }
-    },
-    {
-      "severity": 2,
-      "kind": "newly_silent",
-      "title": "maxpreps_lancaster_catholic went silent (valid calendar, 0 events)",
-      "detail": "was 1 events on 2026-11-28",
-      "feed": "maxpreps_lancaster_catholic",
-      "repro": {
-        "display": "Lancaster Catholic",
-        "source": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/pa/lancaster/lancaster-catholic-crusaders/events/\" --name \"Lancaster Catholic\" --timezone America/New_York",
-        "command": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/pa/lancaster/lancaster-catholic-crusaders/events/\" --name \"Lancaster Catholic\" --timezone America/New_York"
-      }
-    },
-    {
-      "severity": 2,
-      "kind": "newly_silent",
-      "title": "maxpreps_lancaster_mennonite went silent (valid calendar, 0 events)",
-      "detail": "was 1 events on 2026-11-28",
-      "feed": "maxpreps_lancaster_mennonite",
-      "repro": {
-        "display": "Lancaster Mennonite",
-        "source": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/pa/lancaster/lancaster-mennonite-blazers/events/\" --name \"Lancaster Mennonite\" --timezone America/New_York",
-        "command": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/pa/lancaster/lancaster-mennonite-blazers/events/\" --name \"Lancaster Mennonite\" --timezone America/New_York"
-      }
-    },
-    {
-      "severity": 2,
-      "kind": "newly_silent",
-      "title": "maxpreps_mccaskey went silent (valid calendar, 0 events)",
-      "detail": "was 4 events on 2026-11-28",
-      "feed": "maxpreps_mccaskey",
-      "repro": {
-        "display": "McCaskey",
-        "source": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/pa/lancaster/jp-mccaskey-red-tornado/events/\" --name \"McCaskey\" --timezone America/New_York",
-        "command": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/pa/lancaster/jp-mccaskey-red-tornado/events/\" --name \"McCaskey\" --timezone America/New_York"
-      }
-    },
-    {
-      "severity": 2,
-      "kind": "newly_silent",
-      "title": "maxpreps_warwick went silent (valid calendar, 0 events)",
-      "detail": "was 2 events on 2026-11-28",
-      "feed": "maxpreps_warwick",
-      "repro": {
-        "display": "Warwick",
-        "source": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/pa/lititz/warwick-warriors/events/\" --name \"Warwick\" --timezone America/New_York",
-        "command": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/pa/lititz/warwick-warriors/events/\" --name \"Warwick\" --timezone America/New_York"
+        "display": "Saint James Lancaster",
+        "source": "https://www.saintjameslancaster.org/events/?ical=1",
+        "command": "curl -sL -A 'Mozilla/5.0' 'https://www.saintjameslancaster.org/events/?ical=1' | grep -c 'BEGIN:VEVENT'"
       }
     },
     {
@@ -243,70 +207,10 @@
   ],
   "watching": [
     {
-      "feed": "maxpreps_conestoga_valley",
-      "was": 1,
-      "was_date": "2026-11-13",
-      "silent_since": "2026-11-14",
-      "content": "quiet",
-      "repro": {
-        "display": "Conestoga Valley",
-        "source": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/pa/lancaster/conestoga-valley-buckskins/events/\" --name \"Conestoga Valley\" --timezone America/New_York",
-        "command": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/pa/lancaster/conestoga-valley-buckskins/events/\" --name \"Conestoga Valley\" --timezone America/New_York"
-      }
-    },
-    {
-      "feed": "maxpreps_donegal",
-      "was": 1,
-      "was_date": "2026-10-30",
-      "silent_since": "2026-10-31",
-      "content": "quiet",
-      "repro": {
-        "display": "Donegal",
-        "source": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/pa/mt-joy/donegal-indians/events/\" --name \"Donegal\" --timezone America/New_York",
-        "command": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/pa/mt-joy/donegal-indians/events/\" --name \"Donegal\" --timezone America/New_York"
-      }
-    },
-    {
-      "feed": "maxpreps_elizabethtown",
-      "was": 1,
-      "was_date": "2026-11-10",
-      "silent_since": "2026-11-11",
-      "content": "quiet",
-      "repro": {
-        "display": "Elizabethtown",
-        "source": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/pa/elizabethtown/elizabethtown-bears/events/\" --name \"Elizabethtown\" --timezone America/New_York",
-        "command": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/pa/elizabethtown/elizabethtown-bears/events/\" --name \"Elizabethtown\" --timezone America/New_York"
-      }
-    },
-    {
-      "feed": "maxpreps_manheim_township",
-      "was": 1,
-      "was_date": "2026-11-05",
-      "silent_since": "2026-11-06",
-      "content": "quiet",
-      "repro": {
-        "display": "Manheim Township",
-        "source": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/pa/lancaster/manheim-township-blue-streaks/events/\" --name \"Manheim Township\" --timezone America/New_York",
-        "command": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/pa/lancaster/manheim-township-blue-streaks/events/\" --name \"Manheim Township\" --timezone America/New_York"
-      }
-    },
-    {
-      "feed": "maxpreps_penn_manor",
-      "was": 1,
-      "was_date": "2026-11-17",
-      "silent_since": "2026-11-18",
-      "content": "quiet",
-      "repro": {
-        "display": "Penn Manor",
-        "source": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/pa/millersville/penn-manor-comets/events/\" --name \"Penn Manor\" --timezone America/New_York",
-        "command": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/pa/millersville/penn-manor-comets/events/\" --name \"Penn Manor\" --timezone America/New_York"
-      }
-    },
-    {
       "feed": "meetup_cposc",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-01",
+      "silent_since": "2026-09-02",
       "content": "quiet",
       "repro": {
         "display": "Meetup: Central PA Open Source Conference",
@@ -330,7 +234,7 @@
       "feed": "meetup_gamelancaster",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-01",
+      "silent_since": "2026-09-02",
       "content": "quiet",
       "repro": {
         "display": "Meetup: GAME Lancaster",
@@ -342,7 +246,7 @@
       "feed": "meetup_lancaster_craft_club",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-01",
+      "silent_since": "2026-09-02",
       "content": "quiet",
       "repro": {
         "display": "Meetup: Lancaster Craft Club",
@@ -354,7 +258,7 @@
       "feed": "meetup_lancaster_guided_meditation_meetup_group_with_buddhist_nun",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-01",
+      "silent_since": "2026-09-02",
       "content": "quiet",
       "repro": {
         "display": "Meetup: Lancaster Guided Meditation",
@@ -378,7 +282,7 @@
       "feed": "meetup_levelupmeetup",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-01",
+      "silent_since": "2026-09-02",
       "content": "quiet",
       "repro": {
         "display": "Meetup: Level Up Lancaster",
@@ -390,7 +294,7 @@
       "feed": "meetup_womensfriendship60",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-01",
+      "silent_since": "2026-09-02",
       "content": "quiet",
       "repro": {
         "display": "Meetup: Women's Friendship 60+",
@@ -414,7 +318,7 @@
       "feed": "songkick_dispensing",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-01",
+      "silent_since": "2026-09-02",
       "content": "quiet",
       "repro": {
         "display": "Lancaster Dispensing Co.",
@@ -438,7 +342,7 @@
       "feed": "songkick_tellus360_temple",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-01",
+      "silent_since": "2026-09-02",
       "content": "quiet",
       "repro": {
         "display": "Tellus360 - The Temple",
@@ -450,7 +354,7 @@
       "feed": "songkick_village",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-01",
+      "silent_since": "2026-09-02",
       "content": "quiet",
       "repro": {
         "display": "The Village",
@@ -462,7 +366,7 @@
       "feed": "tm_penn_medicine_park",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-01",
+      "silent_since": "2026-09-02",
       "content": "quiet",
       "repro": {
         "display": "Penn Medicine Park",
@@ -485,10 +389,17 @@
   ],
   "silent_feeds": [
     {
+      "feed": "calvarychurch",
+      "was": 18,
+      "was_date": "2026-11-29",
+      "silent_since": "2026-11-30",
+      "content": "not_ics:empty"
+    },
+    {
       "feed": "candyissweet",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-01",
+      "silent_since": "2026-09-02",
       "content": "not_ics:html"
     },
     {
@@ -499,94 +410,17 @@
       "content": "not_ics:empty"
     },
     {
-      "feed": "maxpreps_conestoga_valley",
+      "feed": "grandviewwines",
       "was": 1,
-      "was_date": "2026-11-13",
-      "silent_since": "2026-11-14",
-      "content": "quiet"
-    },
-    {
-      "feed": "maxpreps_donegal",
-      "was": 1,
-      "was_date": "2026-10-30",
-      "silent_since": "2026-10-31",
-      "content": "quiet"
-    },
-    {
-      "feed": "maxpreps_elizabethtown",
-      "was": 1,
-      "was_date": "2026-11-10",
-      "silent_since": "2026-11-11",
-      "content": "quiet"
-    },
-    {
-      "feed": "maxpreps_ephrata",
-      "was": 3,
-      "was_date": "2026-11-28",
-      "silent_since": "2026-11-29",
-      "content": "quiet"
-    },
-    {
-      "feed": "maxpreps_hempfield",
-      "was": 2,
-      "was_date": "2026-11-28",
-      "silent_since": "2026-11-29",
-      "content": "quiet"
-    },
-    {
-      "feed": "maxpreps_lampeter_strasburg",
-      "was": 1,
-      "was_date": "2026-11-27",
-      "silent_since": "2026-11-28",
-      "content": "quiet"
-    },
-    {
-      "feed": "maxpreps_lancaster_catholic",
-      "was": 1,
-      "was_date": "2026-11-28",
-      "silent_since": "2026-11-29",
-      "content": "quiet"
-    },
-    {
-      "feed": "maxpreps_lancaster_mennonite",
-      "was": 1,
-      "was_date": "2026-11-28",
-      "silent_since": "2026-11-29",
-      "content": "quiet"
-    },
-    {
-      "feed": "maxpreps_manheim_township",
-      "was": 1,
-      "was_date": "2026-11-05",
-      "silent_since": "2026-11-06",
-      "content": "quiet"
-    },
-    {
-      "feed": "maxpreps_mccaskey",
-      "was": 4,
-      "was_date": "2026-11-28",
-      "silent_since": "2026-11-29",
-      "content": "quiet"
-    },
-    {
-      "feed": "maxpreps_penn_manor",
-      "was": 1,
-      "was_date": "2026-11-17",
-      "silent_since": "2026-11-18",
-      "content": "quiet"
-    },
-    {
-      "feed": "maxpreps_warwick",
-      "was": 2,
-      "was_date": "2026-11-28",
-      "silent_since": "2026-11-29",
-      "content": "quiet"
+      "was_date": "2026-11-29",
+      "silent_since": "2026-11-30",
+      "content": "not_ics:empty"
     },
     {
       "feed": "meetup_cposc",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-01",
+      "silent_since": "2026-09-02",
       "content": "quiet"
     },
     {
@@ -600,35 +434,35 @@
       "feed": "meetup_gamelancaster",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-01",
+      "silent_since": "2026-09-02",
       "content": "quiet"
     },
     {
       "feed": "meetup_lancaster_craft_club",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-01",
+      "silent_since": "2026-09-02",
       "content": "quiet"
     },
     {
       "feed": "meetup_lancaster_guided_meditation_meetup_group_with_buddhist_nun",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-01",
+      "silent_since": "2026-09-02",
       "content": "quiet"
     },
     {
       "feed": "meetup_lancaster_photography_meetup_group",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-01",
+      "silent_since": "2026-09-02",
       "content": "not_ics:json"
     },
     {
       "feed": "meetup_lancaster_sierra_club",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-01",
+      "silent_since": "2026-09-02",
       "content": "not_ics:json"
     },
     {
@@ -642,21 +476,21 @@
       "feed": "meetup_levelupmeetup",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-01",
+      "silent_since": "2026-09-02",
       "content": "quiet"
     },
     {
       "feed": "meetup_lncphoto",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-01",
+      "silent_since": "2026-09-02",
       "content": "not_ics:json"
     },
     {
       "feed": "meetup_meetup_group_phcrfejq",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-01",
+      "silent_since": "2026-09-02",
       "content": "not_ics:json"
     },
     {
@@ -667,10 +501,17 @@
       "content": "not_ics:json"
     },
     {
+      "feed": "meetup_walking_tails",
+      "was": 1,
+      "was_date": "2026-11-29",
+      "silent_since": "2026-11-30",
+      "content": "quiet"
+    },
+    {
       "feed": "meetup_womensfriendship60",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-01",
+      "silent_since": "2026-09-02",
       "content": "quiet"
     },
     {
@@ -691,7 +532,7 @@
       "feed": "songkick_dispensing",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-01",
+      "silent_since": "2026-09-02",
       "content": "quiet"
     },
     {
@@ -705,14 +546,14 @@
       "feed": "songkick_tellus360_temple",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-01",
+      "silent_since": "2026-09-02",
       "content": "quiet"
     },
     {
       "feed": "songkick_village",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-01",
+      "silent_since": "2026-09-02",
       "content": "quiet"
     },
     {
@@ -726,7 +567,7 @@
       "feed": "tm_penn_medicine_park",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-01",
+      "silent_since": "2026-09-02",
       "content": "quiet"
     },
     {
@@ -740,7 +581,7 @@
       "feed": "visitlancastercity",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-01",
+      "silent_since": "2026-09-02",
       "content": "not_ics:html"
     }
   ],
@@ -775,22 +616,6 @@
     }
   ],
   "recent_anomalies": [
-    {
-      "type": "zero_events",
-      "message": "Feed returned 0 events (was 1)",
-      "severity": "info",
-      "date": "2026-11-22",
-      "city": "lancaster",
-      "feed": "maxpreps_warwick"
-    },
-    {
-      "type": "zero_events",
-      "message": "Feed returned 0 events (was 1)",
-      "severity": "info",
-      "date": "2026-11-22",
-      "city": "lancaster",
-      "feed": "meetup_walking_tails"
-    },
     {
       "type": "zero_events",
       "message": "Feed returned 0 events (was 26)",
@@ -878,6 +703,38 @@
       "date": "2026-11-29",
       "city": "lancaster",
       "feed": "mickeysblackbox"
+    },
+    {
+      "type": "zero_events",
+      "message": "Feed returned 0 events (was 18)",
+      "severity": "info",
+      "date": "2026-11-30",
+      "city": "lancaster",
+      "feed": "calvarychurch"
+    },
+    {
+      "type": "zero_events",
+      "message": "Feed returned 0 events (was 1)",
+      "severity": "info",
+      "date": "2026-11-30",
+      "city": "lancaster",
+      "feed": "grandviewwines"
+    },
+    {
+      "type": "zero_events",
+      "message": "Feed returned 0 events (was 1)",
+      "severity": "info",
+      "date": "2026-11-30",
+      "city": "lancaster",
+      "feed": "meetup_walking_tails"
+    },
+    {
+      "type": "significant_drop",
+      "message": "Events dropped 67% (15 \u2192 5)",
+      "severity": "medium",
+      "date": "2026-11-30",
+      "city": "lancaster",
+      "feed": "saintjameslancaster"
     }
   ],
   "detail": {
@@ -887,10 +744,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 30
-          },
           {
             "date": "2026-11-01",
             "count": 30
@@ -1006,6 +859,10 @@
           {
             "date": "2026-11-29",
             "count": 30
+          },
+          {
+            "date": "2026-11-30",
+            "count": 30
           }
         ]
       },
@@ -1014,10 +871,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 27
-          },
           {
             "date": "2026-11-01",
             "count": 27
@@ -1133,6 +986,10 @@
           {
             "date": "2026-11-29",
             "count": 19
+          },
+          {
+            "date": "2026-11-30",
+            "count": 19
           }
         ]
       },
@@ -1141,10 +998,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 14
-          },
           {
             "date": "2026-11-01",
             "count": 14
@@ -1260,18 +1113,18 @@
           {
             "date": "2026-11-29",
             "count": 9
+          },
+          {
+            "date": "2026-11-30",
+            "count": 9
           }
         ]
       },
       "calvarychurch": {
-        "count": 18,
+        "count": 0,
         "error": null,
-        "content": null,
+        "content": "not_ics:empty",
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 0
-          },
           {
             "date": "2026-11-01",
             "count": 30
@@ -1387,6 +1240,10 @@
           {
             "date": "2026-11-29",
             "count": 18
+          },
+          {
+            "date": "2026-11-30",
+            "count": 0
           }
         ]
       },
@@ -1395,10 +1252,6 @@
         "error": null,
         "content": "not_ics:html",
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 0
-          },
           {
             "date": "2026-11-01",
             "count": 0
@@ -1514,6 +1367,10 @@
           {
             "date": "2026-11-29",
             "count": 0
+          },
+          {
+            "date": "2026-11-30",
+            "count": 0
           }
         ]
       },
@@ -1522,10 +1379,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 30
-          },
           {
             "date": "2026-11-01",
             "count": 30
@@ -1641,6 +1494,10 @@
           {
             "date": "2026-11-29",
             "count": 15
+          },
+          {
+            "date": "2026-11-30",
+            "count": 15
           }
         ]
       },
@@ -1649,10 +1506,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 53
-          },
           {
             "date": "2026-11-01",
             "count": 53
@@ -1768,6 +1621,10 @@
           {
             "date": "2026-11-29",
             "count": 26
+          },
+          {
+            "date": "2026-11-30",
+            "count": 26
           }
         ]
       },
@@ -1776,10 +1633,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 235
-          },
           {
             "date": "2026-11-01",
             "count": 234
@@ -1895,6 +1748,10 @@
           {
             "date": "2026-11-29",
             "count": 215
+          },
+          {
+            "date": "2026-11-30",
+            "count": 215
           }
         ]
       },
@@ -1903,10 +1760,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 13
-          },
           {
             "date": "2026-11-01",
             "count": 12
@@ -2021,6 +1874,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 7
+          },
+          {
+            "date": "2026-11-30",
             "count": 7
           }
         ]
@@ -2031,10 +1888,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 4
-          },
-          {
             "date": "2026-11-01",
             "count": 4
           },
@@ -2149,6 +2002,10 @@
           {
             "date": "2026-11-29",
             "count": 3
+          },
+          {
+            "date": "2026-11-30",
+            "count": 3
           }
         ]
       },
@@ -2157,10 +2014,6 @@
         "error": null,
         "content": "not_ics:empty",
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 0
-          },
           {
             "date": "2026-11-01",
             "count": 10
@@ -2276,6 +2129,10 @@
           {
             "date": "2026-11-29",
             "count": 0
+          },
+          {
+            "date": "2026-11-30",
+            "count": 0
           }
         ]
       },
@@ -2284,10 +2141,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 7
-          },
           {
             "date": "2026-11-01",
             "count": 6
@@ -2403,6 +2256,10 @@
           {
             "date": "2026-11-29",
             "count": 1
+          },
+          {
+            "date": "2026-11-30",
+            "count": 1
           }
         ]
       },
@@ -2411,10 +2268,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 0
-          },
           {
             "date": "2026-11-01",
             "count": 83
@@ -2530,6 +2383,10 @@
           {
             "date": "2026-11-29",
             "count": 67
+          },
+          {
+            "date": "2026-11-30",
+            "count": 67
           }
         ]
       },
@@ -2538,10 +2395,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 30
-          },
           {
             "date": "2026-11-01",
             "count": 30
@@ -2657,18 +2510,18 @@
           {
             "date": "2026-11-29",
             "count": 29
+          },
+          {
+            "date": "2026-11-30",
+            "count": 29
           }
         ]
       },
       "grandviewwines": {
-        "count": 1,
+        "count": 0,
         "error": null,
-        "content": null,
+        "content": "not_ics:empty",
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 1
-          },
           {
             "date": "2026-11-01",
             "count": 18
@@ -2784,6 +2637,10 @@
           {
             "date": "2026-11-29",
             "count": 1
+          },
+          {
+            "date": "2026-11-30",
+            "count": 0
           }
         ]
       },
@@ -2792,10 +2649,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 5
-          },
           {
             "date": "2026-11-01",
             "count": 5
@@ -2911,18 +2764,18 @@
           {
             "date": "2026-11-29",
             "count": 5
+          },
+          {
+            "date": "2026-11-30",
+            "count": 5
           }
         ]
       },
       "lancaster_libraries": {
-        "count": 1306,
+        "count": 1322,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 1397
-          },
           {
             "date": "2026-11-01",
             "count": 1400
@@ -3038,6 +2891,10 @@
           {
             "date": "2026-11-29",
             "count": 1306
+          },
+          {
+            "date": "2026-11-30",
+            "count": 1322
           }
         ]
       },
@@ -3046,10 +2903,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 3
-          },
           {
             "date": "2026-11-01",
             "count": 3
@@ -3165,18 +3018,18 @@
           {
             "date": "2026-11-29",
             "count": 6
+          },
+          {
+            "date": "2026-11-30",
+            "count": 6
           }
         ]
       },
       "lancasterpa": {
-        "count": 14,
+        "count": 13,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 21
-          },
           {
             "date": "2026-11-01",
             "count": 23
@@ -3292,6 +3145,10 @@
           {
             "date": "2026-11-29",
             "count": 14
+          },
+          {
+            "date": "2026-11-30",
+            "count": 13
           }
         ]
       },
@@ -3300,10 +3157,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 30
-          },
           {
             "date": "2026-11-01",
             "count": 30
@@ -3418,6 +3271,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 30
+          },
+          {
+            "date": "2026-11-30",
             "count": 30
           }
         ]
@@ -3428,10 +3285,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 1
-          },
-          {
             "date": "2026-11-01",
             "count": 1
           },
@@ -3545,6 +3398,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 1
+          },
+          {
+            "date": "2026-11-30",
             "count": 1
           }
         ]
@@ -3649,18 +3506,18 @@
           {
             "date": "2026-11-29",
             "count": 1
+          },
+          {
+            "date": "2026-11-30",
+            "count": 1
           }
         ]
       },
       "maxpreps_conestoga_valley": {
-        "count": 0,
+        "count": 12,
         "error": null,
-        "content": "quiet",
+        "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 2
-          },
           {
             "date": "2026-11-01",
             "count": 0
@@ -3776,18 +3633,18 @@
           {
             "date": "2026-11-29",
             "count": 0
+          },
+          {
+            "date": "2026-11-30",
+            "count": 12
           }
         ]
       },
       "maxpreps_donegal": {
-        "count": 0,
+        "count": 5,
         "error": null,
-        "content": "quiet",
+        "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 0
-          },
           {
             "date": "2026-11-01",
             "count": 0
@@ -3903,18 +3760,18 @@
           {
             "date": "2026-11-29",
             "count": 0
+          },
+          {
+            "date": "2026-11-30",
+            "count": 5
           }
         ]
       },
       "maxpreps_elizabethtown": {
-        "count": 0,
+        "count": 5,
         "error": null,
-        "content": "quiet",
+        "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 1
-          },
           {
             "date": "2026-11-01",
             "count": 0
@@ -4030,18 +3887,18 @@
           {
             "date": "2026-11-29",
             "count": 0
+          },
+          {
+            "date": "2026-11-30",
+            "count": 5
           }
         ]
       },
       "maxpreps_ephrata": {
-        "count": 0,
+        "count": 4,
         "error": null,
-        "content": "quiet",
+        "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 0
-          },
           {
             "date": "2026-11-01",
             "count": 0
@@ -4157,18 +4014,18 @@
           {
             "date": "2026-11-29",
             "count": 0
+          },
+          {
+            "date": "2026-11-30",
+            "count": 4
           }
         ]
       },
       "maxpreps_hempfield": {
-        "count": 0,
+        "count": 10,
         "error": null,
-        "content": "quiet",
+        "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 4
-          },
           {
             "date": "2026-11-01",
             "count": 0
@@ -4284,18 +4141,18 @@
           {
             "date": "2026-11-29",
             "count": 0
+          },
+          {
+            "date": "2026-11-30",
+            "count": 10
           }
         ]
       },
       "maxpreps_lampeter_strasburg": {
-        "count": 0,
+        "count": 7,
         "error": null,
-        "content": "quiet",
+        "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 1
-          },
           {
             "date": "2026-11-01",
             "count": 0
@@ -4411,18 +4268,18 @@
           {
             "date": "2026-11-29",
             "count": 0
+          },
+          {
+            "date": "2026-11-30",
+            "count": 7
           }
         ]
       },
       "maxpreps_lancaster_catholic": {
-        "count": 0,
+        "count": 4,
         "error": null,
-        "content": "quiet",
+        "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 2
-          },
           {
             "date": "2026-11-01",
             "count": 0
@@ -4538,18 +4395,18 @@
           {
             "date": "2026-11-29",
             "count": 0
+          },
+          {
+            "date": "2026-11-30",
+            "count": 4
           }
         ]
       },
       "maxpreps_lancaster_mennonite": {
-        "count": 0,
+        "count": 6,
         "error": null,
-        "content": "quiet",
+        "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 0
-          },
           {
             "date": "2026-11-01",
             "count": 0
@@ -4665,18 +4522,18 @@
           {
             "date": "2026-11-29",
             "count": 0
+          },
+          {
+            "date": "2026-11-30",
+            "count": 6
           }
         ]
       },
       "maxpreps_manheim_township": {
-        "count": 0,
+        "count": 11,
         "error": null,
-        "content": "quiet",
+        "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 3
-          },
           {
             "date": "2026-11-01",
             "count": 0
@@ -4792,18 +4649,18 @@
           {
             "date": "2026-11-29",
             "count": 0
+          },
+          {
+            "date": "2026-11-30",
+            "count": 11
           }
         ]
       },
       "maxpreps_mccaskey": {
-        "count": 0,
+        "count": 6,
         "error": null,
-        "content": "quiet",
+        "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 0
-          },
           {
             "date": "2026-11-01",
             "count": 0
@@ -4919,18 +4776,18 @@
           {
             "date": "2026-11-29",
             "count": 0
+          },
+          {
+            "date": "2026-11-30",
+            "count": 6
           }
         ]
       },
       "maxpreps_penn_manor": {
-        "count": 0,
+        "count": 7,
         "error": null,
-        "content": "quiet",
+        "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 1
-          },
           {
             "date": "2026-11-01",
             "count": 0
@@ -5046,18 +4903,18 @@
           {
             "date": "2026-11-29",
             "count": 0
+          },
+          {
+            "date": "2026-11-30",
+            "count": 7
           }
         ]
       },
       "maxpreps_warwick": {
-        "count": 0,
+        "count": 3,
         "error": null,
-        "content": "quiet",
+        "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 2
-          },
           {
             "date": "2026-11-01",
             "count": 0
@@ -5173,6 +5030,10 @@
           {
             "date": "2026-11-29",
             "count": 0
+          },
+          {
+            "date": "2026-11-30",
+            "count": 3
           }
         ]
       },
@@ -5182,10 +5043,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 10
-          },
-          {
             "date": "2026-11-01",
             "count": 10
           },
@@ -5299,6 +5156,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 10
+          },
+          {
+            "date": "2026-11-30",
             "count": 10
           }
         ]
@@ -5309,10 +5170,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 10
-          },
-          {
             "date": "2026-11-01",
             "count": 10
           },
@@ -5426,6 +5283,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 10
+          },
+          {
+            "date": "2026-11-30",
             "count": 10
           }
         ]
@@ -5436,10 +5297,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 10
-          },
-          {
             "date": "2026-11-01",
             "count": 10
           },
@@ -5553,6 +5410,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 10
+          },
+          {
+            "date": "2026-11-30",
             "count": 10
           }
         ]
@@ -5563,10 +5424,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 0
-          },
-          {
             "date": "2026-11-01",
             "count": 0
           },
@@ -5680,6 +5537,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 0
+          },
+          {
+            "date": "2026-11-30",
             "count": 0
           }
         ]
@@ -5690,10 +5551,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 0
-          },
-          {
             "date": "2026-11-01",
             "count": 0
           },
@@ -5807,6 +5664,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 0
+          },
+          {
+            "date": "2026-11-30",
             "count": 0
           }
         ]
@@ -5817,10 +5678,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 0
-          },
-          {
             "date": "2026-11-01",
             "count": 0
           },
@@ -5934,6 +5791,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 0
+          },
+          {
+            "date": "2026-11-30",
             "count": 0
           }
         ]
@@ -5944,10 +5805,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 10
-          },
-          {
             "date": "2026-11-01",
             "count": 9
           },
@@ -6061,6 +5918,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 10
+          },
+          {
+            "date": "2026-11-30",
             "count": 10
           }
         ]
@@ -6071,10 +5932,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 0
-          },
-          {
             "date": "2026-11-01",
             "count": 0
           },
@@ -6188,6 +6045,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 0
+          },
+          {
+            "date": "2026-11-30",
             "count": 0
           }
         ]
@@ -6198,10 +6059,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 4
-          },
-          {
             "date": "2026-11-01",
             "count": 4
           },
@@ -6315,6 +6172,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 3
+          },
+          {
+            "date": "2026-11-30",
             "count": 3
           }
         ]
@@ -6325,10 +6186,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 10
-          },
-          {
             "date": "2026-11-01",
             "count": 10
           },
@@ -6442,6 +6299,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 10
+          },
+          {
+            "date": "2026-11-30",
             "count": 10
           }
         ]
@@ -6452,10 +6313,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 0
-          },
-          {
             "date": "2026-11-01",
             "count": 0
           },
@@ -6569,6 +6426,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 0
+          },
+          {
+            "date": "2026-11-30",
             "count": 0
           }
         ]
@@ -6579,10 +6440,6 @@
         "content": "not_ics:json",
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 0
-          },
-          {
             "date": "2026-11-01",
             "count": 0
           },
@@ -6696,6 +6553,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 0
+          },
+          {
+            "date": "2026-11-30",
             "count": 0
           }
         ]
@@ -6706,10 +6567,6 @@
         "content": "not_ics:json",
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 0
-          },
-          {
             "date": "2026-11-01",
             "count": 0
           },
@@ -6823,6 +6680,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 0
+          },
+          {
+            "date": "2026-11-30",
             "count": 0
           }
         ]
@@ -6833,10 +6694,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 0
-          },
-          {
             "date": "2026-11-01",
             "count": 0
           },
@@ -6950,6 +6807,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 0
+          },
+          {
+            "date": "2026-11-30",
             "count": 0
           }
         ]
@@ -6960,10 +6821,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 2
-          },
-          {
             "date": "2026-11-01",
             "count": 2
           },
@@ -7077,6 +6934,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 1
+          },
+          {
+            "date": "2026-11-30",
             "count": 1
           }
         ]
@@ -7087,10 +6948,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 0
-          },
-          {
             "date": "2026-11-01",
             "count": 0
           },
@@ -7204,6 +7061,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 0
+          },
+          {
+            "date": "2026-11-30",
             "count": 0
           }
         ]
@@ -7214,10 +7075,6 @@
         "content": "not_ics:json",
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 0
-          },
-          {
             "date": "2026-11-01",
             "count": 0
           },
@@ -7331,6 +7188,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 0
+          },
+          {
+            "date": "2026-11-30",
             "count": 0
           }
         ]
@@ -7341,10 +7202,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 10
-          },
-          {
             "date": "2026-11-01",
             "count": 10
           },
@@ -7458,6 +7315,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 10
+          },
+          {
+            "date": "2026-11-30",
             "count": 10
           }
         ]
@@ -7468,10 +7329,6 @@
         "content": "not_ics:json",
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 0
-          },
-          {
             "date": "2026-11-01",
             "count": 0
           },
@@ -7585,6 +7442,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 0
+          },
+          {
+            "date": "2026-11-30",
             "count": 0
           }
         ]
@@ -7595,10 +7456,6 @@
         "content": "not_ics:json",
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 0
-          },
-          {
             "date": "2026-11-01",
             "count": 0
           },
@@ -7712,6 +7569,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 0
+          },
+          {
+            "date": "2026-11-30",
             "count": 0
           }
         ]
@@ -7722,10 +7583,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 10
-          },
-          {
             "date": "2026-11-01",
             "count": 10
           },
@@ -7839,6 +7696,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 10
+          },
+          {
+            "date": "2026-11-30",
             "count": 10
           }
         ]
@@ -7849,10 +7710,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 5
-          },
-          {
             "date": "2026-11-01",
             "count": 5
           },
@@ -7966,6 +7823,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 4
+          },
+          {
+            "date": "2026-11-30",
             "count": 4
           }
         ]
@@ -7976,10 +7837,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 10
-          },
-          {
             "date": "2026-11-01",
             "count": 10
           },
@@ -8093,19 +7950,19 @@
           },
           {
             "date": "2026-11-29",
+            "count": 10
+          },
+          {
+            "date": "2026-11-30",
             "count": 10
           }
         ]
       },
       "meetup_walking_tails": {
-        "count": 1,
+        "count": 0,
         "error": null,
-        "content": null,
+        "content": "quiet",
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 1
-          },
           {
             "date": "2026-11-01",
             "count": 1
@@ -8221,6 +8078,10 @@
           {
             "date": "2026-11-29",
             "count": 1
+          },
+          {
+            "date": "2026-11-30",
+            "count": 0
           }
         ]
       },
@@ -8230,10 +8091,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 0
-          },
-          {
             "date": "2026-11-01",
             "count": 0
           },
@@ -8347,6 +8204,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 0
+          },
+          {
+            "date": "2026-11-30",
             "count": 0
           }
         ]
@@ -8357,10 +8218,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 0
-          },
-          {
             "date": "2026-11-01",
             "count": 0
           },
@@ -8475,6 +8332,10 @@
           {
             "date": "2026-11-29",
             "count": 0
+          },
+          {
+            "date": "2026-11-30",
+            "count": 0
           }
         ]
       },
@@ -8483,10 +8344,6 @@
         "error": null,
         "content": "not_ics:empty",
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 1
-          },
           {
             "date": "2026-11-01",
             "count": 12
@@ -8602,6 +8459,10 @@
           {
             "date": "2026-11-29",
             "count": 0
+          },
+          {
+            "date": "2026-11-30",
+            "count": 0
           }
         ]
       },
@@ -8610,10 +8471,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 61
-          },
           {
             "date": "2026-11-01",
             "count": 53
@@ -8729,6 +8586,10 @@
           {
             "date": "2026-11-29",
             "count": 19
+          },
+          {
+            "date": "2026-11-30",
+            "count": 19
           }
         ]
       },
@@ -8737,10 +8598,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 27
-          },
           {
             "date": "2026-11-01",
             "count": 27
@@ -8856,6 +8713,10 @@
           {
             "date": "2026-11-29",
             "count": 26
+          },
+          {
+            "date": "2026-11-30",
+            "count": 26
           }
         ]
       },
@@ -8864,10 +8725,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 72
-          },
           {
             "date": "2026-11-01",
             "count": 72
@@ -8983,6 +8840,10 @@
           {
             "date": "2026-11-29",
             "count": 62
+          },
+          {
+            "date": "2026-11-30",
+            "count": 62
           }
         ]
       },
@@ -8991,10 +8852,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 30
-          },
           {
             "date": "2026-11-01",
             "count": 30
@@ -9110,18 +8967,18 @@
           {
             "date": "2026-11-29",
             "count": 30
+          },
+          {
+            "date": "2026-11-30",
+            "count": 30
           }
         ]
       },
       "saintjameslancaster": {
-        "count": 15,
+        "count": 5,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 1
-          },
           {
             "date": "2026-11-01",
             "count": 30
@@ -9237,6 +9094,10 @@
           {
             "date": "2026-11-29",
             "count": 15
+          },
+          {
+            "date": "2026-11-30",
+            "count": 5
           }
         ]
       },
@@ -9245,10 +9106,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 3
-          },
           {
             "date": "2026-11-01",
             "count": 29
@@ -9364,6 +9221,10 @@
           {
             "date": "2026-11-29",
             "count": 1
+          },
+          {
+            "date": "2026-11-30",
+            "count": 1
           }
         ]
       },
@@ -9372,10 +9233,6 @@
         "error": null,
         "content": "quiet",
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 0
-          },
           {
             "date": "2026-11-01",
             "count": 0
@@ -9490,6 +9347,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 0
+          },
+          {
+            "date": "2026-11-30",
             "count": 0
           }
         ]
@@ -9500,10 +9361,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 1
-          },
-          {
             "date": "2026-11-01",
             "count": 1
           },
@@ -9617,6 +9474,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 1
+          },
+          {
+            "date": "2026-11-30",
             "count": 1
           }
         ]
@@ -9627,10 +9488,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 5
-          },
-          {
             "date": "2026-11-01",
             "count": 5
           },
@@ -9744,6 +9601,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 5
+          },
+          {
+            "date": "2026-11-30",
             "count": 5
           }
         ]
@@ -9754,10 +9615,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 5
-          },
-          {
             "date": "2026-11-01",
             "count": 5
           },
@@ -9871,6 +9728,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 0
+          },
+          {
+            "date": "2026-11-30",
             "count": 0
           }
         ]
@@ -9881,10 +9742,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 0
-          },
-          {
             "date": "2026-11-01",
             "count": 0
           },
@@ -9998,6 +9855,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 0
+          },
+          {
+            "date": "2026-11-30",
             "count": 0
           }
         ]
@@ -10008,10 +9869,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 0
-          },
-          {
             "date": "2026-11-01",
             "count": 0
           },
@@ -10125,19 +9982,19 @@
           },
           {
             "date": "2026-11-29",
+            "count": 0
+          },
+          {
+            "date": "2026-11-30",
             "count": 0
           }
         ]
       },
       "southern_market": {
-        "count": 17,
+        "count": 16,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 12
-          },
           {
             "date": "2026-11-01",
             "count": 12
@@ -10253,6 +10110,10 @@
           {
             "date": "2026-11-29",
             "count": 17
+          },
+          {
+            "date": "2026-11-30",
+            "count": 16
           }
         ]
       },
@@ -10262,10 +10123,6 @@
         "content": "not_ics:html",
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 0
-          },
-          {
             "date": "2026-11-01",
             "count": 0
           },
@@ -10379,6 +10236,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 0
+          },
+          {
+            "date": "2026-11-30",
             "count": 0
           }
         ]
@@ -10389,10 +10250,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 2
-          },
-          {
             "date": "2026-11-01",
             "count": 2
           },
@@ -10507,18 +10364,18 @@
           {
             "date": "2026-11-29",
             "count": 2
+          },
+          {
+            "date": "2026-11-30",
+            "count": 2
           }
         ]
       },
       "tm_fulton": {
-        "count": 45,
+        "count": 43,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 55
-          },
           {
             "date": "2026-11-01",
             "count": 55
@@ -10634,6 +10491,10 @@
           {
             "date": "2026-11-29",
             "count": 45
+          },
+          {
+            "date": "2026-11-30",
+            "count": 43
           }
         ]
       },
@@ -10642,10 +10503,6 @@
         "error": null,
         "content": "quiet",
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 0
-          },
           {
             "date": "2026-11-01",
             "count": 0
@@ -10760,6 +10617,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 0
+          },
+          {
+            "date": "2026-11-30",
             "count": 0
           }
         ]
@@ -10770,10 +10631,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 5
-          },
-          {
             "date": "2026-11-01",
             "count": 5
           },
@@ -10887,6 +10744,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 3
+          },
+          {
+            "date": "2026-11-30",
             "count": 3
           }
         ]
@@ -10897,10 +10758,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 2
-          },
-          {
             "date": "2026-11-01",
             "count": 2
           },
@@ -11014,6 +10871,10 @@
           },
           {
             "date": "2026-11-29",
+            "count": 0
+          },
+          {
+            "date": "2026-11-30",
             "count": 0
           }
         ]
@@ -11024,10 +10885,6 @@
         "content": "not_ics:html",
         "history": [
           {
-            "date": "2026-10-31",
-            "count": 0
-          },
-          {
             "date": "2026-11-01",
             "count": 0
           },
@@ -11142,6 +10999,10 @@
           {
             "date": "2026-11-29",
             "count": 0
+          },
+          {
+            "date": "2026-11-30",
+            "count": 0
           }
         ]
       },
@@ -11150,10 +11011,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-10-31",
-            "count": 30
-          },
           {
             "date": "2026-11-01",
             "count": 30
@@ -11269,14 +11126,18 @@
           {
             "date": "2026-11-29",
             "count": 30
+          },
+          {
+            "date": "2026-11-30",
+            "count": 30
           }
         ]
       }
     },
     "url_quality": {
-      "total_with_url": 1926,
-      "total_events": 1969,
-      "unique_urls": 1682,
+      "total_with_url": 1990,
+      "total_events": 2033,
+      "unique_urls": 1746,
       "generic_count": 240,
       "generic_domains": [
         {
@@ -11295,8 +11156,8 @@
       "source_specificity": [
         {
           "source": "Lancaster Libraries",
-          "events": 1217,
-          "unique_urls": 1217,
+          "events": 1230,
+          "unique_urls": 1230,
           "specificity_pct": 100
         },
         {
@@ -11337,8 +11198,8 @@
         },
         {
           "source": "Fulton Opera House",
-          "events": 28,
-          "unique_urls": 28,
+          "events": 27,
+          "unique_urls": 27,
           "specificity_pct": 100
         },
         {
@@ -11367,8 +11228,8 @@
         },
         {
           "source": "Southern Market Lancaster",
-          "events": 17,
-          "unique_urls": 17,
+          "events": 16,
+          "unique_urls": 16,
           "specificity_pct": 100
         },
         {
@@ -11379,8 +11240,8 @@
         },
         {
           "source": "Discover Lancaster",
-          "events": 14,
-          "unique_urls": 14,
+          "events": 13,
+          "unique_urls": 13,
           "specificity_pct": 100
         }
       ]
@@ -11391,28 +11252,15 @@
       "tzids": [
         {
           "tzid": "America/New_York",
-          "count": 1905,
-          "files": 34,
+          "count": 1969,
+          "files": 44,
           "matches_city": true,
           "sample_files": [
             "amtshows.ics",
             "apostlesucc.ics",
             "bird_in_hand.ics",
-            "calvarychurch.ics",
-            "cityoflancasterpa.ics"
-          ]
-        },
-        {
-          "tzid": "(bare \u2014 assumes city tz)",
-          "count": 130,
-          "files": 33,
-          "matches_city": false,
-          "sample_files": [
-            "amtshows.ics",
-            "apostlesucc.ics",
-            "bird_in_hand.ics",
-            "calvarychurch.ics",
-            "cityoflancasterpa.ics"
+            "cityoflancasterpa.ics",
+            "civicplus_co_43.ics"
           ]
         },
         {
@@ -11425,6 +11273,19 @@
             "lancaster_art_vault.ics",
             "mobilize_lancaster_county_dems.ics",
             "southern_market.ics"
+          ]
+        },
+        {
+          "tzid": "(bare \u2014 assumes city tz)",
+          "count": 121,
+          "files": 30,
+          "matches_city": false,
+          "sample_files": [
+            "amtshows.ics",
+            "apostlesucc.ics",
+            "bird_in_hand.ics",
+            "cityoflancasterpa.ics",
+            "civicplus_co_43.ics"
           ]
         },
         {
@@ -11502,15 +11363,15 @@
     "categories": [
       {
         "category": "Family / Kids",
-        "count": 501
+        "count": 503
       },
       {
         "category": "Government / Civic",
-        "count": 291
+        "count": 293
       },
       {
         "category": "Community / Social",
-        "count": 235
+        "count": 241
       },
       {
         "category": "Games / Trivia",
@@ -11518,11 +11379,15 @@
       },
       {
         "category": "Books / Literature / Poetry",
-        "count": 150
+        "count": 153
+      },
+      {
+        "category": "Sports / Fitness",
+        "count": 127
       },
       {
         "category": "Craft / Maker",
-        "count": 125
+        "count": 122
       },
       {
         "category": "Education / Workshops",
@@ -11531,10 +11396,6 @@
       {
         "category": "Schools / K-12",
         "count": 69
-      },
-      {
-        "category": "Sports / Fitness",
-        "count": 51
       },
       {
         "category": "Music / Concerts",
@@ -11550,34 +11411,30 @@
       },
       {
         "category": "Arts / Culture",
-        "count": 39
+        "count": 37
       },
       {
         "category": "Health / Wellness",
         "count": 34
       },
       {
-        "category": "Religion / Spirituality",
-        "count": 30
-      },
-      {
         "category": "Food / Drink",
         "count": 20
+      },
+      {
+        "category": "Religion / Spirituality",
+        "count": 18
       },
       {
         "category": "History / Heritage",
         "count": 9
       },
       {
-        "category": "Nature / Outdoors / Recreation",
-        "count": 8
-      },
-      {
         "category": "Film / Cinema",
         "count": 8
       },
       {
-        "category": "(uncategorized)",
+        "category": "Nature / Outdoors / Recreation",
         "count": 6
       },
       {
@@ -11590,8 +11447,8 @@
       }
     ],
     "images": {
-      "total": 1969,
-      "with_image": 175,
+      "total": 2033,
+      "with_image": 165,
       "by_source": [
         {
           "source": "American Music Theatre",
@@ -11620,13 +11477,8 @@
         },
         {
           "source": "Discover Lancaster",
-          "total": 14,
-          "with_image": 14
-        },
-        {
-          "source": "Saint James Lancaster",
           "total": 13,
-          "with_image": 12
+          "with_image": 13
         },
         {
           "source": "Church of the Apostles UCC",
@@ -11642,6 +11494,11 @@
           "source": "Lancaster Bird Club",
           "total": 5,
           "with_image": 5
+        },
+        {
+          "source": "Saint James Lancaster",
+          "total": 3,
+          "with_image": 3
         },
         {
           "source": "North Museum",
