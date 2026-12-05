@@ -1,11 +1,11 @@
 {
   "city": "santarosa",
-  "generated": "2026-12-04T01:05:56.184261",
+  "generated": "2026-12-05T07:32:35.480382",
   "build": {
-    "generated": "2026-12-04T01:05:56.184261",
-    "total_events": 4972,
-    "prev_total_events": 5039,
-    "delta": -67
+    "generated": "2026-12-05T07:32:35.480382",
+    "total_events": 4928,
+    "prev_total_events": 4972,
+    "delta": -44
   },
   "problems": [
     {
@@ -47,18 +47,6 @@
     {
       "severity": 1,
       "kind": "broken_feed",
-      "title": "ranchonicasio is serving empty, not ICS",
-      "detail": "was 30 events on 2026-12-02; broken since 2026-12-04",
-      "feed": "ranchonicasio",
-      "repro": {
-        "display": "Rancho Nicasio",
-        "source": "https://ranchonicasio.com/?post_type=tribe_events&ical=1&eventDisplay=list",
-        "command": "curl -sL -A 'Mozilla/5.0' 'https://ranchonicasio.com/?post_type=tribe_events&ical=1&eventDisplay=list' | grep -c 'BEGIN:VEVENT'"
-      }
-    },
-    {
-      "severity": 1,
-      "kind": "broken_feed",
       "title": "russianriverbrewing_the_events_calendar is serving empty, not ICS",
       "detail": "was 1 events on 2026-11-13; broken since 2026-11-14",
       "feed": "russianriverbrewing_the_events_calendar",
@@ -66,6 +54,30 @@
         "display": "Russian River Brewing Company",
         "source": "https://www.russianriverbrewing.com/the-events-calendar/?ical=1",
         "command": "curl -sL -A 'Mozilla/5.0' 'https://www.russianriverbrewing.com/the-events-calendar/?ical=1' | grep -c 'BEGIN:VEVENT'"
+      }
+    },
+    {
+      "severity": 2,
+      "kind": "newly_silent",
+      "title": "creative_sonoma went silent (valid calendar, 0 events)",
+      "detail": "was 105 events on 2026-12-04",
+      "feed": "creative_sonoma",
+      "repro": {
+        "display": "Creative Sonoma",
+        "source": "python scrapers/creative_sonoma.py",
+        "command": "python scrapers/creative_sonoma.py"
+      }
+    },
+    {
+      "severity": 2,
+      "kind": "newly_silent",
+      "title": "lutherburbankcenter went silent (valid calendar, 0 events)",
+      "detail": "was 23 events on 2026-12-04",
+      "feed": "lutherburbankcenter",
+      "repro": {
+        "display": "Luther Burbank Center",
+        "source": "python scrapers/tribe_rest.py --api-base \"https://lutherburbankcenter.org\" --name \"Luther Burbank Center\" --timezone America/Los_Angeles --user-agent \"Mozilla/5.0\" --output cities/santarosa/lutherburbankcenter.ics",
+        "command": "python scrapers/tribe_rest.py --api-base \"https://lutherburbankcenter.org\" --name \"Luther Burbank Center\" --timezone America/Los_Angeles --user-agent \"Mozilla/5.0\" --output cities/santarosa/lutherburbankcenter.ics"
       }
     },
     {
@@ -81,19 +93,37 @@
       }
     },
     {
+      "severity": 2,
+      "kind": "drop",
+      "title": "maxpreps_healdsburg: Events dropped 50% (8 \u2192 4)",
+      "detail": "2026-12-05",
+      "feed": "maxpreps_healdsburg",
+      "repro": {
+        "display": "Healdsburg High School Athletics",
+        "source": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/ca/healdsburg/healdsburg-greyhounds/events/\" --name \"Healdsburg High School Athletics\" --timezone America/Los_Angeles",
+        "command": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/ca/healdsburg/healdsburg-greyhounds/events/\" --name \"Healdsburg High School Athletics\" --timezone America/Los_Angeles"
+      }
+    },
+    {
+      "severity": 2,
+      "kind": "drop",
+      "title": "maxpreps_maria_carrillo: Events dropped 50% (6 \u2192 3)",
+      "detail": "2026-12-05",
+      "feed": "maxpreps_maria_carrillo",
+      "repro": {
+        "display": "Maria Carrillo High School Athletics",
+        "source": "python scrapers/maxpreps.py --school maria-carrillo-pumas --name \"Maria Carrillo High School Athletics\" --output cities/santarosa/maxpreps_maria_carrillo.ics",
+        "command": "python scrapers/maxpreps.py --school maria-carrillo-pumas --name \"Maria Carrillo High School Athletics\" --output cities/santarosa/maxpreps_maria_carrillo.ics"
+      }
+    },
+    {
       "severity": 3,
       "kind": "tz_anomaly",
-      "title": "Children's Museum of Sonoma County: 9/26 events at suspicious hours",
+      "title": "Children's Museum of Sonoma County: 8/25 events at suspicious hours",
       "detail": "likely a -7h offset error",
       "feed": null,
       "repro": null,
       "samples": [
-        {
-          "start_time": "2026-12-03T10:30",
-          "shows": "02:30",
-          "likely": "09:30",
-          "title": "Cuentos con Ritmo (Stories with Rhythm)"
-        },
         {
           "start_time": "2026-12-07T09:00",
           "shows": "01:00",
@@ -117,6 +147,12 @@
           "shows": "02:30",
           "likely": "09:30",
           "title": "Cuentos con Ritmo (Stories with Rhythm)"
+        },
+        {
+          "start_time": "2026-12-21T09:00",
+          "shows": "01:00",
+          "likely": "08:00",
+          "title": "Member Mornings"
         }
       ]
     }
@@ -126,7 +162,7 @@
       "feed": "dzpdualvwspgqghrysyz_functions_v1",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-05",
+      "silent_since": "2026-09-06",
       "content": "quiet",
       "repro": {
         "display": "Jon",
@@ -174,7 +210,7 @@
       "feed": "meetup_north_bay_contra_dance",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-05",
+      "silent_since": "2026-09-06",
       "content": "quiet",
       "repro": {
         "display": "North Bay Contra Dance",
@@ -270,7 +306,7 @@
       "feed": "songkick_fern_bar",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-05",
+      "silent_since": "2026-09-06",
       "content": "quiet",
       "repro": {
         "display": "The Fern Bar",
@@ -282,7 +318,7 @@
       "feed": "songkick_henhouse",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-05",
+      "silent_since": "2026-09-06",
       "content": "quiet",
       "repro": {
         "display": "HenHouse Brewing",
@@ -318,7 +354,7 @@
       "feed": "songkick_shady_oak",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-05",
+      "silent_since": "2026-09-06",
       "content": "quiet",
       "repro": {
         "display": "Shady Oak Barrel House",
@@ -330,7 +366,7 @@
       "feed": "songkick_twin_oaks",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-05",
+      "silent_since": "2026-09-06",
       "content": "quiet",
       "repro": {
         "display": "Twin Oaks Roadhouse",
@@ -342,7 +378,7 @@
       "feed": "songkick_will_call",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-05",
+      "silent_since": "2026-09-06",
       "content": "quiet",
       "repro": {
         "display": "The Will Call",
@@ -354,7 +390,7 @@
       "feed": "sportsbasement",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-05",
+      "silent_since": "2026-09-06",
       "content": "quiet",
       "repro": {
         "display": "Sports Basement",
@@ -415,10 +451,17 @@
       "content": "not_ics:html"
     },
     {
+      "feed": "creative_sonoma",
+      "was": 105,
+      "was_date": "2026-12-04",
+      "silent_since": "2026-12-05",
+      "content": "quiet"
+    },
+    {
       "feed": "dzpdualvwspgqghrysyz_functions_v1",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-05",
+      "silent_since": "2026-09-06",
       "content": "quiet"
     },
     {
@@ -434,6 +477,13 @@
       "was_date": "2026-10-30",
       "silent_since": "2026-10-31",
       "content": "not_ics:html"
+    },
+    {
+      "feed": "lutherburbankcenter",
+      "was": 23,
+      "was_date": "2026-12-04",
+      "silent_since": "2026-12-05",
+      "content": "quiet"
     },
     {
       "feed": "meetup_kayaking_sonoma_beyond",
@@ -453,7 +503,7 @@
       "feed": "meetup_north_bay_contra_dance",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-05",
+      "silent_since": "2026-09-06",
       "content": "quiet"
     },
     {
@@ -462,13 +512,6 @@
       "was_date": "2026-09-10",
       "silent_since": "2026-09-11",
       "content": "quiet"
-    },
-    {
-      "feed": "ranchonicasio",
-      "was": 30,
-      "was_date": "2026-12-02",
-      "silent_since": "2026-12-04",
-      "content": "not_ics:empty"
     },
     {
       "feed": "redwood_cafe",
@@ -523,14 +566,14 @@
       "feed": "songkick_fern_bar",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-05",
+      "silent_since": "2026-09-06",
       "content": "quiet"
     },
     {
       "feed": "songkick_henhouse",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-05",
+      "silent_since": "2026-09-06",
       "content": "quiet"
     },
     {
@@ -551,28 +594,28 @@
       "feed": "songkick_shady_oak",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-05",
+      "silent_since": "2026-09-06",
       "content": "quiet"
     },
     {
       "feed": "songkick_twin_oaks",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-05",
+      "silent_since": "2026-09-06",
       "content": "quiet"
     },
     {
       "feed": "songkick_will_call",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-05",
+      "silent_since": "2026-09-06",
       "content": "quiet"
     },
     {
       "feed": "sportsbasement",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-05",
+      "silent_since": "2026-09-06",
       "content": "quiet"
     },
     {
@@ -602,16 +645,10 @@
   "tz_anomalies": [
     {
       "source": "Children's Museum of Sonoma County",
-      "count": 9,
-      "total": 26,
+      "count": 8,
+      "total": 25,
       "offset": -7,
       "samples": [
-        {
-          "start_time": "2026-12-03T10:30",
-          "shows": "02:30",
-          "likely": "09:30",
-          "title": "Cuentos con Ritmo (Stories with Rhythm)"
-        },
         {
           "start_time": "2026-12-07T09:00",
           "shows": "01:00",
@@ -635,6 +672,12 @@
           "shows": "02:30",
           "likely": "09:30",
           "title": "Cuentos con Ritmo (Stories with Rhythm)"
+        },
+        {
+          "start_time": "2026-12-21T09:00",
+          "shows": "01:00",
+          "likely": "08:00",
+          "title": "Member Mornings"
         }
       ]
     }
@@ -655,19 +698,47 @@
       "date": "2026-12-04",
       "city": "santarosa",
       "feed": "ranchonicasio"
+    },
+    {
+      "type": "zero_events",
+      "message": "Feed returned 0 events (was 105)",
+      "severity": "info",
+      "date": "2026-12-05",
+      "city": "santarosa",
+      "feed": "creative_sonoma"
+    },
+    {
+      "type": "zero_events",
+      "message": "Feed returned 0 events (was 23)",
+      "severity": "info",
+      "date": "2026-12-05",
+      "city": "santarosa",
+      "feed": "lutherburbankcenter"
+    },
+    {
+      "type": "significant_drop",
+      "message": "Events dropped 50% (8 \u2192 4)",
+      "severity": "medium",
+      "date": "2026-12-05",
+      "city": "santarosa",
+      "feed": "maxpreps_healdsburg"
+    },
+    {
+      "type": "significant_drop",
+      "message": "Events dropped 50% (6 \u2192 3)",
+      "severity": "medium",
+      "date": "2026-12-05",
+      "city": "santarosa",
+      "feed": "maxpreps_maria_carrillo"
     }
   ],
   "detail": {
     "feeds": {
       "barrel_proof": {
-        "count": 101,
+        "count": 97,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 158
-          },
           {
             "date": "2026-11-05",
             "count": 156
@@ -783,6 +854,10 @@
           {
             "date": "2026-12-04",
             "count": 101
+          },
+          {
+            "date": "2026-12-05",
+            "count": 97
           }
         ]
       },
@@ -791,10 +866,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 2100
-          },
           {
             "date": "2026-11-05",
             "count": 2100
@@ -910,18 +981,18 @@
           {
             "date": "2026-12-04",
             "count": 2100
+          },
+          {
+            "date": "2026-12-05",
+            "count": 2100
           }
         ]
       },
       "cal_theatre": {
-        "count": 22,
+        "count": 21,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 25
-          },
           {
             "date": "2026-11-05",
             "count": 25
@@ -1037,18 +1108,18 @@
           {
             "date": "2026-12-04",
             "count": 22
+          },
+          {
+            "date": "2026-12-05",
+            "count": 21
           }
         ]
       },
       "calendar_livewhale": {
-        "count": 184,
+        "count": 176,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 354
-          },
           {
             "date": "2026-11-05",
             "count": 345
@@ -1164,6 +1235,10 @@
           {
             "date": "2026-12-04",
             "count": 184
+          },
+          {
+            "date": "2026-12-05",
+            "count": 176
           }
         ]
       },
@@ -1172,10 +1247,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 30
-          },
           {
             "date": "2026-11-05",
             "count": 30
@@ -1290,6 +1361,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 30
+          },
+          {
+            "date": "2026-12-05",
             "count": 30
           }
         ]
@@ -1300,10 +1375,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 1
-          },
-          {
             "date": "2026-11-05",
             "count": 1
           },
@@ -1417,19 +1488,19 @@
           },
           {
             "date": "2026-12-04",
+            "count": 1
+          },
+          {
+            "date": "2026-12-05",
             "count": 1
           }
         ]
       },
       "civicplus_ci_33": {
-        "count": 4,
+        "count": 3,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 9
-          },
           {
             "date": "2026-11-05",
             "count": 9
@@ -1545,6 +1616,10 @@
           {
             "date": "2026-12-04",
             "count": 4
+          },
+          {
+            "date": "2026-12-05",
+            "count": 3
           }
         ]
       },
@@ -1554,10 +1629,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 3
-          },
-          {
             "date": "2026-11-05",
             "count": 4
           },
@@ -1671,6 +1742,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 2
+          },
+          {
+            "date": "2026-12-05",
             "count": 2
           }
         ]
@@ -1681,10 +1756,6 @@
         "content": "not_ics:html",
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 0
-          },
-          {
             "date": "2026-11-05",
             "count": 0
           },
@@ -1798,6 +1869,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 0
+          },
+          {
+            "date": "2026-12-05",
             "count": 0
           }
         ]
@@ -1808,10 +1883,6 @@
         "content": "not_ics:html",
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 0
-          },
-          {
             "date": "2026-11-05",
             "count": 0
           },
@@ -1926,6 +1997,10 @@
           {
             "date": "2026-12-04",
             "count": 0
+          },
+          {
+            "date": "2026-12-05",
+            "count": 0
           }
         ]
       },
@@ -1934,10 +2009,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 7
-          },
           {
             "date": "2026-11-05",
             "count": 7
@@ -2053,18 +2124,18 @@
           {
             "date": "2026-12-04",
             "count": 27
+          },
+          {
+            "date": "2026-12-05",
+            "count": 27
           }
         ]
       },
       "cmosc": {
-        "count": 26,
+        "count": 25,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 22
-          },
           {
             "date": "2026-11-05",
             "count": 24
@@ -2180,18 +2251,18 @@
           {
             "date": "2026-12-04",
             "count": 26
+          },
+          {
+            "date": "2026-12-05",
+            "count": 25
           }
         ]
       },
       "creative_sonoma": {
-        "count": 105,
+        "count": 0,
         "error": null,
-        "content": null,
+        "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 118
-          },
           {
             "date": "2026-11-05",
             "count": 119
@@ -2307,6 +2378,10 @@
           {
             "date": "2026-12-04",
             "count": 105
+          },
+          {
+            "date": "2026-12-05",
+            "count": 0
           }
         ]
       },
@@ -2316,10 +2391,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 30
-          },
-          {
             "date": "2026-11-05",
             "count": 30
           },
@@ -2433,19 +2504,19 @@
           },
           {
             "date": "2026-12-04",
+            "count": 30
+          },
+          {
+            "date": "2026-12-05",
             "count": 30
           }
         ]
       },
       "dice_little_saint": {
-        "count": 11,
+        "count": 10,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 9
-          },
           {
             "date": "2026-11-05",
             "count": 9
@@ -2561,6 +2632,10 @@
           {
             "date": "2026-12-04",
             "count": 11
+          },
+          {
+            "date": "2026-12-05",
+            "count": 10
           }
         ]
       },
@@ -2570,10 +2645,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 0
-          },
-          {
             "date": "2026-11-05",
             "count": 0
           },
@@ -2687,6 +2758,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 0
+          },
+          {
+            "date": "2026-12-05",
             "count": 0
           }
         ]
@@ -2697,10 +2772,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 0
-          },
-          {
             "date": "2026-11-05",
             "count": 0
           },
@@ -2815,6 +2886,10 @@
           {
             "date": "2026-12-04",
             "count": 0
+          },
+          {
+            "date": "2026-12-05",
+            "count": 0
           }
         ]
       },
@@ -2823,10 +2898,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 7
-          },
           {
             "date": "2026-11-05",
             "count": 7
@@ -2942,6 +3013,10 @@
           {
             "date": "2026-12-04",
             "count": 5
+          },
+          {
+            "date": "2026-12-05",
+            "count": 5
           }
         ]
       },
@@ -2950,10 +3025,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 20
-          },
           {
             "date": "2026-11-05",
             "count": 19
@@ -3069,18 +3140,18 @@
           {
             "date": "2026-12-04",
             "count": 19
+          },
+          {
+            "date": "2026-12-05",
+            "count": 19
           }
         ]
       },
       "gcal_15c2778ff1500632209a3609f5dea164325b8db50375c24ebea8e22e3ab8dca8": {
-        "count": 36,
+        "count": 33,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 39
-          },
           {
             "date": "2026-11-05",
             "count": 37
@@ -3196,6 +3267,10 @@
           {
             "date": "2026-12-04",
             "count": 36
+          },
+          {
+            "date": "2026-12-05",
+            "count": 33
           }
         ]
       },
@@ -3204,10 +3279,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 583
-          },
           {
             "date": "2026-11-05",
             "count": 582
@@ -3323,18 +3394,18 @@
           {
             "date": "2026-12-04",
             "count": 577
+          },
+          {
+            "date": "2026-12-05",
+            "count": 577
           }
         ]
       },
       "gcal_c_rilc5rtgatnr4oln08fo9p5k30": {
-        "count": 53,
+        "count": 54,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 57
-          },
           {
             "date": "2026-11-05",
             "count": 57
@@ -3450,6 +3521,10 @@
           {
             "date": "2026-12-04",
             "count": 53
+          },
+          {
+            "date": "2026-12-05",
+            "count": 54
           }
         ]
       },
@@ -3458,10 +3533,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 26
-          },
           {
             "date": "2026-11-05",
             "count": 26
@@ -3576,6 +3647,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 32
+          },
+          {
+            "date": "2026-12-05",
             "count": 32
           }
         ]
@@ -3586,10 +3661,6 @@
         "content": "not_ics:html",
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 0
-          },
-          {
             "date": "2026-11-05",
             "count": 0
           },
@@ -3704,6 +3775,10 @@
           {
             "date": "2026-12-04",
             "count": 0
+          },
+          {
+            "date": "2026-12-05",
+            "count": 0
           }
         ]
       },
@@ -3712,10 +3787,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 10
-          },
           {
             "date": "2026-11-05",
             "count": 10
@@ -3831,6 +3902,10 @@
           {
             "date": "2026-12-04",
             "count": 10
+          },
+          {
+            "date": "2026-12-05",
+            "count": 10
           }
         ]
       },
@@ -3839,10 +3914,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 34
-          },
           {
             "date": "2026-11-05",
             "count": 33
@@ -3958,6 +4029,10 @@
           {
             "date": "2026-12-04",
             "count": 17
+          },
+          {
+            "date": "2026-12-05",
+            "count": 17
           }
         ]
       },
@@ -3967,10 +4042,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 6
-          },
-          {
             "date": "2026-11-05",
             "count": 5
           },
@@ -4085,11 +4156,15 @@
           {
             "date": "2026-12-04",
             "count": 3
+          },
+          {
+            "date": "2026-12-05",
+            "count": 3
           }
         ]
       },
       "jack_london_park": {
-        "count": 7,
+        "count": 8,
         "error": null,
         "content": null,
         "history": [
@@ -4128,6 +4203,10 @@
           {
             "date": "2026-12-04",
             "count": 7
+          },
+          {
+            "date": "2026-12-05",
+            "count": 8
           }
         ]
       },
@@ -4137,10 +4216,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 4
-          },
-          {
             "date": "2026-11-05",
             "count": 3
           },
@@ -4254,6 +4329,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 5
+          },
+          {
+            "date": "2026-12-05",
             "count": 5
           }
         ]
@@ -4264,10 +4343,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 3
-          },
-          {
             "date": "2026-11-05",
             "count": 2
           },
@@ -4382,18 +4457,18 @@
           {
             "date": "2026-12-04",
             "count": 4
+          },
+          {
+            "date": "2026-12-05",
+            "count": 4
           }
         ]
       },
       "library_intercept": {
-        "count": 900,
+        "count": 879,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 884
-          },
           {
             "date": "2026-11-05",
             "count": 877
@@ -4509,18 +4584,18 @@
           {
             "date": "2026-12-04",
             "count": 900
+          },
+          {
+            "date": "2026-12-05",
+            "count": 879
           }
         ]
       },
       "lutherburbankcenter": {
-        "count": 23,
+        "count": 0,
         "error": null,
-        "content": null,
+        "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 24
-          },
           {
             "date": "2026-11-05",
             "count": 24
@@ -4636,6 +4711,10 @@
           {
             "date": "2026-12-04",
             "count": 23
+          },
+          {
+            "date": "2026-12-05",
+            "count": 0
           }
         ]
       },
@@ -4644,10 +4723,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 2
-          },
           {
             "date": "2026-11-05",
             "count": 2
@@ -4763,6 +4838,10 @@
           {
             "date": "2026-12-04",
             "count": 2
+          },
+          {
+            "date": "2026-12-05",
+            "count": 2
           }
         ]
       },
@@ -4771,10 +4850,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 2
-          },
           {
             "date": "2026-11-05",
             "count": 2
@@ -4890,18 +4965,18 @@
           {
             "date": "2026-12-04",
             "count": 6
+          },
+          {
+            "date": "2026-12-05",
+            "count": 6
           }
         ]
       },
       "maxpreps_cardinal_newman": {
-        "count": 9,
+        "count": 7,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 5
-          },
           {
             "date": "2026-11-05",
             "count": 8
@@ -5017,18 +5092,18 @@
           {
             "date": "2026-12-04",
             "count": 9
+          },
+          {
+            "date": "2026-12-05",
+            "count": 7
           }
         ]
       },
       "maxpreps_elsie_allen": {
-        "count": 3,
+        "count": 2,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 1
-          },
           {
             "date": "2026-11-05",
             "count": 1
@@ -5144,18 +5219,18 @@
           {
             "date": "2026-12-04",
             "count": 3
+          },
+          {
+            "date": "2026-12-05",
+            "count": 2
           }
         ]
       },
       "maxpreps_healdsburg": {
-        "count": 8,
+        "count": 4,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 1
-          },
           {
             "date": "2026-11-05",
             "count": 1
@@ -5271,18 +5346,18 @@
           {
             "date": "2026-12-04",
             "count": 8
+          },
+          {
+            "date": "2026-12-05",
+            "count": 4
           }
         ]
       },
       "maxpreps_maria_carrillo": {
-        "count": 6,
+        "count": 3,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 2
-          },
           {
             "date": "2026-11-05",
             "count": 2
@@ -5398,6 +5473,10 @@
           {
             "date": "2026-12-04",
             "count": 6
+          },
+          {
+            "date": "2026-12-05",
+            "count": 3
           }
         ]
       },
@@ -5406,10 +5485,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 0
-          },
           {
             "date": "2026-11-05",
             "count": 0
@@ -5525,18 +5600,18 @@
           {
             "date": "2026-12-04",
             "count": 6
+          },
+          {
+            "date": "2026-12-05",
+            "count": 6
           }
         ]
       },
       "maxpreps_piner_high": {
-        "count": 12,
+        "count": 7,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 1
-          },
           {
             "date": "2026-11-05",
             "count": 1
@@ -5652,18 +5727,18 @@
           {
             "date": "2026-12-04",
             "count": 12
+          },
+          {
+            "date": "2026-12-05",
+            "count": 7
           }
         ]
       },
       "maxpreps_rancho_cotate": {
-        "count": 6,
+        "count": 8,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 2
-          },
           {
             "date": "2026-11-05",
             "count": 2
@@ -5779,18 +5854,18 @@
           {
             "date": "2026-12-04",
             "count": 6
+          },
+          {
+            "date": "2026-12-05",
+            "count": 8
           }
         ]
       },
       "maxpreps_santa_rosa_high": {
-        "count": 6,
+        "count": 7,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 2
-          },
           {
             "date": "2026-11-05",
             "count": 2
@@ -5906,18 +5981,18 @@
           {
             "date": "2026-12-04",
             "count": 6
+          },
+          {
+            "date": "2026-12-05",
+            "count": 7
           }
         ]
       },
       "maxpreps_windsor": {
-        "count": 9,
+        "count": 7,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 3
-          },
           {
             "date": "2026-11-05",
             "count": 3
@@ -6033,6 +6108,10 @@
           {
             "date": "2026-12-04",
             "count": 9
+          },
+          {
+            "date": "2026-12-05",
+            "count": 7
           }
         ]
       },
@@ -6041,10 +6120,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 10
-          },
           {
             "date": "2026-11-05",
             "count": 10
@@ -6159,6 +6234,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 10
+          },
+          {
+            "date": "2026-12-05",
             "count": 10
           }
         ]
@@ -6169,10 +6248,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 10
-          },
-          {
             "date": "2026-11-05",
             "count": 10
           },
@@ -6286,6 +6361,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 10
+          },
+          {
+            "date": "2026-12-05",
             "count": 10
           }
         ]
@@ -6296,10 +6375,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 10
-          },
-          {
             "date": "2026-11-05",
             "count": 10
           },
@@ -6414,18 +6489,18 @@
           {
             "date": "2026-12-04",
             "count": 10
+          },
+          {
+            "date": "2026-12-05",
+            "count": 10
           }
         ]
       },
       "meetup_full_circle_studio": {
-        "count": 6,
+        "count": 5,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 5
-          },
           {
             "date": "2026-11-05",
             "count": 4
@@ -6541,6 +6616,10 @@
           {
             "date": "2026-12-04",
             "count": 6
+          },
+          {
+            "date": "2026-12-05",
+            "count": 5
           }
         ]
       },
@@ -6549,10 +6628,6 @@
         "error": null,
         "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 10
-          },
           {
             "date": "2026-11-05",
             "count": 10
@@ -6667,6 +6742,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 0
+          },
+          {
+            "date": "2026-12-05",
             "count": 0
           }
         ]
@@ -6677,10 +6756,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 10
-          },
-          {
             "date": "2026-11-05",
             "count": 1
           },
@@ -6794,6 +6869,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 0
+          },
+          {
+            "date": "2026-12-05",
             "count": 0
           }
         ]
@@ -6804,10 +6883,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 0
-          },
-          {
             "date": "2026-11-05",
             "count": 0
           },
@@ -6921,6 +6996,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 0
+          },
+          {
+            "date": "2026-12-05",
             "count": 0
           }
         ]
@@ -6931,10 +7010,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 10
-          },
-          {
             "date": "2026-11-05",
             "count": 10
           },
@@ -7048,6 +7123,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 10
+          },
+          {
+            "date": "2026-12-05",
             "count": 10
           }
         ]
@@ -7058,10 +7137,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 10
-          },
-          {
             "date": "2026-11-05",
             "count": 10
           },
@@ -7175,6 +7250,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 8
+          },
+          {
+            "date": "2026-12-05",
             "count": 8
           }
         ]
@@ -7185,10 +7264,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 10
-          },
-          {
             "date": "2026-11-05",
             "count": 10
           },
@@ -7302,6 +7377,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 10
+          },
+          {
+            "date": "2026-12-05",
             "count": 10
           }
         ]
@@ -7312,10 +7391,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 6
-          },
-          {
             "date": "2026-11-05",
             "count": 6
           },
@@ -7429,6 +7504,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 2
+          },
+          {
+            "date": "2026-12-05",
             "count": 2
           }
         ]
@@ -7439,10 +7518,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 0
-          },
-          {
             "date": "2026-11-05",
             "count": 0
           },
@@ -7556,6 +7631,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 1
+          },
+          {
+            "date": "2026-12-05",
             "count": 1
           }
         ]
@@ -7566,10 +7645,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 9
-          },
-          {
             "date": "2026-11-05",
             "count": 9
           },
@@ -7683,6 +7758,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 8
+          },
+          {
+            "date": "2026-12-05",
             "count": 8
           }
         ]
@@ -7693,10 +7772,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 10
-          },
-          {
             "date": "2026-11-05",
             "count": 10
           },
@@ -7810,6 +7885,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 10
+          },
+          {
+            "date": "2026-12-05",
             "count": 10
           }
         ]
@@ -7820,10 +7899,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 10
-          },
-          {
             "date": "2026-11-05",
             "count": 10
           },
@@ -7938,6 +8013,10 @@
           {
             "date": "2026-12-04",
             "count": 10
+          },
+          {
+            "date": "2026-12-05",
+            "count": 10
           }
         ]
       },
@@ -7946,10 +8025,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 4
-          },
           {
             "date": "2026-11-05",
             "count": 6
@@ -8065,6 +8140,10 @@
           {
             "date": "2026-12-04",
             "count": 8
+          },
+          {
+            "date": "2026-12-05",
+            "count": 8
           }
         ]
       },
@@ -8073,10 +8152,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 4
-          },
           {
             "date": "2026-11-05",
             "count": 4
@@ -8192,6 +8267,10 @@
           {
             "date": "2026-12-04",
             "count": 6
+          },
+          {
+            "date": "2026-12-05",
+            "count": 6
           }
         ]
       },
@@ -8200,10 +8279,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 8
-          },
           {
             "date": "2026-11-05",
             "count": 8
@@ -8318,6 +8393,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 7
+          },
+          {
+            "date": "2026-12-05",
             "count": 7
           }
         ]
@@ -8328,10 +8407,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 1
-          },
-          {
             "date": "2026-11-05",
             "count": 1
           },
@@ -8446,6 +8521,10 @@
           {
             "date": "2026-12-04",
             "count": 1
+          },
+          {
+            "date": "2026-12-05",
+            "count": 1
           }
         ]
       },
@@ -8454,10 +8533,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 46
-          },
           {
             "date": "2026-11-05",
             "count": 40
@@ -8573,6 +8648,10 @@
           {
             "date": "2026-12-04",
             "count": 70
+          },
+          {
+            "date": "2026-12-05",
+            "count": 70
           }
         ]
       },
@@ -8581,10 +8660,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 3
-          },
           {
             "date": "2026-11-05",
             "count": 3
@@ -8700,18 +8775,18 @@
           {
             "date": "2026-12-04",
             "count": 3
+          },
+          {
+            "date": "2026-12-05",
+            "count": 3
           }
         ]
       },
       "occidental_arts": {
-        "count": 24,
+        "count": 21,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 47
-          },
           {
             "date": "2026-11-05",
             "count": 49
@@ -8827,6 +8902,10 @@
           {
             "date": "2026-12-04",
             "count": 24
+          },
+          {
+            "date": "2026-12-05",
+            "count": 21
           }
         ]
       },
@@ -8835,10 +8914,6 @@
         "error": null,
         "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 0
-          },
           {
             "date": "2026-11-05",
             "count": 0
@@ -8954,18 +9029,18 @@
           {
             "date": "2026-12-04",
             "count": 0
+          },
+          {
+            "date": "2026-12-05",
+            "count": 0
           }
         ]
       },
       "petaluma_chamber": {
-        "count": 32,
+        "count": 31,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 41
-          },
           {
             "date": "2026-11-05",
             "count": 40
@@ -9081,6 +9156,10 @@
           {
             "date": "2026-12-04",
             "count": 32
+          },
+          {
+            "date": "2026-12-05",
+            "count": 31
           }
         ]
       },
@@ -9089,10 +9168,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 2100
-          },
           {
             "date": "2026-11-05",
             "count": 2100
@@ -9208,18 +9283,18 @@
           {
             "date": "2026-12-04",
             "count": 2100
+          },
+          {
+            "date": "2026-12-05",
+            "count": 2100
           }
         ]
       },
       "ranchonicasio": {
-        "count": 0,
+        "count": 29,
         "error": null,
-        "content": "not_ics:empty",
+        "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 29
-          },
           {
             "date": "2026-11-05",
             "count": 29
@@ -9335,18 +9410,18 @@
           {
             "date": "2026-12-04",
             "count": 0
+          },
+          {
+            "date": "2026-12-05",
+            "count": 29
           }
         ]
       },
       "raven_theater": {
-        "count": 6,
+        "count": 5,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 9
-          },
           {
             "date": "2026-11-05",
             "count": 9
@@ -9462,6 +9537,10 @@
           {
             "date": "2026-12-04",
             "count": 6
+          },
+          {
+            "date": "2026-12-05",
+            "count": 5
           }
         ]
       },
@@ -9470,10 +9549,6 @@
         "error": null,
         "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 0
-          },
           {
             "date": "2026-11-05",
             "count": 0
@@ -9588,6 +9663,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 0
+          },
+          {
+            "date": "2026-12-05",
             "count": 0
           }
         ]
@@ -9598,10 +9677,6 @@
         "content": "not_ics:empty",
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 1
-          },
-          {
             "date": "2026-11-05",
             "count": 1
           },
@@ -9715,6 +9790,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 0
+          },
+          {
+            "date": "2026-12-05",
             "count": 0
           }
         ]
@@ -9725,10 +9804,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 1
-          },
-          {
             "date": "2026-11-05",
             "count": 1
           },
@@ -9842,6 +9917,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 1
+          },
+          {
+            "date": "2026-12-05",
             "count": 1
           }
         ]
@@ -9852,10 +9931,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 0
-          },
-          {
             "date": "2026-11-05",
             "count": 0
           },
@@ -9970,6 +10045,10 @@
           {
             "date": "2026-12-04",
             "count": 0
+          },
+          {
+            "date": "2026-12-05",
+            "count": 0
           }
         ]
       },
@@ -9978,10 +10057,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 29
-          },
           {
             "date": "2026-11-05",
             "count": 29
@@ -10096,6 +10171,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 30
+          },
+          {
+            "date": "2026-12-05",
             "count": 30
           }
         ]
@@ -10132,6 +10211,10 @@
           {
             "date": "2026-12-04",
             "count": 30
+          },
+          {
+            "date": "2026-12-05",
+            "count": 30
           }
         ]
       },
@@ -10140,10 +10223,6 @@
         "error": null,
         "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 0
-          },
           {
             "date": "2026-11-05",
             "count": 0
@@ -10258,6 +10337,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 0
+          },
+          {
+            "date": "2026-12-05",
             "count": 0
           }
         ]
@@ -10268,10 +10351,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 0
-          },
-          {
             "date": "2026-11-05",
             "count": 0
           },
@@ -10385,6 +10464,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 0
+          },
+          {
+            "date": "2026-12-05",
             "count": 0
           }
         ]
@@ -10395,10 +10478,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 0
-          },
-          {
             "date": "2026-11-05",
             "count": 0
           },
@@ -10512,6 +10591,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 0
+          },
+          {
+            "date": "2026-12-05",
             "count": 0
           }
         ]
@@ -10522,10 +10605,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 0
-          },
-          {
             "date": "2026-11-05",
             "count": 0
           },
@@ -10639,6 +10718,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 0
+          },
+          {
+            "date": "2026-12-05",
             "count": 0
           }
         ]
@@ -10649,10 +10732,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 0
-          },
-          {
             "date": "2026-11-05",
             "count": 0
           },
@@ -10766,6 +10845,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 0
+          },
+          {
+            "date": "2026-12-05",
             "count": 0
           }
         ]
@@ -10776,10 +10859,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 0
-          },
-          {
             "date": "2026-11-05",
             "count": 0
           },
@@ -10893,6 +10972,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 0
+          },
+          {
+            "date": "2026-12-05",
             "count": 0
           }
         ]
@@ -10903,10 +10986,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 5
-          },
-          {
             "date": "2026-11-05",
             "count": 4
           },
@@ -11020,6 +11099,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 5
+          },
+          {
+            "date": "2026-12-05",
             "count": 5
           }
         ]
@@ -11030,10 +11113,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 2
-          },
-          {
             "date": "2026-11-05",
             "count": 2
           },
@@ -11147,6 +11226,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 0
+          },
+          {
+            "date": "2026-12-05",
             "count": 0
           }
         ]
@@ -11157,10 +11240,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 5
-          },
-          {
             "date": "2026-11-05",
             "count": 5
           },
@@ -11274,6 +11353,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 5
+          },
+          {
+            "date": "2026-12-05",
             "count": 5
           }
         ]
@@ -11284,10 +11367,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 5
-          },
-          {
             "date": "2026-11-05",
             "count": 5
           },
@@ -11401,6 +11480,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 4
+          },
+          {
+            "date": "2026-12-05",
             "count": 4
           }
         ]
@@ -11411,10 +11494,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 2
-          },
-          {
             "date": "2026-11-05",
             "count": 2
           },
@@ -11528,6 +11607,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 1
+          },
+          {
+            "date": "2026-12-05",
             "count": 1
           }
         ]
@@ -11538,10 +11621,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 1
-          },
-          {
             "date": "2026-11-05",
             "count": 1
           },
@@ -11655,6 +11734,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 0
+          },
+          {
+            "date": "2026-12-05",
             "count": 0
           }
         ]
@@ -11665,10 +11748,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 0
-          },
-          {
             "date": "2026-11-05",
             "count": 0
           },
@@ -11782,6 +11861,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 0
+          },
+          {
+            "date": "2026-12-05",
             "count": 0
           }
         ]
@@ -11792,10 +11875,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 5
-          },
-          {
             "date": "2026-11-05",
             "count": 5
           },
@@ -11909,6 +11988,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 5
+          },
+          {
+            "date": "2026-12-05",
             "count": 5
           }
         ]
@@ -11919,10 +12002,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 0
-          },
-          {
             "date": "2026-11-05",
             "count": 0
           },
@@ -12036,6 +12115,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 0
+          },
+          {
+            "date": "2026-12-05",
             "count": 0
           }
         ]
@@ -12046,10 +12129,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 0
-          },
-          {
             "date": "2026-11-05",
             "count": 0
           },
@@ -12164,11 +12243,15 @@
           {
             "date": "2026-12-04",
             "count": 0
+          },
+          {
+            "date": "2026-12-05",
+            "count": 0
           }
         ]
       },
       "sonoma": {
-        "count": 4,
+        "count": 3,
         "error": null,
         "content": null,
         "history": [
@@ -12231,6 +12314,10 @@
           {
             "date": "2026-12-04",
             "count": 4
+          },
+          {
+            "date": "2026-12-05",
+            "count": 3
           }
         ]
       },
@@ -12239,10 +12326,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 187
-          },
           {
             "date": "2026-11-05",
             "count": 185
@@ -12358,18 +12441,18 @@
           {
             "date": "2026-12-04",
             "count": 247
+          },
+          {
+            "date": "2026-12-05",
+            "count": 247
           }
         ]
       },
       "sonoma_county_gov": {
-        "count": 125,
+        "count": 127,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 108
-          },
           {
             "date": "2026-11-05",
             "count": 107
@@ -12485,18 +12568,18 @@
           {
             "date": "2026-12-04",
             "count": 125
+          },
+          {
+            "date": "2026-12-05",
+            "count": 127
           }
         ]
       },
       "sonoma_parks": {
-        "count": 63,
+        "count": 62,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 26
-          },
           {
             "date": "2026-11-05",
             "count": 25
@@ -12612,6 +12695,10 @@
           {
             "date": "2026-12-04",
             "count": 63
+          },
+          {
+            "date": "2026-12-05",
+            "count": 62
           }
         ]
       },
@@ -12620,10 +12707,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 2
-          },
           {
             "date": "2026-11-05",
             "count": 3
@@ -12738,6 +12821,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 4
+          },
+          {
+            "date": "2026-12-05",
             "count": 4
           }
         ]
@@ -12748,10 +12835,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 0
-          },
-          {
             "date": "2026-11-05",
             "count": 0
           },
@@ -12865,6 +12948,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 0
+          },
+          {
+            "date": "2026-12-05",
             "count": 0
           }
         ]
@@ -12875,10 +12962,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 0
-          },
-          {
             "date": "2026-11-05",
             "count": 0
           },
@@ -12992,6 +13075,10 @@
           },
           {
             "date": "2026-12-04",
+            "count": 0
+          },
+          {
+            "date": "2026-12-05",
             "count": 0
           }
         ]
@@ -13002,10 +13089,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-04",
-            "count": 2
-          },
-          {
             "date": "2026-11-05",
             "count": 2
           },
@@ -13120,18 +13203,18 @@
           {
             "date": "2026-12-04",
             "count": 0
+          },
+          {
+            "date": "2026-12-05",
+            "count": 0
           }
         ]
       },
       "srcc": {
-        "count": 28,
+        "count": 26,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 35
-          },
           {
             "date": "2026-11-05",
             "count": 31
@@ -13247,18 +13330,18 @@
           {
             "date": "2026-12-04",
             "count": 28
+          },
+          {
+            "date": "2026-12-05",
+            "count": 26
           }
         ]
       },
       "sweetwater": {
-        "count": 25,
+        "count": 28,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 22
-          },
           {
             "date": "2026-11-05",
             "count": 22
@@ -13374,6 +13457,10 @@
           {
             "date": "2026-12-04",
             "count": 25
+          },
+          {
+            "date": "2026-12-05",
+            "count": 28
           }
         ]
       },
@@ -13382,10 +13469,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 499
-          },
           {
             "date": "2026-11-05",
             "count": 502
@@ -13501,6 +13584,10 @@
           {
             "date": "2026-12-04",
             "count": 502
+          },
+          {
+            "date": "2026-12-05",
+            "count": 502
           }
         ]
       },
@@ -13509,10 +13596,6 @@
         "error": null,
         "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 0
-          },
           {
             "date": "2026-11-05",
             "count": 0
@@ -13628,6 +13711,10 @@
           {
             "date": "2026-12-04",
             "count": 0
+          },
+          {
+            "date": "2026-12-05",
+            "count": 0
           }
         ]
       },
@@ -13636,10 +13723,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-04",
-            "count": 169
-          },
           {
             "date": "2026-11-05",
             "count": 168
@@ -13755,54 +13838,63 @@
           {
             "date": "2026-12-04",
             "count": 132
+          },
+          {
+            "date": "2026-12-05",
+            "count": 132
           }
         ]
       }
     },
     "url_quality": {
-      "total_with_url": 4510,
-      "total_events": 4972,
-      "unique_urls": 3379,
-      "generic_count": 608,
+      "total_with_url": 4470,
+      "total_events": 4928,
+      "unique_urls": 3310,
+      "generic_count": 667,
       "generic_domains": [
         {
           "domain": "www.lakecountyca.gov",
-          "events": 106,
+          "events": 110,
           "url": "https://www.lakecountyca.gov/calendar.aspx?CID=24&showPastEvents=false"
         },
         {
           "domain": "www.goldengatemarinart.org",
-          "events": 37,
+          "events": 40,
           "url": "https://www.goldengatemarinart.org/copy-of-contact"
         },
         {
           "domain": "lakeportmainstreet.com",
-          "events": 37,
+          "events": 40,
           "url": "https://lakeportmainstreet.com/events/"
         },
         {
           "domain": "napavalleymuseum.org",
-          "events": 36,
+          "events": 39,
           "url": "https://napavalleymuseum.org/blogs/upcoming-exhibitions/eames-eames"
         },
         {
           "domain": "www.garretthardware.com",
-          "events": 33,
+          "events": 32,
           "url": "https://www.garretthardware.com/"
         },
         {
           "domain": "www.meritageresort.com",
-          "events": 31,
+          "events": 30,
           "url": "https://www.meritageresort.com/experience/merry-meritage/"
         },
         {
+          "domain": "www.tobysfeedbarn.com",
+          "events": 30,
+          "url": "http://www.tobysfeedbarn.com"
+        },
+        {
           "domain": "www.sebastopolgallery.com",
-          "events": 31,
+          "events": 30,
           "url": "https://www.sebastopolgallery.com"
         },
         {
           "domain": "cmvineyard.com",
-          "events": 27,
+          "events": 28,
           "url": "https://cmvineyard.com/visit/"
         },
         {
@@ -13812,53 +13904,58 @@
         },
         {
           "domain": "marinopenstudios.org",
-          "events": 26,
+          "events": 25,
           "url": "https://marinopenstudios.org/"
         },
         {
           "domain": "gratongallery.net",
-          "events": 25,
+          "events": 24,
           "url": "http://gratongallery.net"
         },
         {
           "domain": "www.upstairsartgallery.net",
-          "events": 24,
+          "events": 23,
           "url": "http://www.upstairsartgallery.net"
         },
         {
           "domain": "www.fvaa-arts.org",
-          "events": 23,
+          "events": 22,
           "url": "https://www.fvaa-arts.org/"
         },
         {
           "domain": "newmooncircus.ticketspice.com",
-          "events": 16,
+          "events": 15,
           "url": "https://newmooncircus.ticketspice.com/new-moon-circus"
         },
         {
-          "domain": "tewines.com",
-          "events": 15,
-          "url": "https://tewines.com/pages/cuvaison-tastings"
-        },
-        {
           "domain": "www.northbayoa.org",
-          "events": 13,
+          "events": 14,
           "url": "https://www.northbayoa.org/"
         },
         {
-          "domain": "www.sonomaartslive.org",
-          "events": 11,
-          "url": "http://www.sonomaartslive.org"
+          "domain": "tewines.com",
+          "events": 14,
+          "url": "https://tewines.com/pages/cuvaison-tastings"
         },
         {
-          "domain": "moonlightbrewing.com",
+          "domain": "www.sonomaartslive.org",
           "events": 10,
-          "url": "http://MoonlightBrewing.com"
+          "url": "http://www.sonomaartslive.org"
         },
         {
           "domain": "www.visitepicenter.com",
           "events": 10,
           "url": "http://www.visitepicenter.com"
+        },
+        {
+          "domain": "www.healdsburgfarmersmarket.org",
+          "events": 9,
+          "url": "https://www.healdsburgfarmersmarket.org/"
+        },
+        {
+          "domain": "moonlightbrewing.com",
+          "events": 9,
+          "url": "http://MoonlightBrewing.com"
         },
         {
           "domain": "www.jellybelly.com",
@@ -13871,14 +13968,9 @@
           "url": "https://www.vallejorunclub.com"
         },
         {
-          "domain": "www.healdsburgfarmersmarket.org",
-          "events": 8,
-          "url": "https://www.healdsburgfarmersmarket.org/"
-        },
-        {
-          "domain": "www.middletownartcenter.org",
+          "domain": "www.ilovefarmersmarkets.org",
           "events": 7,
-          "url": "https://www.middletownartcenter.org/events.html"
+          "url": "https://www.ilovefarmersmarkets.org/"
         },
         {
           "domain": "www.innerlightcrystalshop.com",
@@ -13891,19 +13983,39 @@
           "url": "https://www.marincounty.gov/county-marin-calendar"
         },
         {
-          "domain": "www.marincounty.org",
-          "events": 6,
-          "url": "http://www.marincounty.org/depts/cu"
-        },
-        {
-          "domain": "www.ilovefarmersmarkets.org",
-          "events": 6,
-          "url": "https://www.ilovefarmersmarkets.org/"
-        },
-        {
           "domain": "lomavistafarm.org",
           "events": 6,
           "url": "https://lomavistafarm.org/fundraising-events/"
+        },
+        {
+          "domain": "www.railroadsquare.net",
+          "events": 6,
+          "url": "https://www.railroadsquare.net/"
+        },
+        {
+          "domain": "www.marinhistory.org",
+          "events": 6,
+          "url": "https://www.marinhistory.org/"
+        },
+        {
+          "domain": "solanocountyartscouncil.com",
+          "events": 6,
+          "url": "http://solanocountyartscouncil.com"
+        },
+        {
+          "domain": "wl.seetickets.us",
+          "events": 6,
+          "url": "https://wl.seetickets.us/HopMonkNovato"
+        },
+        {
+          "domain": "band.us",
+          "events": 6,
+          "url": "https://band.us/n/aea8b3w5P4S14"
+        },
+        {
+          "domain": "www.middletownartcenter.org",
+          "events": 6,
+          "url": "https://www.middletownartcenter.org/events.html"
         },
         {
           "domain": "www.russianriverrailbikes.org",
@@ -13911,25 +14023,25 @@
           "url": "http://www.russianriverrailbikes.org"
         }
       ],
-      "http_count": 245,
-      "http_domains": 47,
+      "http_count": 274,
+      "http_domains": 49,
       "source_specificity": [
         {
           "source": "North Bay Bohemian",
-          "events": 870,
-          "unique_urls": 580,
-          "specificity_pct": 67
+          "events": 904,
+          "unique_urls": 591,
+          "specificity_pct": 65
         },
         {
           "source": "North Bay Bohemian, Press Democrat",
-          "events": 614,
-          "unique_urls": 236,
-          "specificity_pct": 38
+          "events": 618,
+          "unique_urls": 242,
+          "specificity_pct": 39
         },
         {
           "source": "Sonoma County Library",
-          "events": 580,
-          "unique_urls": 580,
+          "events": 555,
+          "unique_urls": 555,
           "specificity_pct": 100
         },
         {
@@ -13940,14 +14052,14 @@
         },
         {
           "source": "Press Democrat",
-          "events": 261,
-          "unique_urls": 98,
+          "events": 275,
+          "unique_urls": 104,
           "specificity_pct": 38
         },
         {
           "source": "Sonoma Community Center",
-          "events": 243,
-          "unique_urls": 243,
+          "events": 244,
+          "unique_urls": 244,
           "specificity_pct": 100
         },
         {
@@ -13958,9 +14070,9 @@
         },
         {
           "source": "Santa Rosa Junior College",
-          "events": 152,
-          "unique_urls": 42,
-          "specificity_pct": 28
+          "events": 148,
+          "unique_urls": 40,
+          "specificity_pct": 27
         },
         {
           "source": "Indivisible Sonoma County (Mobilize)",
@@ -13969,39 +14081,39 @@
           "specificity_pct": 21
         },
         {
-          "source": "Sonoma County Government, Sonoma County Parks",
+          "source": "Visit Santa Rosa",
+          "events": 65,
+          "unique_urls": 50,
+          "specificity_pct": 77
+        },
+        {
+          "source": "Sonoma County Government",
           "events": 63,
           "unique_urls": 63,
           "specificity_pct": 100
         },
         {
-          "source": "Sonoma County Government",
-          "events": 61,
-          "unique_urls": 61,
+          "source": "Sonoma County Government, Sonoma County Parks",
+          "events": 62,
+          "unique_urls": 62,
           "specificity_pct": 100
         },
         {
           "source": "Barrel Proof Lounge",
-          "events": 60,
-          "unique_urls": 60,
+          "events": 59,
+          "unique_urls": 59,
           "specificity_pct": 100
         },
         {
-          "source": "Visit Santa Rosa",
-          "events": 54,
-          "unique_urls": 40,
-          "specificity_pct": 74
+          "source": "Sweetwater Music Hall",
+          "events": 33,
+          "unique_urls": 33,
+          "specificity_pct": 100
         },
         {
           "source": "Barrel Proof Lounge, North Bay Bohemian, Press Democrat",
-          "events": 36,
-          "unique_urls": 36,
-          "specificity_pct": 100
-        },
-        {
-          "source": "Creative Sonoma",
-          "events": 35,
-          "unique_urls": 35,
+          "events": 33,
+          "unique_urls": 33,
           "specificity_pct": 100
         }
       ]
@@ -14012,7 +14124,7 @@
       "tzids": [
         {
           "tzid": "UTC (Z suffix)",
-          "count": 10606,
+          "count": 10609,
           "files": 5,
           "matches_city": false,
           "sample_files": [
@@ -14025,8 +14137,8 @@
         },
         {
           "tzid": "America/Los_Angeles",
-          "count": 7711,
-          "files": 60,
+          "count": 7640,
+          "files": 59,
           "matches_city": true,
           "sample_files": [
             "bohemian.ics",
@@ -14038,7 +14150,7 @@
         },
         {
           "tzid": "(bare \u2014 assumes city tz)",
-          "count": 546,
+          "count": 457,
           "files": 45,
           "matches_city": false,
           "sample_files": [
@@ -14051,7 +14163,7 @@
         },
         {
           "tzid": "UTC",
-          "count": 10,
+          "count": 9,
           "files": 2,
           "matches_city": false,
           "sample_files": [
@@ -14093,11 +14205,11 @@
         "source": "North Bay Bohemian",
         "source_id": "bohemian",
         "location": "Fairfield Cordelia Library",
-        "count": 24,
+        "count": 23,
         "titles": [
-          "Preschool Storytime & Crafts",
           "Happy Birthday Fairfield Cordelia Library!",
-          "Homework Help"
+          "Homework Help",
+          "Read to a Dog: Meet Allie!"
         ]
       },
       {
@@ -14106,9 +14218,9 @@
         "location": "Center for Spiritual Living, CA",
         "count": 14,
         "titles": [
-          "Young Adult Group",
           "Life Visioning Practice",
-          "Cancer Thrivers Support Group"
+          "Cancer Thrivers Support Group",
+          "Wednesday Evening Meditation: Inviting the Sacred"
         ]
       },
       {
@@ -14118,8 +14230,8 @@
         "count": 3,
         "titles": [
           "\ud83c\udf32 Mendo-Lake Branch - Cold Ones with Comrades \ud83c\udf7b\u00ad\u00ad\u00ad\u00ad",
-          "\ud83c\udf32 Mendo-Lake Branch - Cold Ones with Comrades \ud83c\udf7b\u00ad\u00ad\u00ad\u00ad",
-          "\ud83c\udf32 Mendo-Lake Branch - Cold Ones w/Comrades\u00ad\u00ad\u00ad\u00ad"
+          "\ud83c\udf32 Mendo-Lake Branch - Cold Ones w/Comrades\u00ad\u00ad\u00ad\u00ad",
+          "\ud83c\udf32 Mendo-Lake Branch - Cold Ones with Comrades \ud83c\udf7b\u00ad\u00ad\u00ad\u00ad"
         ]
       },
       {
@@ -14154,16 +14266,6 @@
         ]
       },
       {
-        "source": "Gcal 15C2778Ff1500632209A3609F5Dea164325B8Db50375C24Ebea8E22E3Ab8Dca8",
-        "source_id": "gcal_15c2778ff1500632209a3609f5dea164325b8db50375c24ebea8e22e3ab8dca8",
-        "location": "655 Kings Ct, Ukiah, CA 95482, USA",
-        "count": 2,
-        "titles": [
-          "\ud83c\udf32 Mendo-Lake Branch - Business Meeting\u00ad\u00ad\u00ad\u00ad",
-          "\ud83c\udf32 Mendo-Lake Branch - Business Meeting\u00ad\u00ad\u00ad\u00ad"
-        ]
-      },
-      {
         "source": "Press Democrat",
         "source_id": "pressdemocrat",
         "location": "Fairfield Osborn Preserve",
@@ -14181,16 +14283,6 @@
         "titles": [
           "Guided Hike",
           "\"No Drop\" Guided Bike Ride"
-        ]
-      },
-      {
-        "source": "Sebastopolcalendar",
-        "source_id": "sebastopolcalendar",
-        "location": "Bohemian Flowers Farm, 121 Bohemian Hwy, Freestone, CA, 95472, United States",
-        "count": 2,
-        "titles": [
-          "Flora & Fauna - Watercolor Course with Hannah Day at Bohemian Flowers Farm",
-          "Flora & Fauna - Watercolor Course with Hannah Day at Bohemian Flowers Farm"
         ]
       },
       {
@@ -14219,6 +14311,15 @@
         "count": 1,
         "titles": [
           "CUVER's Holiday Market"
+        ]
+      },
+      {
+        "source": "Gcal 15C2778Ff1500632209A3609F5Dea164325B8Db50375C24Ebea8E22E3Ab8Dca8",
+        "source_id": "gcal_15c2778ff1500632209a3609f5dea164325b8db50375c24ebea8e22e3ab8dca8",
+        "location": "655 Kings Ct, Ukiah, CA 95482, USA",
+        "count": 1,
+        "titles": [
+          "\ud83c\udf32 Mendo-Lake Branch - Business Meeting\u00ad\u00ad\u00ad\u00ad"
         ]
       },
       {
@@ -14251,6 +14352,15 @@
       {
         "source": "Sebastopolcalendar",
         "source_id": "sebastopolcalendar",
+        "location": "Bohemian Flowers Farm, 121 Bohemian Hwy, Freestone, CA, 95472, United States",
+        "count": 1,
+        "titles": [
+          "Flora & Fauna - Watercolor Course with Hannah Day at Bohemian Flowers Farm"
+        ]
+      },
+      {
+        "source": "Sebastopolcalendar",
+        "source_id": "sebastopolcalendar",
         "location": "Osmosis Day Spa Sanctuary, 209 Bohemian Hwy., Freestone, CA, 95472, United States",
         "count": 1,
         "titles": [
@@ -14260,76 +14370,76 @@
     ],
     "categories": [
       {
-        "category": "Music / Concerts",
-        "count": 608
+        "category": "Arts / Culture",
+        "count": 607
       },
       {
-        "category": "Arts / Culture",
-        "count": 599
+        "category": "Music / Concerts",
+        "count": 601
       },
       {
         "category": "Family / Kids",
-        "count": 534
+        "count": 527
       },
       {
         "category": "Craft / Maker",
-        "count": 479
-      },
-      {
-        "category": "Education / Workshops",
-        "count": 351
+        "count": 473
       },
       {
         "category": "Community / Social",
         "count": 350
       },
       {
+        "category": "Education / Workshops",
+        "count": 347
+      },
+      {
         "category": "Religion / Spirituality",
-        "count": 290
+        "count": 293
       },
       {
         "category": "Food / Drink",
-        "count": 220
+        "count": 224
       },
       {
         "category": "Health / Wellness",
-        "count": 207
+        "count": 205
       },
       {
         "category": "Government / Civic",
-        "count": 202
-      },
-      {
-        "category": "Games / Trivia",
-        "count": 200
-      },
-      {
-        "category": "Dance / Performance",
-        "count": 199
+        "count": 201
       },
       {
         "category": "Books / Literature / Poetry",
+        "count": 201
+      },
+      {
+        "category": "Games / Trivia",
         "count": 199
       },
       {
+        "category": "Dance / Performance",
+        "count": 186
+      },
+      {
         "category": "Sports / Fitness",
-        "count": 140
+        "count": 126
       },
       {
         "category": "(uncategorized)",
-        "count": 98
+        "count": 96
       },
       {
         "category": "Comedy / Improv",
-        "count": 86
+        "count": 78
       },
       {
         "category": "Nature / Outdoors / Recreation",
-        "count": 65
+        "count": 66
       },
       {
         "category": "Gardening / Horticulture",
-        "count": 48
+        "count": 46
       },
       {
         "category": "History / Heritage",
@@ -14341,20 +14451,20 @@
       },
       {
         "category": "Film / Cinema",
-        "count": 20
+        "count": 21
       },
       {
         "category": "LGBTQ+ / Gender",
-        "count": 10
+        "count": 11
       },
       {
         "category": "Schools / K-12",
-        "count": 4
+        "count": 7
       }
     ],
     "images": {
-      "total": 4972,
-      "with_image": 782,
+      "total": 4928,
+      "with_image": 801,
       "by_source": [
         {
           "source": "Riley Street Art Supply",
@@ -14363,8 +14473,8 @@
         },
         {
           "source": "Santa Rosa Junior College",
-          "total": 152,
-          "with_image": 152
+          "total": 148,
+          "with_image": 148
         },
         {
           "source": "Indivisible Sonoma County (Mobilize)",
@@ -14372,9 +14482,14 @@
           "with_image": 70
         },
         {
+          "source": "Rancho Nicasio",
+          "total": 27,
+          "with_image": 27
+        },
+        {
           "source": "Children's Museum of Sonoma County",
-          "total": 26,
-          "with_image": 22
+          "total": 25,
+          "with_image": 21
         },
         {
           "source": "California Bluegrass Association",
@@ -14382,19 +14497,19 @@
           "with_image": 21
         },
         {
-          "source": "Sebastopol Calendar",
-          "total": 18,
-          "with_image": 18
-        },
-        {
           "source": "Center for Spiritual Living Santa Rosa",
           "total": 16,
           "with_image": 16
         },
         {
+          "source": "Sebastopol Calendar",
+          "total": 14,
+          "with_image": 14
+        },
+        {
           "source": "Little Saint",
-          "total": 11,
-          "with_image": 11
+          "total": 10,
+          "with_image": 10
         },
         {
           "source": "Sonoma County AA",
@@ -14402,19 +14517,19 @@
           "with_image": 4
         },
         {
+          "source": "Sonoma.com",
+          "total": 3,
+          "with_image": 3
+        },
+        {
           "source": "Gundlach Bundschu Winery",
           "total": 3,
           "with_image": 3
         },
         {
-          "source": "Sonoma.com",
+          "source": "Rancho Nicasio, North Bay Bohemian",
           "total": 2,
           "with_image": 2
-        },
-        {
-          "source": "Sonoma.com, North Bay Bohemian, Press Democrat",
-          "total": 1,
-          "with_image": 1
         },
         {
           "source": "North Bay Bohemian, Press Democrat, Sebastopol Calendar",
