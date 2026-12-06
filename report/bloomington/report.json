@@ -1,11 +1,11 @@
 {
   "city": "bloomington",
-  "generated": "2026-12-05T07:32:35.480382",
+  "generated": "2026-12-06T07:22:25.387609",
   "build": {
-    "generated": "2026-12-05T07:32:35.480382",
-    "total_events": 4713,
-    "prev_total_events": 4804,
-    "delta": -91
+    "generated": "2026-12-06T07:22:25.387609",
+    "total_events": 4635,
+    "prev_total_events": 4713,
+    "delta": -78
   },
   "problems": [
     {
@@ -35,37 +35,25 @@
     {
       "severity": 1,
       "kind": "broken_feed",
-      "title": "events_search_events_ics_ics is serving html, not ICS",
-      "detail": "no good build in recorded history; broken since 2026-09-06",
+      "title": "events_monroe_lake_296_calendar_ics is serving unknown, not ICS",
+      "detail": "was 2 events on 2026-12-05; broken since 2026-12-06",
+      "feed": "events_monroe_lake_296_calendar_ics",
+      "repro": {
+        "display": "Monroe Lake DNR",
+        "source": "https://events.in.gov/monroe_lake_296/calendar.ics",
+        "command": "curl -sL -A 'Mozilla/5.0' 'https://events.in.gov/monroe_lake_296/calendar.ics' | grep -c 'BEGIN:VEVENT'"
+      }
+    },
+    {
+      "severity": 1,
+      "kind": "broken_feed",
+      "title": "events_search_events_ics_ics is serving unknown, not ICS",
+      "detail": "no good build in recorded history; broken since 2026-09-07",
       "feed": "events_search_events_ics_ics",
       "repro": {
         "display": "Indiana State Events",
         "source": "https://events.in.gov/search/events.ics.ics?event_types%5B%5D=49056849667840",
         "command": "curl -sL -A 'Mozilla/5.0' 'https://events.in.gov/search/events.ics.ics?event_types%5B%5D=49056849667840' | grep -c 'BEGIN:VEVENT'"
-      }
-    },
-    {
-      "severity": 1,
-      "kind": "broken_feed",
-      "title": "firstuc is serving html, not ICS",
-      "detail": "no good build in recorded history; broken since 2026-12-05",
-      "feed": "firstuc",
-      "repro": {
-        "display": "First United Church",
-        "source": "https://firstuc.org/events/?ical=1",
-        "command": "curl -sL -A 'Mozilla/5.0' 'https://firstuc.org/events/?ical=1' | grep -c 'BEGIN:VEVENT'"
-      }
-    },
-    {
-      "severity": 1,
-      "kind": "broken_feed",
-      "title": "hardtruth is serving html, not ICS",
-      "detail": "no good build in recorded history; broken since 2026-12-05",
-      "feed": "hardtruth",
-      "repro": {
-        "display": "Hard Truth Distilling Co.",
-        "source": "https://hardtruth.com/events/?post_type=tribe_events&ical=1&eventDisplay=list",
-        "command": "curl -sL -A 'Mozilla/5.0' 'https://hardtruth.com/events/?post_type=tribe_events&ical=1&eventDisplay=list' | grep -c 'BEGIN:VEVENT'"
       }
     },
     {
@@ -84,7 +72,7 @@
       "severity": 1,
       "kind": "broken_feed",
       "title": "wonderlab is serving html, not ICS",
-      "detail": "no good build in recorded history; broken since 2026-09-06",
+      "detail": "no good build in recorded history; broken since 2026-09-07",
       "feed": "wonderlab",
       "repro": {
         "display": "WonderLab Museum",
@@ -119,13 +107,13 @@
     {
       "severity": 2,
       "kind": "newly_silent",
-      "title": "buskirk_chumley went silent (valid calendar, 0 events)",
-      "detail": "was 14 events on 2026-12-04",
-      "feed": "buskirk_chumley",
+      "title": "eventbrite_gallery_vault went silent (valid calendar, 0 events)",
+      "detail": "was 2 events on 2026-12-05",
+      "feed": "eventbrite_gallery_vault",
       "repro": {
-        "display": "Buskirk-Chumley Theater",
-        "source": "python scrapers/buskirk_chumley.py",
-        "command": "python scrapers/buskirk_chumley.py"
+        "display": "Gallery at the Vault",
+        "source": "python scrapers/eventbrite.py --url \"https://www.eventbrite.com/o/31640015525\" --name \"Gallery at the Vault\" -o cities/bloomington/eventbrite_gallery_vault.ics",
+        "command": "python scrapers/eventbrite.py --url \"https://www.eventbrite.com/o/31640015525\" --name \"Gallery at the Vault\" -o cities/bloomington/eventbrite_gallery_vault.ics"
       }
     },
     {
@@ -143,6 +131,66 @@
     {
       "severity": 2,
       "kind": "newly_silent",
+      "title": "maxpreps_bloomington_north went silent (valid calendar, 0 events)",
+      "detail": "was 5 events on 2026-12-05",
+      "feed": "maxpreps_bloomington_north",
+      "repro": {
+        "display": "Bloomington North Athletics",
+        "source": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/in/bloomington/bloomington-north-cougars/events/\" --name \"Bloomington North Athletics\" --timezone \"America/Indiana/Indianapolis\"",
+        "command": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/in/bloomington/bloomington-north-cougars/events/\" --name \"Bloomington North Athletics\" --timezone \"America/Indiana/Indianapolis\""
+      }
+    },
+    {
+      "severity": 2,
+      "kind": "newly_silent",
+      "title": "maxpreps_bloomington_south went silent (valid calendar, 0 events)",
+      "detail": "was 3 events on 2026-12-05",
+      "feed": "maxpreps_bloomington_south",
+      "repro": {
+        "display": "Bloomington South Athletics",
+        "source": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/in/bloomington/bloomington-south-panthers/events/\" --name \"Bloomington South Athletics\" --timezone \"America/Indiana/Indianapolis\"",
+        "command": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/in/bloomington/bloomington-south-panthers/events/\" --name \"Bloomington South Athletics\" --timezone \"America/Indiana/Indianapolis\""
+      }
+    },
+    {
+      "severity": 2,
+      "kind": "newly_silent",
+      "title": "maxpreps_brown_county went silent (valid calendar, 0 events)",
+      "detail": "was 1 events on 2026-12-05",
+      "feed": "maxpreps_brown_county",
+      "repro": {
+        "display": "Brown County Athletics",
+        "source": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/in/nashville/brown-county-eagles/events/\" --name \"Brown County Athletics\" --timezone \"America/Indiana/Indianapolis\"",
+        "command": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/in/nashville/brown-county-eagles/events/\" --name \"Brown County Athletics\" --timezone \"America/Indiana/Indianapolis\""
+      }
+    },
+    {
+      "severity": 2,
+      "kind": "newly_silent",
+      "title": "maxpreps_eastern_greene went silent (valid calendar, 0 events)",
+      "detail": "was 4 events on 2026-12-05",
+      "feed": "maxpreps_eastern_greene",
+      "repro": {
+        "display": "Eastern Greene Athletics",
+        "source": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/in/bloomfield/eastern-greene-thunderbirds/events/\" --name \"Eastern Greene Athletics\" --timezone \"America/Indiana/Indianapolis\"",
+        "command": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/in/bloomfield/eastern-greene-thunderbirds/events/\" --name \"Eastern Greene Athletics\" --timezone \"America/Indiana/Indianapolis\""
+      }
+    },
+    {
+      "severity": 2,
+      "kind": "newly_silent",
+      "title": "maxpreps_edgewood went silent (valid calendar, 0 events)",
+      "detail": "was 2 events on 2026-12-05",
+      "feed": "maxpreps_edgewood",
+      "repro": {
+        "display": "Edgewood Athletics",
+        "source": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/in/ellettsville/edgewood-mustangs/events/\" --name \"Edgewood Athletics\" --timezone \"America/Indiana/Indianapolis\"",
+        "command": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/in/ellettsville/edgewood-mustangs/events/\" --name \"Edgewood Athletics\" --timezone \"America/Indiana/Indianapolis\""
+      }
+    },
+    {
+      "severity": 2,
+      "kind": "newly_silent",
       "title": "maxpreps_lighthouse_christian went silent (valid calendar, 0 events)",
       "detail": "was 1 events on 2026-12-04",
       "feed": "maxpreps_lighthouse_christian",
@@ -155,6 +203,18 @@
     {
       "severity": 2,
       "kind": "newly_silent",
+      "title": "maxpreps_martinsville went silent (valid calendar, 0 events)",
+      "detail": "was 1 events on 2026-12-05",
+      "feed": "maxpreps_martinsville",
+      "repro": {
+        "display": "Martinsville Athletics",
+        "source": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/in/martinsville/martinsville-artesians/events/\" --name \"Martinsville Athletics\" --timezone \"America/Indiana/Indianapolis\"",
+        "command": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/in/martinsville/martinsville-artesians/events/\" --name \"Martinsville Athletics\" --timezone \"America/Indiana/Indianapolis\""
+      }
+    },
+    {
+      "severity": 2,
+      "kind": "newly_silent",
       "title": "maxpreps_owen_valley went silent (valid calendar, 0 events)",
       "detail": "was 3 events on 2026-12-04",
       "feed": "maxpreps_owen_valley",
@@ -162,18 +222,6 @@
         "display": "Owen Valley Athletics",
         "source": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/in/spencer/owen-valley-patriots/events/\" --name \"Owen Valley Athletics\" --timezone \"America/Indiana/Indianapolis\"",
         "command": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/in/spencer/owen-valley-patriots/events/\" --name \"Owen Valley Athletics\" --timezone \"America/Indiana/Indianapolis\""
-      }
-    },
-    {
-      "severity": 2,
-      "kind": "newly_silent",
-      "title": "sycamore_land_trust went silent (valid calendar, 0 events)",
-      "detail": "was 5 events on 2026-12-04",
-      "feed": "sycamore_land_trust",
-      "repro": {
-        "display": "Sycamore Land Trust",
-        "source": "python scrapers/sycamore_land_trust.py",
-        "command": "python scrapers/sycamore_land_trust.py"
       }
     },
     {
@@ -254,7 +302,7 @@
       "feed": "browncountyinn_events_2",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet",
       "repro": {
         "display": "Brown County Inn",
@@ -266,7 +314,7 @@
       "feed": "cicada_cinema",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet",
       "repro": {
         "display": "Cicada Cinema",
@@ -278,7 +326,7 @@
       "feed": "dice_orbit_room",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet",
       "repro": {
         "display": "The Orbit Room",
@@ -290,7 +338,7 @@
       "feed": "dzpdualvwspgqghrysyz_functions_v1",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet",
       "repro": {
         "display": "The Night",
@@ -314,7 +362,7 @@
       "feed": "eventbrite_big_red_liquors",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet",
       "repro": {
         "display": "Big Red Liquors",
@@ -338,7 +386,7 @@
       "feed": "eventbrite_exodus",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet",
       "repro": {
         "display": "Exodus Refugee Immigration",
@@ -362,7 +410,7 @@
       "feed": "eventbrite_gaden",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet",
       "repro": {
         "display": "Gaden KhachoeShing Monastery",
@@ -386,7 +434,7 @@
       "feed": "eventbrite_reviving_hope",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet",
       "repro": {
         "display": "Reviving Hope for the Nations",
@@ -398,7 +446,7 @@
       "feed": "eventbrite_story_inn",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet",
       "repro": {
         "display": "Story Inn",
@@ -410,7 +458,7 @@
       "feed": "eventbrite_the_tap",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet",
       "repro": {
         "display": "The Tap",
@@ -422,7 +470,7 @@
       "feed": "events_livewhale_218",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet",
       "repro": {
         "display": "IU Theatre & Dance",
@@ -446,7 +494,7 @@
       "feed": "gcal_2gd73d7gc46mstrdnr6k7v7b2o_group_calendar_google_com",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet",
       "repro": {
         "display": "B-Square: Critical Mass",
@@ -458,7 +506,7 @@
       "feed": "gcal_4dj0guhji982ca5k90ljeliul0_group_calendar_google_com",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet",
       "repro": {
         "display": "B-Square: Misc Civic Events",
@@ -470,7 +518,7 @@
       "feed": "gcal_bloominglabs",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet",
       "repro": {
         "display": "Bloominglabs Makerspace",
@@ -482,7 +530,7 @@
       "feed": "gcal_c_02o6fd3erhdmhe4oc5so149ir0_group_calendar_google_com",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet",
       "repro": {
         "display": "B-Square: BPTC Public Meetings",
@@ -542,7 +590,7 @@
       "feed": "habitat",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet",
       "repro": {
         "display": "Habitat for Humanity Monroe County",
@@ -554,7 +602,7 @@
       "feed": "mcct",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet",
       "repro": {
         "display": "Monroe County Civic Theater",
@@ -575,22 +623,10 @@
       }
     },
     {
-      "feed": "monroe_county_history_center",
-      "was": null,
-      "was_date": null,
-      "silent_since": "2026-12-05",
-      "content": "quiet",
-      "repro": {
-        "display": "Monroe County History Center",
-        "source": "python scrapers/monroe_county_history_center.py --output cities/bloomington/monroe_county_history_center.ics",
-        "command": "python scrapers/monroe_county_history_center.py --output cities/bloomington/monroe_county_history_center.ics"
-      }
-    },
-    {
       "feed": "off_night_productions",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet",
       "repro": {
         "display": "Off Night Productions",
@@ -602,7 +638,7 @@
       "feed": "peoples_market",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet",
       "repro": {
         "display": "People's Market",
@@ -614,7 +650,7 @@
       "feed": "songkick_blockhouse",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet",
       "repro": {
         "display": "Blockhouse Bar",
@@ -626,7 +662,7 @@
       "feed": "tm_bill_armstrong",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet",
       "repro": {
         "display": "Bill Armstrong Stadium",
@@ -638,7 +674,7 @@
       "feed": "tm_iu_cinema",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet",
       "repro": {
         "display": "IU Cinema",
@@ -650,7 +686,7 @@
       "feed": "tm_musical_arts_center",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet",
       "repro": {
         "display": "IU Musical Arts Center",
@@ -662,7 +698,7 @@
       "feed": "tm_ruth_halls",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet",
       "repro": {
         "display": "Ruth N Halls Theatre",
@@ -674,7 +710,7 @@
       "feed": "tm_wells_metz",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet",
       "repro": {
         "display": "Wells Metz Theatre",
@@ -698,7 +734,7 @@
       "feed": "upland_brewing",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet",
       "repro": {
         "display": "Upland Brewing",
@@ -726,14 +762,7 @@
       "feed": "browncountyinn_events_2",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
-      "content": "quiet"
-    },
-    {
-      "feed": "buskirk_chumley",
-      "was": 14,
-      "was_date": "2026-12-04",
-      "silent_since": "2026-12-05",
+      "silent_since": "2026-09-07",
       "content": "quiet"
     },
     {
@@ -747,21 +776,21 @@
       "feed": "cicada_cinema",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet"
     },
     {
       "feed": "dice_orbit_room",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet"
     },
     {
       "feed": "dzpdualvwspgqghrysyz_functions_v1",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet"
     },
     {
@@ -782,7 +811,7 @@
       "feed": "eventbrite_big_red_liquors",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet"
     },
     {
@@ -796,7 +825,7 @@
       "feed": "eventbrite_exodus",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet"
     },
     {
@@ -810,7 +839,14 @@
       "feed": "eventbrite_gaden",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
+      "content": "quiet"
+    },
+    {
+      "feed": "eventbrite_gallery_vault",
+      "was": 2,
+      "was_date": "2026-12-05",
+      "silent_since": "2026-12-06",
       "content": "quiet"
     },
     {
@@ -824,43 +860,43 @@
       "feed": "eventbrite_reviving_hope",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet"
     },
     {
       "feed": "eventbrite_story_inn",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet"
     },
     {
       "feed": "eventbrite_the_tap",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet"
     },
     {
       "feed": "events_livewhale_218",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet"
+    },
+    {
+      "feed": "events_monroe_lake_296_calendar_ics",
+      "was": 2,
+      "was_date": "2026-12-05",
+      "silent_since": "2026-12-06",
+      "content": "not_ics:unknown"
     },
     {
       "feed": "events_search_events_ics_ics",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
-      "content": "not_ics:html"
-    },
-    {
-      "feed": "firstuc",
-      "was": null,
-      "was_date": null,
-      "silent_since": "2026-12-05",
-      "content": "not_ics:html"
+      "silent_since": "2026-09-07",
+      "content": "not_ics:unknown"
     },
     {
       "feed": "gcal_2db8c2cf65a3558e38c4caaea43cb56e722090235237a95f137b087306353e51",
@@ -873,21 +909,21 @@
       "feed": "gcal_2gd73d7gc46mstrdnr6k7v7b2o_group_calendar_google_com",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet"
     },
     {
       "feed": "gcal_4dj0guhji982ca5k90ljeliul0_group_calendar_google_com",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet"
     },
     {
       "feed": "gcal_bloominglabs",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet"
     },
     {
@@ -901,7 +937,7 @@
       "feed": "gcal_c_02o6fd3erhdmhe4oc5so149ir0_group_calendar_google_com",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet"
     },
     {
@@ -936,21 +972,56 @@
       "feed": "habitat",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet"
     },
     {
-      "feed": "hardtruth",
-      "was": null,
-      "was_date": null,
-      "silent_since": "2026-12-05",
-      "content": "not_ics:html"
+      "feed": "maxpreps_bloomington_north",
+      "was": 5,
+      "was_date": "2026-12-05",
+      "silent_since": "2026-12-06",
+      "content": "quiet"
+    },
+    {
+      "feed": "maxpreps_bloomington_south",
+      "was": 3,
+      "was_date": "2026-12-05",
+      "silent_since": "2026-12-06",
+      "content": "quiet"
+    },
+    {
+      "feed": "maxpreps_brown_county",
+      "was": 1,
+      "was_date": "2026-12-05",
+      "silent_since": "2026-12-06",
+      "content": "quiet"
+    },
+    {
+      "feed": "maxpreps_eastern_greene",
+      "was": 4,
+      "was_date": "2026-12-05",
+      "silent_since": "2026-12-06",
+      "content": "quiet"
+    },
+    {
+      "feed": "maxpreps_edgewood",
+      "was": 2,
+      "was_date": "2026-12-05",
+      "silent_since": "2026-12-06",
+      "content": "quiet"
     },
     {
       "feed": "maxpreps_lighthouse_christian",
       "was": 1,
       "was_date": "2026-12-04",
       "silent_since": "2026-12-05",
+      "content": "quiet"
+    },
+    {
+      "feed": "maxpreps_martinsville",
+      "was": 1,
+      "was_date": "2026-12-05",
+      "silent_since": "2026-12-06",
       "content": "quiet"
     },
     {
@@ -964,7 +1035,7 @@
       "feed": "mcct",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet"
     },
     {
@@ -972,13 +1043,6 @@
       "was": 1,
       "was_date": "2026-10-11",
       "silent_since": "2026-10-12",
-      "content": "quiet"
-    },
-    {
-      "feed": "monroe_county_history_center",
-      "was": null,
-      "was_date": null,
-      "silent_since": "2026-12-05",
       "content": "quiet"
     },
     {
@@ -992,42 +1056,35 @@
       "feed": "off_night_productions",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet"
     },
     {
       "feed": "peoples_market",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet"
     },
     {
       "feed": "songkick_blockhouse",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
-      "content": "quiet"
-    },
-    {
-      "feed": "sycamore_land_trust",
-      "was": 5,
-      "was_date": "2026-12-04",
-      "silent_since": "2026-12-05",
+      "silent_since": "2026-09-07",
       "content": "quiet"
     },
     {
       "feed": "tm_bill_armstrong",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet"
     },
     {
       "feed": "tm_iu_cinema",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet"
     },
     {
@@ -1041,21 +1098,21 @@
       "feed": "tm_musical_arts_center",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet"
     },
     {
       "feed": "tm_ruth_halls",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet"
     },
     {
       "feed": "tm_wells_metz",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet"
     },
     {
@@ -1069,14 +1126,14 @@
       "feed": "upland_brewing",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "quiet"
     },
     {
       "feed": "wonderlab",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-06",
+      "silent_since": "2026-09-07",
       "content": "not_ics:html"
     },
     {
@@ -1091,14 +1148,6 @@
   "ongoing_errors": [],
   "tz_anomalies": [],
   "recent_anomalies": [
-    {
-      "type": "zero_events",
-      "message": "Feed returned 0 events (was 3)",
-      "severity": "info",
-      "date": "2026-11-28",
-      "city": "bloomington",
-      "feed": "bloomington_community_band"
-    },
     {
       "type": "zero_events",
       "message": "Feed returned 0 events (was 18)",
@@ -1266,6 +1315,70 @@
       "date": "2026-12-05",
       "city": "bloomington",
       "feed": "sycamore_land_trust"
+    },
+    {
+      "type": "zero_events",
+      "message": "Feed returned 0 events (was 2)",
+      "severity": "info",
+      "date": "2026-12-06",
+      "city": "bloomington",
+      "feed": "eventbrite_gallery_vault"
+    },
+    {
+      "type": "zero_events",
+      "message": "Feed returned 0 events (was 2)",
+      "severity": "info",
+      "date": "2026-12-06",
+      "city": "bloomington",
+      "feed": "events_monroe_lake_296_calendar_ics"
+    },
+    {
+      "type": "zero_events",
+      "message": "Feed returned 0 events (was 5)",
+      "severity": "info",
+      "date": "2026-12-06",
+      "city": "bloomington",
+      "feed": "maxpreps_bloomington_north"
+    },
+    {
+      "type": "zero_events",
+      "message": "Feed returned 0 events (was 3)",
+      "severity": "info",
+      "date": "2026-12-06",
+      "city": "bloomington",
+      "feed": "maxpreps_bloomington_south"
+    },
+    {
+      "type": "zero_events",
+      "message": "Feed returned 0 events (was 1)",
+      "severity": "info",
+      "date": "2026-12-06",
+      "city": "bloomington",
+      "feed": "maxpreps_brown_county"
+    },
+    {
+      "type": "zero_events",
+      "message": "Feed returned 0 events (was 4)",
+      "severity": "info",
+      "date": "2026-12-06",
+      "city": "bloomington",
+      "feed": "maxpreps_eastern_greene"
+    },
+    {
+      "type": "zero_events",
+      "message": "Feed returned 0 events (was 2)",
+      "severity": "info",
+      "date": "2026-12-06",
+      "city": "bloomington",
+      "feed": "maxpreps_edgewood"
+    },
+    {
+      "type": "zero_events",
+      "message": "Feed returned 0 events (was 1)",
+      "severity": "info",
+      "date": "2026-12-06",
+      "city": "bloomington",
+      "feed": "maxpreps_martinsville"
     }
   ],
   "detail": {
@@ -1275,10 +1388,6 @@
         "error": null,
         "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 2
-          },
           {
             "date": "2026-11-06",
             "count": 2
@@ -1394,18 +1503,18 @@
           {
             "date": "2026-12-05",
             "count": 0
+          },
+          {
+            "date": "2026-12-06",
+            "count": 0
           }
         ]
       },
       "bloomington_arts_today": {
-        "count": 51,
+        "count": 48,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 99
-          },
           {
             "date": "2026-11-06",
             "count": 99
@@ -1521,6 +1630,10 @@
           {
             "date": "2026-12-05",
             "count": 51
+          },
+          {
+            "date": "2026-12-06",
+            "count": 48
           }
         ]
       },
@@ -1529,10 +1642,6 @@
         "error": null,
         "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 0
-          },
           {
             "date": "2026-11-06",
             "count": 0
@@ -1647,6 +1756,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
@@ -1657,10 +1770,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 3
-          },
-          {
             "date": "2026-11-06",
             "count": 3
           },
@@ -1775,6 +1884,10 @@
           {
             "date": "2026-12-05",
             "count": 3
+          },
+          {
+            "date": "2026-12-06",
+            "count": 3
           }
         ]
       },
@@ -1783,10 +1896,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 10
-          },
           {
             "date": "2026-11-06",
             "count": 10
@@ -1902,6 +2011,10 @@
           {
             "date": "2026-12-05",
             "count": 6
+          },
+          {
+            "date": "2026-12-06",
+            "count": 6
           }
         ]
       },
@@ -1910,10 +2023,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 10
-          },
           {
             "date": "2026-11-06",
             "count": 10
@@ -2029,6 +2138,10 @@
           {
             "date": "2026-12-05",
             "count": 7
+          },
+          {
+            "date": "2026-12-06",
+            "count": 7
           }
         ]
       },
@@ -2037,10 +2150,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 0
-          },
           {
             "date": "2026-11-06",
             "count": 3
@@ -2156,6 +2265,10 @@
           {
             "date": "2026-12-05",
             "count": 4
+          },
+          {
+            "date": "2026-12-06",
+            "count": 4
           }
         ]
       },
@@ -2164,10 +2277,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 19
-          },
           {
             "date": "2026-11-06",
             "count": 19
@@ -2283,6 +2392,10 @@
           {
             "date": "2026-12-05",
             "count": 10
+          },
+          {
+            "date": "2026-12-06",
+            "count": 10
           }
         ]
       },
@@ -2291,10 +2404,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 30
-          },
           {
             "date": "2026-11-06",
             "count": 30
@@ -2410,18 +2519,18 @@
           {
             "date": "2026-12-05",
             "count": 25
+          },
+          {
+            "date": "2026-12-06",
+            "count": 25
           }
         ]
       },
       "browncounty": {
-        "count": 71,
+        "count": 64,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 93
-          },
           {
             "date": "2026-11-06",
             "count": 93
@@ -2537,6 +2646,10 @@
           {
             "date": "2026-12-05",
             "count": 71
+          },
+          {
+            "date": "2026-12-06",
+            "count": 64
           }
         ]
       },
@@ -2545,10 +2658,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 4
-          },
           {
             "date": "2026-11-06",
             "count": 4
@@ -2663,6 +2772,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 1
+          },
+          {
+            "date": "2026-12-06",
             "count": 1
           }
         ]
@@ -2673,10 +2786,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 0
           },
@@ -2791,6 +2900,10 @@
           {
             "date": "2026-12-05",
             "count": 0
+          },
+          {
+            "date": "2026-12-06",
+            "count": 0
           }
         ]
       },
@@ -2799,10 +2912,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 18
-          },
           {
             "date": "2026-11-06",
             "count": 17
@@ -2918,18 +3027,18 @@
           {
             "date": "2026-12-05",
             "count": 30
+          },
+          {
+            "date": "2026-12-06",
+            "count": 30
           }
         ]
       },
       "buskirk_chumley": {
-        "count": 0,
+        "count": 21,
         "error": null,
-        "content": "quiet",
+        "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 20
-          },
           {
             "date": "2026-11-06",
             "count": 21
@@ -3045,18 +3154,18 @@
           {
             "date": "2026-12-05",
             "count": 0
+          },
+          {
+            "date": "2026-12-06",
+            "count": 21
           }
         ]
       },
       "butlerwinery": {
-        "count": 7,
+        "count": 6,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 6
-          },
           {
             "date": "2026-11-06",
             "count": 6
@@ -3172,6 +3281,10 @@
           {
             "date": "2026-12-05",
             "count": 7
+          },
+          {
+            "date": "2026-12-06",
+            "count": 6
           }
         ]
       },
@@ -3180,10 +3293,6 @@
         "error": null,
         "content": "not_ics:unknown",
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 0
-          },
           {
             "date": "2026-11-06",
             "count": 0
@@ -3299,18 +3408,18 @@
           {
             "date": "2026-12-05",
             "count": 0
+          },
+          {
+            "date": "2026-12-06",
+            "count": 0
           }
         ]
       },
       "campuslabs_iub": {
-        "count": 500,
+        "count": 493,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 780
-          },
           {
             "date": "2026-11-06",
             "count": 743
@@ -3426,6 +3535,10 @@
           {
             "date": "2026-12-05",
             "count": 500
+          },
+          {
+            "date": "2026-12-06",
+            "count": 493
           }
         ]
       },
@@ -3434,10 +3547,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 12
-          },
           {
             "date": "2026-11-06",
             "count": 11
@@ -3553,6 +3662,10 @@
           {
             "date": "2026-12-05",
             "count": 16
+          },
+          {
+            "date": "2026-12-06",
+            "count": 16
           }
         ]
       },
@@ -3561,10 +3674,6 @@
         "error": null,
         "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 0
-          },
           {
             "date": "2026-11-06",
             "count": 0
@@ -3680,18 +3789,18 @@
           {
             "date": "2026-12-05",
             "count": 0
+          },
+          {
+            "date": "2026-12-06",
+            "count": 0
           }
         ]
       },
       "comedy_attic": {
-        "count": 54,
+        "count": 52,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 55
-          },
           {
             "date": "2026-11-06",
             "count": 56
@@ -3807,6 +3916,10 @@
           {
             "date": "2026-12-05",
             "count": 54
+          },
+          {
+            "date": "2026-12-06",
+            "count": 52
           }
         ]
       },
@@ -3815,10 +3928,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 48
-          },
           {
             "date": "2026-11-06",
             "count": 49
@@ -3933,6 +4042,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 50
+          },
+          {
+            "date": "2026-12-06",
             "count": 50
           }
         ]
@@ -3943,10 +4056,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 0
           },
@@ -4060,6 +4169,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
@@ -4070,10 +4183,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 0
           },
@@ -4187,6 +4296,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
@@ -4197,10 +4310,6 @@
         "content": "not_ics:html",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 27
-          },
-          {
             "date": "2026-11-06",
             "count": 27
           },
@@ -4314,19 +4423,19 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
       },
       "ellettsvillechurchofchrist_about": {
-        "count": 104,
+        "count": 107,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 105
-          },
           {
             "date": "2026-11-06",
             "count": 104
@@ -4442,6 +4551,10 @@
           {
             "date": "2026-12-05",
             "count": 104
+          },
+          {
+            "date": "2026-12-06",
+            "count": 107
           }
         ]
       },
@@ -4451,10 +4564,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 0
           },
@@ -4568,6 +4677,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
@@ -4578,10 +4691,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 0
           },
@@ -4695,6 +4804,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
@@ -4705,10 +4818,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 1
-          },
-          {
             "date": "2026-11-06",
             "count": 1
           },
@@ -4822,6 +4931,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
@@ -4832,10 +4945,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 0
           },
@@ -4949,6 +5058,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
@@ -4959,10 +5072,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 1
           },
@@ -5076,6 +5185,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
@@ -5086,10 +5199,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 0
           },
@@ -5203,19 +5312,19 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
       },
       "eventbrite_gallery_vault": {
-        "count": 2,
+        "count": 0,
         "error": null,
-        "content": null,
+        "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 4
-          },
           {
             "date": "2026-11-06",
             "count": 4
@@ -5331,18 +5440,18 @@
           {
             "date": "2026-12-05",
             "count": 2
+          },
+          {
+            "date": "2026-12-06",
+            "count": 0
           }
         ]
       },
       "eventbrite_martinsville_arts": {
-        "count": 3,
+        "count": 2,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 8
-          },
           {
             "date": "2026-11-06",
             "count": 8
@@ -5458,6 +5567,10 @@
           {
             "date": "2026-12-05",
             "count": 3
+          },
+          {
+            "date": "2026-12-06",
+            "count": 2
           }
         ]
       },
@@ -5467,10 +5580,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 7
-          },
-          {
             "date": "2026-11-06",
             "count": 7
           },
@@ -5584,6 +5693,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 6
+          },
+          {
+            "date": "2026-12-06",
             "count": 6
           }
         ]
@@ -5594,10 +5707,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 0
           },
@@ -5711,6 +5820,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
@@ -5721,10 +5834,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 0
           },
@@ -5838,6 +5947,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
@@ -5848,10 +5961,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 0
           },
@@ -5965,6 +6074,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
@@ -5975,10 +6088,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 0
           },
@@ -6093,18 +6202,18 @@
           {
             "date": "2026-12-05",
             "count": 0
+          },
+          {
+            "date": "2026-12-06",
+            "count": 0
           }
         ]
       },
       "events_livewhale_11": {
-        "count": 106,
+        "count": 103,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 187
-          },
           {
             "date": "2026-11-06",
             "count": 177
@@ -6220,18 +6329,18 @@
           {
             "date": "2026-12-05",
             "count": 106
+          },
+          {
+            "date": "2026-12-06",
+            "count": 103
           }
         ]
       },
       "events_livewhale_130": {
-        "count": 20,
+        "count": 19,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 99
-          },
           {
             "date": "2026-11-06",
             "count": 92
@@ -6347,6 +6456,10 @@
           {
             "date": "2026-12-05",
             "count": 20
+          },
+          {
+            "date": "2026-12-06",
+            "count": 19
           }
         ]
       },
@@ -6355,10 +6468,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 55
-          },
           {
             "date": "2026-11-06",
             "count": 52
@@ -6474,6 +6583,10 @@
           {
             "date": "2026-12-05",
             "count": 24
+          },
+          {
+            "date": "2026-12-06",
+            "count": 24
           }
         ]
       },
@@ -6482,10 +6595,6 @@
         "error": null,
         "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 0
-          },
           {
             "date": "2026-11-06",
             "count": 0
@@ -6600,6 +6709,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
@@ -6610,10 +6723,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 1
-          },
-          {
             "date": "2026-11-06",
             "count": 1
           },
@@ -6728,18 +6837,18 @@
           {
             "date": "2026-12-05",
             "count": 1
+          },
+          {
+            "date": "2026-12-06",
+            "count": 1
           }
         ]
       },
       "events_livewhale_234": {
-        "count": 40,
+        "count": 39,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 33
-          },
           {
             "date": "2026-11-06",
             "count": 29
@@ -6855,6 +6964,10 @@
           {
             "date": "2026-12-05",
             "count": 40
+          },
+          {
+            "date": "2026-12-06",
+            "count": 39
           }
         ]
       },
@@ -6863,10 +6976,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 0
-          },
           {
             "date": "2026-11-06",
             "count": 0
@@ -6982,6 +7091,10 @@
           {
             "date": "2026-12-05",
             "count": 1
+          },
+          {
+            "date": "2026-12-06",
+            "count": 1
           }
         ]
       },
@@ -6990,10 +7103,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 11
-          },
           {
             "date": "2026-11-06",
             "count": 11
@@ -7109,18 +7218,18 @@
           {
             "date": "2026-12-05",
             "count": 4
+          },
+          {
+            "date": "2026-12-06",
+            "count": 4
           }
         ]
       },
       "events_livewhale_261": {
-        "count": 20,
+        "count": 18,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 52
-          },
           {
             "date": "2026-11-06",
             "count": 50
@@ -7236,6 +7345,10 @@
           {
             "date": "2026-12-05",
             "count": 20
+          },
+          {
+            "date": "2026-12-06",
+            "count": 18
           }
         ]
       },
@@ -7244,10 +7357,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 11
-          },
           {
             "date": "2026-11-06",
             "count": 11
@@ -7363,6 +7472,10 @@
           {
             "date": "2026-12-05",
             "count": 1
+          },
+          {
+            "date": "2026-12-06",
+            "count": 1
           }
         ]
       },
@@ -7371,10 +7484,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 22
-          },
           {
             "date": "2026-11-06",
             "count": 21
@@ -7490,6 +7599,10 @@
           {
             "date": "2026-12-05",
             "count": 4
+          },
+          {
+            "date": "2026-12-06",
+            "count": 4
           }
         ]
       },
@@ -7498,10 +7611,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 34
-          },
           {
             "date": "2026-11-06",
             "count": 42
@@ -7617,6 +7726,10 @@
           {
             "date": "2026-12-05",
             "count": 16
+          },
+          {
+            "date": "2026-12-06",
+            "count": 16
           }
         ]
       },
@@ -7625,10 +7738,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 6
-          },
           {
             "date": "2026-11-06",
             "count": 6
@@ -7744,18 +7853,18 @@
           {
             "date": "2026-12-05",
             "count": 3
+          },
+          {
+            "date": "2026-12-06",
+            "count": 3
           }
         ]
       },
       "events_livewhale_378": {
-        "count": 12,
+        "count": 11,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 19
-          },
           {
             "date": "2026-11-06",
             "count": 19
@@ -7871,6 +7980,10 @@
           {
             "date": "2026-12-05",
             "count": 12
+          },
+          {
+            "date": "2026-12-06",
+            "count": 11
           }
         ]
       },
@@ -7879,10 +7992,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 30
-          },
           {
             "date": "2026-11-06",
             "count": 30
@@ -7998,18 +8107,18 @@
           {
             "date": "2026-12-05",
             "count": 20
+          },
+          {
+            "date": "2026-12-06",
+            "count": 20
           }
         ]
       },
       "events_livewhale_56": {
-        "count": 327,
+        "count": 316,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 282
-          },
           {
             "date": "2026-11-06",
             "count": 272
@@ -8125,6 +8234,10 @@
           {
             "date": "2026-12-05",
             "count": 327
+          },
+          {
+            "date": "2026-12-06",
+            "count": 316
           }
         ]
       },
@@ -8133,10 +8246,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 19
-          },
           {
             "date": "2026-11-06",
             "count": 17
@@ -8252,6 +8361,10 @@
           {
             "date": "2026-12-05",
             "count": 16
+          },
+          {
+            "date": "2026-12-06",
+            "count": 16
           }
         ]
       },
@@ -8260,10 +8373,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 43
-          },
           {
             "date": "2026-11-06",
             "count": 39
@@ -8379,18 +8488,18 @@
           {
             "date": "2026-12-05",
             "count": 19
+          },
+          {
+            "date": "2026-12-06",
+            "count": 19
           }
         ]
       },
       "events_livewhale_81": {
-        "count": 14,
+        "count": 13,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 37
-          },
           {
             "date": "2026-11-06",
             "count": 36
@@ -8506,18 +8615,18 @@
           {
             "date": "2026-12-05",
             "count": 14
+          },
+          {
+            "date": "2026-12-06",
+            "count": 13
           }
         ]
       },
       "events_monroe_lake_296_calendar_ics": {
-        "count": 2,
+        "count": 0,
         "error": null,
-        "content": null,
+        "content": "not_ics:unknown",
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 5
-          },
           {
             "date": "2026-11-06",
             "count": 5
@@ -8633,6 +8742,10 @@
           {
             "date": "2026-12-05",
             "count": 2
+          },
+          {
+            "date": "2026-12-06",
+            "count": 0
           }
         ]
       },
@@ -8641,10 +8754,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 68
-          },
           {
             "date": "2026-11-06",
             "count": 100
@@ -8760,18 +8869,18 @@
           {
             "date": "2026-12-05",
             "count": 104
+          },
+          {
+            "date": "2026-12-06",
+            "count": 104
           }
         ]
       },
       "events_search_events_ics_ics": {
         "count": 0,
         "error": null,
-        "content": "not_ics:html",
+        "content": "not_ics:unknown",
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 0
-          },
           {
             "date": "2026-11-06",
             "count": 0
@@ -8886,19 +8995,19 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
       },
       "far_center": {
-        "count": 2,
+        "count": 1,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 4
-          },
           {
             "date": "2026-11-06",
             "count": 3
@@ -9014,17 +9123,10 @@
           {
             "date": "2026-12-05",
             "count": 2
-          }
-        ]
-      },
-      "firstuc": {
-        "count": 0,
-        "error": null,
-        "content": "not_ics:html",
-        "history": [
+          },
           {
-            "date": "2026-12-05",
-            "count": 0
+            "date": "2026-12-06",
+            "count": 1
           }
         ]
       },
@@ -9034,10 +9136,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 0
           },
@@ -9151,6 +9249,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
@@ -9161,10 +9263,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 0
           },
@@ -9279,6 +9377,10 @@
           {
             "date": "2026-12-05",
             "count": 0
+          },
+          {
+            "date": "2026-12-06",
+            "count": 0
           }
         ]
       },
@@ -9287,10 +9389,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 12
-          },
           {
             "date": "2026-11-06",
             "count": 12
@@ -9406,6 +9504,10 @@
           {
             "date": "2026-12-05",
             "count": 19
+          },
+          {
+            "date": "2026-12-06",
+            "count": 19
           }
         ]
       },
@@ -9414,10 +9516,6 @@
         "error": null,
         "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 0
-          },
           {
             "date": "2026-11-06",
             "count": 0
@@ -9533,6 +9631,10 @@
           {
             "date": "2026-12-05",
             "count": 0
+          },
+          {
+            "date": "2026-12-06",
+            "count": 0
           }
         ]
       },
@@ -9541,10 +9643,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 17
-          },
           {
             "date": "2026-11-06",
             "count": 17
@@ -9660,6 +9758,10 @@
           {
             "date": "2026-12-05",
             "count": 10
+          },
+          {
+            "date": "2026-12-06",
+            "count": 10
           }
         ]
       },
@@ -9668,10 +9770,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 8
-          },
           {
             "date": "2026-11-06",
             "count": 8
@@ -9786,6 +9884,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 7
+          },
+          {
+            "date": "2026-12-06",
             "count": 7
           }
         ]
@@ -9796,10 +9898,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 0
           },
@@ -9913,6 +10011,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
@@ -9923,10 +10025,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 2
-          },
-          {
             "date": "2026-11-06",
             "count": 2
           },
@@ -10041,6 +10139,10 @@
           {
             "date": "2026-12-05",
             "count": 0
+          },
+          {
+            "date": "2026-12-06",
+            "count": 0
           }
         ]
       },
@@ -10049,10 +10151,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 2
-          },
           {
             "date": "2026-11-06",
             "count": 4
@@ -10168,18 +10266,18 @@
           {
             "date": "2026-12-05",
             "count": 7
+          },
+          {
+            "date": "2026-12-06",
+            "count": 7
           }
         ]
       },
       "gcal_bloomington_in_gov_1rosks8nont4ebaq41tfgg8v7g_group_calendar_google_com": {
-        "count": 16,
+        "count": 15,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 31
-          },
           {
             "date": "2026-11-06",
             "count": 31
@@ -10295,18 +10393,18 @@
           {
             "date": "2026-12-05",
             "count": 16
+          },
+          {
+            "date": "2026-12-06",
+            "count": 15
           }
         ]
       },
       "gcal_bloomington_in_gov_35a6qiaiperdn7b1r6v2ksjlig_group_calendar_google_com": {
-        "count": 115,
+        "count": 114,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 116
-          },
           {
             "date": "2026-11-06",
             "count": 116
@@ -10422,6 +10520,10 @@
           {
             "date": "2026-12-05",
             "count": 115
+          },
+          {
+            "date": "2026-12-06",
+            "count": 114
           }
         ]
       },
@@ -10430,10 +10532,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 1
-          },
           {
             "date": "2026-11-06",
             "count": 1
@@ -10549,18 +10647,18 @@
           {
             "date": "2026-12-05",
             "count": 5
+          },
+          {
+            "date": "2026-12-06",
+            "count": 5
           }
         ]
       },
       "gcal_bloomington_in_gov_r7b1mkrme1r8uhl3b5amhb50bc_group_calendar_google_com": {
-        "count": 97,
+        "count": 96,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 100
-          },
           {
             "date": "2026-11-06",
             "count": 100
@@ -10676,6 +10774,10 @@
           {
             "date": "2026-12-05",
             "count": 97
+          },
+          {
+            "date": "2026-12-06",
+            "count": 96
           }
         ]
       },
@@ -10684,10 +10786,6 @@
         "error": null,
         "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 0
-          },
           {
             "date": "2026-11-06",
             "count": 0
@@ -10803,18 +10901,18 @@
           {
             "date": "2026-12-05",
             "count": 0
+          },
+          {
+            "date": "2026-12-06",
+            "count": 0
           }
         ]
       },
       "gcal_c_25e52423b2d0772255c59d0e398b655d5c121833814b7b9fc11f4ddd9cff195c_group_calendar_google_com": {
-        "count": 26,
+        "count": 25,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 31
-          },
           {
             "date": "2026-11-06",
             "count": 31
@@ -10930,6 +11028,10 @@
           {
             "date": "2026-12-05",
             "count": 26
+          },
+          {
+            "date": "2026-12-06",
+            "count": 25
           }
         ]
       },
@@ -10938,10 +11040,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 29
-          },
           {
             "date": "2026-11-06",
             "count": 28
@@ -11056,6 +11154,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 21
+          },
+          {
+            "date": "2026-12-06",
             "count": 21
           }
         ]
@@ -11066,10 +11168,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 1
-          },
-          {
             "date": "2026-11-06",
             "count": 1
           },
@@ -11183,6 +11281,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
@@ -11193,10 +11295,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 1
-          },
-          {
             "date": "2026-11-06",
             "count": 1
           },
@@ -11311,6 +11409,10 @@
           {
             "date": "2026-12-05",
             "count": 1
+          },
+          {
+            "date": "2026-12-06",
+            "count": 1
           }
         ]
       },
@@ -11319,10 +11421,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 55
-          },
           {
             "date": "2026-11-06",
             "count": 55
@@ -11438,18 +11536,18 @@
           {
             "date": "2026-12-05",
             "count": 25
+          },
+          {
+            "date": "2026-12-06",
+            "count": 25
           }
         ]
       },
       "gcal_e1egkmmhjj98nf0rgd2oa4u3ng": {
-        "count": 4,
+        "count": 3,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 12
-          },
           {
             "date": "2026-11-06",
             "count": 12
@@ -11565,6 +11663,10 @@
           {
             "date": "2026-12-05",
             "count": 4
+          },
+          {
+            "date": "2026-12-06",
+            "count": 3
           }
         ]
       },
@@ -11573,10 +11675,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 5
-          },
           {
             "date": "2026-11-06",
             "count": 5
@@ -11692,18 +11790,18 @@
           {
             "date": "2026-12-05",
             "count": 5
+          },
+          {
+            "date": "2026-12-06",
+            "count": 5
           }
         ]
       },
       "gcal_fpcbloomington_org_soip8veg9uk3hvpo3oj19bc5tg": {
-        "count": 32,
+        "count": 31,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 24
-          },
           {
             "date": "2026-11-06",
             "count": 23
@@ -11819,6 +11917,10 @@
           {
             "date": "2026-12-05",
             "count": 32
+          },
+          {
+            "date": "2026-12-06",
+            "count": 31
           }
         ]
       },
@@ -11827,10 +11929,6 @@
         "error": null,
         "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 2
-          },
           {
             "date": "2026-11-06",
             "count": 1
@@ -11945,6 +12043,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
@@ -11955,10 +12057,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 5
-          },
-          {
             "date": "2026-11-06",
             "count": 5
           },
@@ -12072,6 +12170,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 6
+          },
+          {
+            "date": "2026-12-06",
             "count": 6
           }
         ]
@@ -12082,10 +12184,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 0
           },
@@ -12199,6 +12297,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
@@ -12209,10 +12311,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 0
           },
@@ -12326,6 +12424,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
@@ -12336,10 +12438,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 0
           },
@@ -12453,6 +12551,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 1
+          },
+          {
+            "date": "2026-12-06",
             "count": 1
           }
         ]
@@ -12463,10 +12565,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 29
-          },
-          {
             "date": "2026-11-06",
             "count": 29
           },
@@ -12580,6 +12678,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 46
+          },
+          {
+            "date": "2026-12-06",
             "count": 46
           }
         ]
@@ -12590,10 +12692,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 8
-          },
-          {
             "date": "2026-11-06",
             "count": 7
           },
@@ -12707,6 +12805,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 7
+          },
+          {
+            "date": "2026-12-06",
             "count": 7
           }
         ]
@@ -12717,10 +12819,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 0
           },
@@ -12835,16 +12933,9 @@
           {
             "date": "2026-12-05",
             "count": 0
-          }
-        ]
-      },
-      "hardtruth": {
-        "count": 0,
-        "error": null,
-        "content": "not_ics:html",
-        "history": [
+          },
           {
-            "date": "2026-12-05",
+            "date": "2026-12-06",
             "count": 0
           }
         ]
@@ -12855,10 +12946,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 1
-          },
-          {
             "date": "2026-11-06",
             "count": 1
           },
@@ -12973,18 +13060,18 @@
           {
             "date": "2026-12-05",
             "count": 4
+          },
+          {
+            "date": "2026-12-06",
+            "count": 4
           }
         ]
       },
       "iu_athletics": {
-        "count": 97,
+        "count": 99,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 110
-          },
           {
             "date": "2026-11-06",
             "count": 105
@@ -13100,6 +13187,10 @@
           {
             "date": "2026-12-05",
             "count": 97
+          },
+          {
+            "date": "2026-12-06",
+            "count": 99
           }
         ]
       },
@@ -13108,10 +13199,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 9
-          },
           {
             "date": "2026-11-06",
             "count": 8
@@ -13227,6 +13314,10 @@
           {
             "date": "2026-12-05",
             "count": 1
+          },
+          {
+            "date": "2026-12-06",
+            "count": 1
           }
         ]
       },
@@ -13235,10 +13326,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 101
-          },
           {
             "date": "2026-11-06",
             "count": 101
@@ -13354,18 +13441,18 @@
           {
             "date": "2026-12-05",
             "count": 58
+          },
+          {
+            "date": "2026-12-06",
+            "count": 58
           }
         ]
       },
       "limestone_post": {
-        "count": 331,
+        "count": 325,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 399
-          },
           {
             "date": "2026-11-06",
             "count": 400
@@ -13481,18 +13568,18 @@
           {
             "date": "2026-12-05",
             "count": 331
+          },
+          {
+            "date": "2026-12-06",
+            "count": 325
           }
         ]
       },
       "localist_brown_county_sp": {
-        "count": 15,
+        "count": 14,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 16
-          },
           {
             "date": "2026-11-06",
             "count": 15
@@ -13608,11 +13695,15 @@
           {
             "date": "2026-12-05",
             "count": 15
+          },
+          {
+            "date": "2026-12-06",
+            "count": 14
           }
         ]
       },
       "localist_mccormicks_creek": {
-        "count": 40,
+        "count": 39,
         "error": null,
         "content": null,
         "history": [
@@ -13675,6 +13766,10 @@
           {
             "date": "2026-12-05",
             "count": 40
+          },
+          {
+            "date": "2026-12-06",
+            "count": 39
           }
         ]
       },
@@ -13726,6 +13821,10 @@
           {
             "date": "2026-12-05",
             "count": 2
+          },
+          {
+            "date": "2026-12-06",
+            "count": 2
           }
         ]
       },
@@ -13734,10 +13833,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 1
-          },
           {
             "date": "2026-11-06",
             "count": 1
@@ -13853,18 +13948,18 @@
           {
             "date": "2026-12-05",
             "count": 1
+          },
+          {
+            "date": "2026-12-06",
+            "count": 1
           }
         ]
       },
       "maxpreps_bloomington_north": {
-        "count": 5,
+        "count": 0,
         "error": null,
-        "content": null,
+        "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 2
-          },
           {
             "date": "2026-11-06",
             "count": 1
@@ -13980,18 +14075,18 @@
           {
             "date": "2026-12-05",
             "count": 5
+          },
+          {
+            "date": "2026-12-06",
+            "count": 0
           }
         ]
       },
       "maxpreps_bloomington_south": {
-        "count": 3,
+        "count": 0,
         "error": null,
-        "content": null,
+        "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 3
-          },
           {
             "date": "2026-11-06",
             "count": 3
@@ -14107,18 +14202,18 @@
           {
             "date": "2026-12-05",
             "count": 3
+          },
+          {
+            "date": "2026-12-06",
+            "count": 0
           }
         ]
       },
       "maxpreps_brown_county": {
-        "count": 1,
+        "count": 0,
         "error": null,
-        "content": null,
+        "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 3
-          },
           {
             "date": "2026-11-06",
             "count": 1
@@ -14234,18 +14329,18 @@
           {
             "date": "2026-12-05",
             "count": 1
+          },
+          {
+            "date": "2026-12-06",
+            "count": 0
           }
         ]
       },
       "maxpreps_eastern_greene": {
-        "count": 4,
+        "count": 0,
         "error": null,
-        "content": null,
+        "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 4
-          },
           {
             "date": "2026-11-06",
             "count": 2
@@ -14361,18 +14456,18 @@
           {
             "date": "2026-12-05",
             "count": 4
+          },
+          {
+            "date": "2026-12-06",
+            "count": 0
           }
         ]
       },
       "maxpreps_edgewood": {
-        "count": 2,
+        "count": 0,
         "error": null,
-        "content": null,
+        "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 1
-          },
           {
             "date": "2026-11-06",
             "count": 1
@@ -14488,6 +14583,10 @@
           {
             "date": "2026-12-05",
             "count": 2
+          },
+          {
+            "date": "2026-12-06",
+            "count": 0
           }
         ]
       },
@@ -14497,10 +14596,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 2
-          },
-          {
             "date": "2026-11-06",
             "count": 1
           },
@@ -14614,19 +14709,19 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
       },
       "maxpreps_martinsville": {
-        "count": 1,
+        "count": 0,
         "error": null,
-        "content": null,
+        "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 3
-          },
           {
             "date": "2026-11-06",
             "count": 1
@@ -14742,6 +14837,10 @@
           {
             "date": "2026-12-05",
             "count": 1
+          },
+          {
+            "date": "2026-12-06",
+            "count": 0
           }
         ]
       },
@@ -14750,10 +14849,6 @@
         "error": null,
         "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 0
-          },
           {
             "date": "2026-11-06",
             "count": 0
@@ -14868,6 +14963,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
@@ -14878,10 +14977,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 0
           },
@@ -14995,6 +15090,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
@@ -15005,10 +15104,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 10
-          },
-          {
             "date": "2026-11-06",
             "count": 10
           },
@@ -15122,6 +15217,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 10
+          },
+          {
+            "date": "2026-12-06",
             "count": 10
           }
         ]
@@ -15132,10 +15231,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 10
-          },
-          {
             "date": "2026-11-06",
             "count": 10
           },
@@ -15249,6 +15344,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 10
+          },
+          {
+            "date": "2026-12-06",
             "count": 10
           }
         ]
@@ -15259,10 +15358,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 3
-          },
-          {
             "date": "2026-11-06",
             "count": 3
           },
@@ -15376,6 +15471,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 3
+          },
+          {
+            "date": "2026-12-06",
             "count": 3
           }
         ]
@@ -15386,10 +15485,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 0
           },
@@ -15504,16 +15599,9 @@
           {
             "date": "2026-12-05",
             "count": 0
-          }
-        ]
-      },
-      "monroe_county_history_center": {
-        "count": 0,
-        "error": null,
-        "content": "quiet",
-        "history": [
+          },
           {
-            "date": "2026-12-05",
+            "date": "2026-12-06",
             "count": 0
           }
         ]
@@ -15524,10 +15612,6 @@
         "content": "not_ics:html",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 20
-          },
-          {
             "date": "2026-11-06",
             "count": 20
           },
@@ -15642,18 +15726,18 @@
           {
             "date": "2026-12-05",
             "count": 0
+          },
+          {
+            "date": "2026-12-06",
+            "count": 0
           }
         ]
       },
       "nami_bloomington": {
-        "count": 15,
+        "count": 16,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 15
-          },
           {
             "date": "2026-11-06",
             "count": 16
@@ -15769,6 +15853,10 @@
           {
             "date": "2026-12-05",
             "count": 15
+          },
+          {
+            "date": "2026-12-06",
+            "count": 16
           }
         ]
       },
@@ -15777,10 +15865,6 @@
         "error": null,
         "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 0
-          },
           {
             "date": "2026-11-06",
             "count": 0
@@ -15896,18 +15980,18 @@
           {
             "date": "2026-12-05",
             "count": 0
+          },
+          {
+            "date": "2026-12-06",
+            "count": 0
           }
         ]
       },
       "owen_county_library": {
-        "count": 14,
+        "count": 13,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 13
-          },
           {
             "date": "2026-11-06",
             "count": 12
@@ -16023,6 +16107,10 @@
           {
             "date": "2026-12-05",
             "count": 14
+          },
+          {
+            "date": "2026-12-06",
+            "count": 13
           }
         ]
       },
@@ -16031,10 +16119,6 @@
         "error": null,
         "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 0
-          },
           {
             "date": "2026-11-06",
             "count": 0
@@ -16150,18 +16234,18 @@
           {
             "date": "2026-12-05",
             "count": 0
+          },
+          {
+            "date": "2026-12-06",
+            "count": 0
           }
         ]
       },
       "pottery_house_studio": {
-        "count": 13,
+        "count": 10,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 9
-          },
           {
             "date": "2026-11-06",
             "count": 8
@@ -16277,18 +16361,18 @@
           {
             "date": "2026-12-05",
             "count": 13
+          },
+          {
+            "date": "2026-12-06",
+            "count": 10
           }
         ]
       },
       "rbbschools_cal_11": {
-        "count": 22,
+        "count": 20,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 24
-          },
           {
             "date": "2026-11-06",
             "count": 30
@@ -16404,18 +16488,18 @@
           {
             "date": "2026-12-05",
             "count": 22
+          },
+          {
+            "date": "2026-12-06",
+            "count": 20
           }
         ]
       },
       "rbbschools_cal_3": {
-        "count": 6,
+        "count": 5,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 7
-          },
           {
             "date": "2026-11-06",
             "count": 7
@@ -16531,6 +16615,10 @@
           {
             "date": "2026-12-05",
             "count": 6
+          },
+          {
+            "date": "2026-12-06",
+            "count": 5
           }
         ]
       },
@@ -16540,10 +16628,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 31
-          },
-          {
             "date": "2026-11-06",
             "count": 31
           },
@@ -16657,6 +16741,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 27
+          },
+          {
+            "date": "2026-12-06",
             "count": 27
           }
         ]
@@ -16667,10 +16755,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 4
-          },
-          {
             "date": "2026-11-06",
             "count": 4
           },
@@ -16784,19 +16868,19 @@
           },
           {
             "date": "2026-12-05",
+            "count": 3
+          },
+          {
+            "date": "2026-12-06",
             "count": 3
           }
         ]
       },
       "simpleview_mcc": {
-        "count": 6,
+        "count": 8,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 2
-          },
           {
             "date": "2026-11-06",
             "count": 2
@@ -16912,18 +16996,18 @@
           {
             "date": "2026-12-05",
             "count": 6
+          },
+          {
+            "date": "2026-12-06",
+            "count": 8
           }
         ]
       },
       "simpleview_morgan": {
-        "count": 13,
+        "count": 14,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 17
-          },
           {
             "date": "2026-11-06",
             "count": 18
@@ -17039,6 +17123,10 @@
           {
             "date": "2026-12-05",
             "count": 13
+          },
+          {
+            "date": "2026-12-06",
+            "count": 14
           }
         ]
       },
@@ -17048,10 +17136,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 0
           },
@@ -17165,19 +17249,19 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
       },
       "sycamore_land_trust": {
-        "count": 0,
+        "count": 6,
         "error": null,
-        "content": "quiet",
+        "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 8
-          },
           {
             "date": "2026-11-06",
             "count": 8
@@ -17293,6 +17377,10 @@
           {
             "date": "2026-12-05",
             "count": 0
+          },
+          {
+            "date": "2026-12-06",
+            "count": 6
           }
         ]
       },
@@ -17302,10 +17390,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 4
-          },
-          {
             "date": "2026-11-06",
             "count": 4
           },
@@ -17419,6 +17503,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 4
+          },
+          {
+            "date": "2026-12-06",
             "count": 4
           }
         ]
@@ -17429,10 +17517,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 23
-          },
-          {
             "date": "2026-11-06",
             "count": 22
           },
@@ -17546,6 +17630,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 24
+          },
+          {
+            "date": "2026-12-06",
             "count": 24
           }
         ]
@@ -17556,10 +17644,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 0
           },
@@ -17673,19 +17757,19 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
       },
       "tm_brown_county_music": {
-        "count": 19,
+        "count": 18,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 21
-          },
           {
             "date": "2026-11-06",
             "count": 22
@@ -17801,6 +17885,10 @@
           {
             "date": "2026-12-05",
             "count": 19
+          },
+          {
+            "date": "2026-12-06",
+            "count": 18
           }
         ]
       },
@@ -17810,10 +17898,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 0
           },
@@ -17927,6 +18011,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
@@ -17937,10 +18025,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 2
-          },
-          {
             "date": "2026-11-06",
             "count": 2
           },
@@ -18054,6 +18138,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
@@ -18064,10 +18152,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 0
           },
@@ -18181,6 +18265,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
@@ -18191,10 +18279,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 0
           },
@@ -18308,6 +18392,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
@@ -18318,10 +18406,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 0
           },
@@ -18435,6 +18519,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 0
+          },
+          {
+            "date": "2026-12-06",
             "count": 0
           }
         ]
@@ -18445,10 +18533,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-05",
-            "count": 0
-          },
-          {
             "date": "2026-11-06",
             "count": 0
           },
@@ -18563,18 +18647,18 @@
           {
             "date": "2026-12-05",
             "count": 0
+          },
+          {
+            "date": "2026-12-06",
+            "count": 0
           }
         ]
       },
       "tockify_bloomington.arts.calendar": {
-        "count": 296,
+        "count": 292,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 314
-          },
           {
             "date": "2026-11-06",
             "count": 329
@@ -18690,6 +18774,10 @@
           {
             "date": "2026-12-05",
             "count": 296
+          },
+          {
+            "date": "2026-12-06",
+            "count": 292
           }
         ]
       },
@@ -18698,10 +18786,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 226
-          },
           {
             "date": "2026-11-06",
             "count": 226
@@ -18817,6 +18901,10 @@
           {
             "date": "2026-12-05",
             "count": 222
+          },
+          {
+            "date": "2026-12-06",
+            "count": 222
           }
         ]
       },
@@ -18825,10 +18913,6 @@
         "error": null,
         "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 0
-          },
           {
             "date": "2026-11-06",
             "count": 0
@@ -18944,18 +19028,18 @@
           {
             "date": "2026-12-05",
             "count": 0
+          },
+          {
+            "date": "2026-12-06",
+            "count": 0
           }
         ]
       },
       "wfhb_calendar": {
-        "count": 158,
+        "count": 115,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 141
-          },
           {
             "date": "2026-11-06",
             "count": 171
@@ -19071,6 +19155,10 @@
           {
             "date": "2026-12-05",
             "count": 158
+          },
+          {
+            "date": "2026-12-06",
+            "count": 115
           }
         ]
       },
@@ -19079,10 +19167,6 @@
         "error": null,
         "content": "not_ics:html",
         "history": [
-          {
-            "date": "2026-11-05",
-            "count": 0
-          },
           {
             "date": "2026-11-06",
             "count": 0
@@ -19198,6 +19282,10 @@
           {
             "date": "2026-12-05",
             "count": 0
+          },
+          {
+            "date": "2026-12-06",
+            "count": 0
           }
         ]
       },
@@ -19248,6 +19336,10 @@
           },
           {
             "date": "2026-12-05",
+            "count": 2
+          },
+          {
+            "date": "2026-12-06",
             "count": 2
           }
         ]
@@ -19300,24 +19392,28 @@
           {
             "date": "2026-12-05",
             "count": 0
+          },
+          {
+            "date": "2026-12-06",
+            "count": 0
           }
         ]
       }
     },
     "url_quality": {
-      "total_with_url": 3145,
-      "total_events": 4713,
-      "unique_urls": 2015,
-      "generic_count": 155,
+      "total_with_url": 3069,
+      "total_events": 4635,
+      "unique_urls": 1949,
+      "generic_count": 151,
       "generic_domains": [
         {
           "domain": "letsgo.terrorware.com",
-          "events": 45,
+          "events": 43,
           "url": "https://letsgo.terrorware.com/"
         },
         {
           "domain": "www.rbbschools.net",
-          "events": 35,
+          "events": 34,
           "url": "https://www.rbbschools.net/calendar1"
         },
         {
@@ -19332,7 +19428,7 @@
         },
         {
           "domain": "www.playpensports.com",
-          "events": 14,
+          "events": 13,
           "url": "https://www.playpensports.com/"
         },
         {
@@ -19341,14 +19437,14 @@
           "url": "http://www.bigten.org/"
         }
       ],
-      "http_count": 97,
-      "http_domains": 54,
+      "http_count": 99,
+      "http_domains": 55,
       "source_specificity": [
         {
           "source": "Brown County Events",
-          "events": 619,
-          "unique_urls": 60,
-          "specificity_pct": 10
+          "events": 613,
+          "unique_urls": 54,
+          "specificity_pct": 9
         },
         {
           "source": "IU beINvolved Student Orgs",
@@ -19358,14 +19454,14 @@
         },
         {
           "source": "IU Jacobs School of Music",
-          "events": 307,
-          "unique_urls": 250,
+          "events": 298,
+          "unique_urls": 241,
           "specificity_pct": 81
         },
         {
           "source": "Pillar Arts Community Calendar",
-          "events": 232,
-          "unique_urls": 232,
+          "events": 228,
+          "unique_urls": 228,
           "specificity_pct": 100
         },
         {
@@ -19377,14 +19473,8 @@
         {
           "source": "Limestone Post",
           "events": 118,
-          "unique_urls": 39,
-          "specificity_pct": 33
-        },
-        {
-          "source": "WFHB Community Calendar",
-          "events": 116,
-          "unique_urls": 116,
-          "specificity_pct": 100
+          "unique_urls": 38,
+          "specificity_pct": 32
         },
         {
           "source": "Monroe County Government",
@@ -19394,21 +19484,27 @@
         },
         {
           "source": "IU Athletics",
-          "events": 97,
-          "unique_urls": 57,
+          "events": 99,
+          "unique_urls": 58,
           "specificity_pct": 59
         },
         {
           "source": "IU Eskenazi School of Art, Architecture + Design",
-          "events": 90,
+          "events": 87,
           "unique_urls": 12,
-          "specificity_pct": 13
+          "specificity_pct": 14
+        },
+        {
+          "source": "WFHB Community Calendar",
+          "events": 80,
+          "unique_urls": 80,
+          "specificity_pct": 100
         },
         {
           "source": "IU Maurer School of Law",
-          "events": 77,
-          "unique_urls": 14,
-          "specificity_pct": 18
+          "events": 79,
+          "unique_urls": 15,
+          "specificity_pct": 19
         },
         {
           "source": "Libcal Iub 5914",
@@ -19418,7 +19514,7 @@
         },
         {
           "source": "Let's Go! Bloomington",
-          "events": 45,
+          "events": 43,
           "unique_urls": 1,
           "specificity_pct": 2
         },
@@ -19430,9 +19526,9 @@
         },
         {
           "source": "McCormick's Creek State Park",
-          "events": 39,
+          "events": 38,
           "unique_urls": 4,
-          "specificity_pct": 10
+          "specificity_pct": 11
         }
       ]
     },
@@ -19442,8 +19538,8 @@
       "tzids": [
         {
           "tzid": "UTC (Z suffix)",
-          "count": 25330,
-          "files": 54,
+          "count": 25298,
+          "files": 53,
           "matches_city": false,
           "sample_files": [
             "browncountyinn_events_2.ics",
@@ -19455,21 +19551,21 @@
         },
         {
           "tzid": "America/New_York",
-          "count": 13157,
-          "files": 34,
+          "count": 13152,
+          "files": 33,
           "matches_city": false,
           "sample_files": [
-            "eventbrite_gallery_vault.ics",
             "eventbrite_martinsville_arts.ics",
             "eventbrite_morgenstern_books.ics",
             "gcal_2db8c2cf65a3558e38c4caaea43cb56e722090235237a95f137b087306353e51.ics",
-            "gcal_48ac7e6a73bd950b28dea0eca41b3050858f0c4f00ddfbd78dd23a2a9e5fc51d.ics"
+            "gcal_48ac7e6a73bd950b28dea0eca41b3050858f0c4f00ddfbd78dd23a2a9e5fc51d.ics",
+            "gcal_90204180d86dfba4a7c6fcd85e2082b5f9414f751c9a42d840016d3333a115f2.ics"
           ]
         },
         {
           "tzid": "America/Indiana/Indianapolis",
-          "count": 2782,
-          "files": 49,
+          "count": 2728,
+          "files": 44,
           "matches_city": true,
           "sample_files": [
             "bloomington_arts_today.ics",
@@ -19481,8 +19577,8 @@
         },
         {
           "tzid": "(bare \u2014 assumes city tz)",
-          "count": 195,
-          "files": 40,
+          "count": 201,
+          "files": 41,
           "matches_city": false,
           "sample_files": [
             "bloomspinweave.ics",
@@ -19494,7 +19590,7 @@
         },
         {
           "tzid": "America/Los_Angeles",
-          "count": 132,
+          "count": 130,
           "files": 6,
           "matches_city": false,
           "sample_files": [
@@ -19507,7 +19603,7 @@
         },
         {
           "tzid": "UTC",
-          "count": 4,
+          "count": 3,
           "files": 1,
           "matches_city": false,
           "sample_files": [
@@ -19539,7 +19635,7 @@
         "source": "Campuslabs Iub",
         "source_id": "campuslabs_iub",
         "location": "Global & International Studies, GA 1100",
-        "count": 17,
+        "count": 18,
         "titles": [
           "Leadership Meeting",
           "College Hoops Breakdown at IU Weekly Meeting",
@@ -19583,11 +19679,11 @@
         "source": "Campuslabs Iub",
         "source_id": "campuslabs_iub",
         "location": "Global & International Studies, GA 1128",
-        "count": 7,
+        "count": 6,
         "titles": [
-          "A2F",
           "Ritmos Latinos: Beginner Class",
-          "General Body Meeting"
+          "General Body Meeting",
+          "A2F"
         ]
       },
       {
@@ -19697,39 +19793,12 @@
         ]
       },
       {
-        "source": "Gallery at the Vault",
-        "source_id": "eventbrite_gallery_vault",
-        "location": "Gallery at the VAULT, 68 Main St., Springfield, Springfield, VT 05156, Springfield, VT",
-        "count": 1,
-        "titles": [
-          "Wire-Wrapped Jewelry Workshop"
-        ]
-      },
-      {
         "source": "Events Livewhale 135",
         "source_id": "events_livewhale_135",
         "location": "Embassy Suites Events Center - 2353 Perry Rd, Plainfield, IN 46\r168\r",
         "count": 1,
         "titles": [
           "2027 Indiana Sustainability and Resilience Conference"
-        ]
-      },
-      {
-        "source": "Gcal Bloomington In Gov 1Rosks8Nont4Ebaq41Tfgg8V7G Group Calendar Google Com",
-        "source_id": "gcal_bloomington_in_gov_1rosks8nont4ebaq41tfgg8v7g_group_calendar_google_com",
-        "location": "Allison Jukebox Community Center, 351 S Washington St, Blooming\rton, IN 47401, USA\r",
-        "count": 1,
-        "titles": [
-          "Sensory-Friendly Photos with Santa"
-        ]
-      },
-      {
-        "source": "Gcal D1087E97D4Ace1C1Ca2Dd6336D417Bea870Ddac277Be6D1711Cbc0235Aa85228",
-        "source_id": "gcal_d1087e97d4ace1c1ca2dd6336d417bea870ddac277be6d1711cbc0235aa85228",
-        "location": "Iowa City, IA\r",
-        "count": 1,
-        "titles": [
-          "IU Men's Basketball at Iowa"
         ]
       },
       {
@@ -19744,46 +19813,10 @@
       {
         "source": "Gcal D1087E97D4Ace1C1Ca2Dd6336D417Bea870Ddac277Be6D1711Cbc0235Aa85228",
         "source_id": "gcal_d1087e97d4ace1c1ca2dd6336d417bea870ddac277be6d1711cbc0235aa85228",
-        "location": "Madison, WI\r",
+        "location": "Seattle, WA\r",
         "count": 1,
         "titles": [
-          "IU Men's Basketball at Wisconsin"
-        ]
-      },
-      {
-        "source": "Gcal D1087E97D4Ace1C1Ca2Dd6336D417Bea870Ddac277Be6D1711Cbc0235Aa85228",
-        "source_id": "gcal_d1087e97d4ace1c1ca2dd6336d417bea870ddac277be6d1711cbc0235aa85228",
-        "location": "University Park, PA\r",
-        "count": 1,
-        "titles": [
-          "IU Men's Basketball at Penn State"
-        ]
-      },
-      {
-        "source": "Gcal D1087E97D4Ace1C1Ca2Dd6336D417Bea870Ddac277Be6D1711Cbc0235Aa85228",
-        "source_id": "gcal_d1087e97d4ace1c1ca2dd6336d417bea870ddac277be6d1711cbc0235aa85228",
-        "location": "St. Mark's United Methodist Church, 100 N State Road 46, Bloomi\rngton, IN 47408\r",
-        "count": 1,
-        "titles": [
-          "Handel's Messiah Community Sing-Along"
-        ]
-      },
-      {
-        "source": "Gcal D1087E97D4Ace1C1Ca2Dd6336D417Bea870Ddac277Be6D1711Cbc0235Aa85228",
-        "source_id": "gcal_d1087e97d4ace1c1ca2dd6336d417bea870ddac277be6d1711cbc0235aa85228",
-        "location": "Evanston, IL\r",
-        "count": 1,
-        "titles": [
-          "IU Men's Basketball at Northwestern"
-        ]
-      },
-      {
-        "source": "Gcal D1087E97D4Ace1C1Ca2Dd6336D417Bea870Ddac277Be6D1711Cbc0235Aa85228",
-        "source_id": "gcal_d1087e97d4ace1c1ca2dd6336d417bea870ddac277be6d1711cbc0235aa85228",
-        "location": "Eugene, OR\r",
-        "count": 1,
-        "titles": [
-          "IU Men's Basketball at Oregon"
+          "IU Men's Basketball at Washington"
         ]
       },
       {
@@ -19798,6 +19831,60 @@
       {
         "source": "Gcal D1087E97D4Ace1C1Ca2Dd6336D417Bea870Ddac277Be6D1711Cbc0235Aa85228",
         "source_id": "gcal_d1087e97d4ace1c1ca2dd6336d417bea870ddac277be6d1711cbc0235aa85228",
+        "location": "University Park, PA\r",
+        "count": 1,
+        "titles": [
+          "IU Men's Basketball at Penn State"
+        ]
+      },
+      {
+        "source": "Gcal D1087E97D4Ace1C1Ca2Dd6336D417Bea870Ddac277Be6D1711Cbc0235Aa85228",
+        "source_id": "gcal_d1087e97d4ace1c1ca2dd6336d417bea870ddac277be6d1711cbc0235aa85228",
+        "location": "Evanston, IL\r",
+        "count": 1,
+        "titles": [
+          "IU Men's Basketball at Northwestern"
+        ]
+      },
+      {
+        "source": "Gcal D1087E97D4Ace1C1Ca2Dd6336D417Bea870Ddac277Be6D1711Cbc0235Aa85228",
+        "source_id": "gcal_d1087e97d4ace1c1ca2dd6336d417bea870ddac277be6d1711cbc0235aa85228",
+        "location": "St. Mark's United Methodist Church, 100 N State Road 46, Bloomi\rngton, IN 47408\r",
+        "count": 1,
+        "titles": [
+          "Handel's Messiah Community Sing-Along"
+        ]
+      },
+      {
+        "source": "Gcal D1087E97D4Ace1C1Ca2Dd6336D417Bea870Ddac277Be6D1711Cbc0235Aa85228",
+        "source_id": "gcal_d1087e97d4ace1c1ca2dd6336d417bea870ddac277be6d1711cbc0235aa85228",
+        "location": "West Lafayette, IN\r",
+        "count": 1,
+        "titles": [
+          "IU Men's Basketball at Purdue"
+        ]
+      },
+      {
+        "source": "Gcal D1087E97D4Ace1C1Ca2Dd6336D417Bea870Ddac277Be6D1711Cbc0235Aa85228",
+        "source_id": "gcal_d1087e97d4ace1c1ca2dd6336d417bea870ddac277be6d1711cbc0235aa85228",
+        "location": "Eugene, OR\r",
+        "count": 1,
+        "titles": [
+          "IU Men's Basketball at Oregon"
+        ]
+      },
+      {
+        "source": "Gcal D1087E97D4Ace1C1Ca2Dd6336D417Bea870Ddac277Be6D1711Cbc0235Aa85228",
+        "source_id": "gcal_d1087e97d4ace1c1ca2dd6336d417bea870ddac277be6d1711cbc0235aa85228",
+        "location": "Iowa City, IA\r",
+        "count": 1,
+        "titles": [
+          "IU Men's Basketball at Iowa"
+        ]
+      },
+      {
+        "source": "Gcal D1087E97D4Ace1C1Ca2Dd6336D417Bea870Ddac277Be6D1711Cbc0235Aa85228",
+        "source_id": "gcal_d1087e97d4ace1c1ca2dd6336d417bea870ddac277be6d1711cbc0235aa85228",
         "location": "College Park, MD\r",
         "count": 1,
         "titles": [
@@ -19807,10 +19894,10 @@
       {
         "source": "Gcal D1087E97D4Ace1C1Ca2Dd6336D417Bea870Ddac277Be6D1711Cbc0235Aa85228",
         "source_id": "gcal_d1087e97d4ace1c1ca2dd6336d417bea870ddac277be6d1711cbc0235aa85228",
-        "location": "Seattle, WA\r",
+        "location": "Madison, WI\r",
         "count": 1,
         "titles": [
-          "IU Men's Basketball at Washington"
+          "IU Men's Basketball at Wisconsin"
         ]
       },
       {
@@ -19850,60 +19937,51 @@
         ]
       },
       {
-        "source": "WFHB Community Calendar",
-        "source_id": "wfhb_calendar",
-        "location": "Bedford Courthouse square, 916 15th Street,  Bedford,  IN",
+        "source": "Visit Morgan County",
+        "source_id": "simpleview_morgan",
+        "location": "Historic Depot Theatre, 210 North Marion Street, Oak Park, IL",
         "count": 1,
         "titles": [
-          "Christmas Around the Square 2026"
-        ]
-      },
-      {
-        "source": "WFHB Community Calendar",
-        "source_id": "wfhb_calendar",
-        "location": "Mitchell Opera House, 217 N 7th Street,  Mitchelll, IN",
-        "count": 1,
-        "titles": [
-          "The Swing Time Big Band"
+          "Blue Eyes & Grey Skies Band Christmas Concert"
         ]
       }
     ],
     "categories": [
       {
         "category": "Religion / Spirituality",
-        "count": 639
+        "count": 641
       },
       {
         "category": "Music / Concerts",
-        "count": 624
-      },
-      {
-        "category": "Sports / Fitness",
-        "count": 408
+        "count": 602
       },
       {
         "category": "Community / Social",
-        "count": 406
+        "count": 396
+      },
+      {
+        "category": "Sports / Fitness",
+        "count": 390
       },
       {
         "category": "Craft / Maker",
-        "count": 333
+        "count": 326
       },
       {
         "category": "Government / Civic",
-        "count": 318
+        "count": 326
       },
       {
         "category": "Arts / Culture",
-        "count": 296
+        "count": 288
       },
       {
         "category": "Education / Workshops",
-        "count": 252
+        "count": 248
       },
       {
         "category": "Dance / Performance",
-        "count": 237
+        "count": 233
       },
       {
         "category": "Games / Trivia",
@@ -19911,39 +19989,39 @@
       },
       {
         "category": "Comedy / Improv",
-        "count": 182
+        "count": 177
       },
       {
         "category": "Food / Drink",
-        "count": 178
+        "count": 175
       },
       {
         "category": "Family / Kids",
-        "count": 119
+        "count": 113
+      },
+      {
+        "category": "Film / Cinema",
+        "count": 95
       },
       {
         "category": "Health / Wellness",
         "count": 93
       },
       {
-        "category": "Film / Cinema",
-        "count": 92
-      },
-      {
         "category": "History / Heritage",
-        "count": 70
+        "count": 66
       },
       {
         "category": "(uncategorized)",
-        "count": 62
+        "count": 63
       },
       {
         "category": "Books / Literature / Poetry",
-        "count": 61
+        "count": 60
       },
       {
         "category": "Nature / Outdoors / Recreation",
-        "count": 47
+        "count": 46
       },
       {
         "category": "Schools / K-12",
@@ -19955,7 +20033,7 @@
       },
       {
         "category": "Technology / Careers",
-        "count": 10
+        "count": 11
       },
       {
         "category": "Gardening / Horticulture",
@@ -19963,18 +20041,18 @@
       }
     ],
     "images": {
-      "total": 4713,
-      "with_image": 1442,
+      "total": 4635,
+      "with_image": 1417,
       "by_source": [
         {
           "source": "Brown County Events",
-          "total": 619,
-          "with_image": 619
+          "total": 613,
+          "with_image": 613
         },
         {
           "source": "Pillar Arts Community Calendar",
-          "total": 232,
-          "with_image": 232
+          "total": 228,
+          "with_image": 228
         },
         {
           "source": "The Back Door",
@@ -19983,8 +20061,8 @@
         },
         {
           "source": "IU Eskenazi School of Art, Architecture + Design",
-          "total": 90,
-          "with_image": 90
+          "total": 87,
+          "with_image": 87
         },
         {
           "source": "Architecture + Design, IU Arts & Humanities Institute, IU Eskenazi School of Art",
@@ -19998,13 +20076,13 @@
         },
         {
           "source": "IU Arts & Humanities Institute, IU Bloomington Libraries",
-          "total": 23,
-          "with_image": 23
+          "total": 21,
+          "with_image": 21
         },
         {
           "source": "IU Bloomington Libraries",
-          "total": 37,
-          "with_image": 22
+          "total": 35,
+          "with_image": 20
         },
         {
           "source": "Eskenazi Museum of Art",
@@ -20022,11 +20100,6 @@
           "with_image": 11
         },
         {
-          "source": "IU Cinema, Pillar Arts Community Calendar",
-          "total": 10,
-          "with_image": 10
-        },
-        {
           "source": "IU Auditorium",
           "total": 10,
           "with_image": 10
@@ -20037,14 +20110,19 @@
           "with_image": 9
         },
         {
+          "source": "IU Cinema, Pillar Arts Community Calendar",
+          "total": 9,
+          "with_image": 9
+        },
+        {
           "source": "IU Hamilton Lugar School",
           "total": 9,
           "with_image": 9
         },
         {
           "source": "IU Kelley School of Business",
-          "total": 10,
-          "with_image": 8
+          "total": 9,
+          "with_image": 7
         },
         {
           "source": "Architecture + Design, Eskenazi Museum of Art, IU Arts & Humanities Institute, IU Eskenazi School of Art",
@@ -20053,7 +20131,7 @@
         },
         {
           "source": "IU Jacobs School of Music",
-          "total": 307,
+          "total": 298,
           "with_image": 6
         },
         {
@@ -20072,17 +20150,17 @@
           "with_image": 6
         },
         {
-          "source": "Pillar Arts Community Calendar, WFHB Community Calendar",
-          "total": 6,
-          "with_image": 6
-        },
-        {
           "source": "Butler Winery",
-          "total": 6,
-          "with_image": 5
+          "total": 5,
+          "with_image": 4
         },
         {
           "source": "IU Cinema",
+          "total": 3,
+          "with_image": 3
+        },
+        {
+          "source": "Pillar Arts Community Calendar, WFHB Community Calendar",
           "total": 3,
           "with_image": 3
         },
@@ -20092,18 +20170,18 @@
           "with_image": 3
         },
         {
+          "source": "IU Hamilton Lugar School, IU Kelley School of Business",
+          "total": 4,
+          "with_image": 3
+        },
+        {
           "source": "Brown County Playhouse, WFHB Community Calendar",
           "total": 2,
           "with_image": 2
         },
         {
-          "source": "IU Athletics",
-          "total": 97,
-          "with_image": 2
-        },
-        {
           "source": "Monroe County Democratic Party",
-          "total": 13,
+          "total": 14,
           "with_image": 2
         },
         {
@@ -20112,33 +20190,18 @@
           "with_image": 2
         },
         {
-          "source": "IU Hamilton Lugar School, IU Kelley School of Business",
-          "total": 3,
-          "with_image": 2
-        },
-        {
-          "source": "Brown County Events, WFHB Community Calendar",
-          "total": 2,
-          "with_image": 1
-        },
-        {
-          "source": "IU Jacobs School of Music, WFHB Community Calendar",
-          "total": 8,
-          "with_image": 1
-        },
-        {
-          "source": "Eskenazi Museum of Art, IU Arts & Humanities Institute",
-          "total": 1,
-          "with_image": 1
-        },
-        {
-          "source": "IU Auditorium, IU Jacobs School of Music, BloomingtonArts.Today, Limestone Post, WFHB Community Calendar",
-          "total": 1,
+          "source": "IU Athletics",
+          "total": 99,
           "with_image": 1
         },
         {
           "source": "IU Cinema, IU Media School, Pillar Arts Community Calendar",
           "total": 1,
+          "with_image": 1
+        },
+        {
+          "source": "IU Jacobs School of Music, WFHB Community Calendar",
+          "total": 7,
           "with_image": 1
         },
         {
@@ -20153,6 +20216,11 @@
         },
         {
           "source": "Architecture + Design, IU Arts & Humanities Institute, IU Eskenazi School of Art, WFHB Community Calendar",
+          "total": 1,
+          "with_image": 1
+        },
+        {
+          "source": "IU Asian Culture Center",
           "total": 1,
           "with_image": 1
         },
