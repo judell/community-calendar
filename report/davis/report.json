@@ -1,18 +1,18 @@
 {
   "city": "davis",
-  "generated": "2026-12-08T11:11:48.813470",
+  "generated": "2026-12-09T11:09:51.859289",
   "build": {
-    "generated": "2026-12-08T11:11:48.813470",
-    "total_events": 625,
-    "prev_total_events": 624,
-    "delta": 1
+    "generated": "2026-12-09T11:09:51.859289",
+    "total_events": 478,
+    "prev_total_events": 625,
+    "delta": -147
   },
   "problems": [
     {
       "severity": 1,
       "kind": "broken_feed",
       "title": "putahcreekcouncil is serving unknown, not ICS",
-      "detail": "no good build in recorded history; broken since 2026-09-09",
+      "detail": "no good build in recorded history; broken since 2026-09-10",
       "feed": "putahcreekcouncil",
       "repro": {
         "display": "Putah Creek Council",
@@ -21,9 +21,21 @@
       }
     },
     {
+      "severity": 2,
+      "kind": "newly_silent",
+      "title": "ucdavis_athletics went silent (valid calendar, 0 events)",
+      "detail": "was 164 events on 2026-12-08",
+      "feed": "ucdavis_athletics",
+      "repro": {
+        "display": "UC Davis Athletics",
+        "source": "python scrapers/ucdavis_athletics.py",
+        "command": "python scrapers/ucdavis_athletics.py"
+      }
+    },
+    {
       "severity": 3,
       "kind": "tz_anomaly",
-      "title": "Hate-Free Together: 14/26 events at suspicious hours",
+      "title": "Hate-Free Together: 15/26 events at suspicious hours",
       "detail": "likely a -7h offset error",
       "feed": "hatefreetogether",
       "repro": {
@@ -32,12 +44,6 @@
         "command": "curl -sL -A 'Mozilla/5.0' 'https://hatefreetogether.org/events/?ical=1' | grep -c 'BEGIN:VEVENT'"
       },
       "samples": [
-        {
-          "start_time": "2026-12-08T00:00",
-          "shows": "00:00",
-          "likely": "07:00",
-          "title": "Bodhi Day"
-        },
         {
           "start_time": "2026-12-09T10:00",
           "shows": "02:00",
@@ -58,6 +64,12 @@
         },
         {
           "start_time": "2026-12-11T10:00",
+          "shows": "02:00",
+          "likely": "09:00",
+          "title": "Manetti Shrem Museum: Together Again, 1960\u20132026, Perspective"
+        },
+        {
+          "start_time": "2026-12-12T10:00",
           "shows": "02:00",
           "likely": "09:00",
           "title": "Manetti Shrem Museum: Together Again, 1960\u20132026, Perspective"
@@ -82,7 +94,7 @@
       "feed": "meetup_winters_shut_up_and_write_meetup_group",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-09",
+      "silent_since": "2026-09-10",
       "content": "quiet",
       "repro": {
         "display": "Meetup: Winters Shut Up & Write",
@@ -94,7 +106,7 @@
       "feed": "ucdavis_arts",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-09",
+      "silent_since": "2026-09-10",
       "content": "quiet",
       "repro": {
         "display": "UC Davis Arts",
@@ -115,21 +127,28 @@
       "feed": "meetup_winters_shut_up_and_write_meetup_group",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-09",
+      "silent_since": "2026-09-10",
       "content": "quiet"
     },
     {
       "feed": "putahcreekcouncil",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-09",
+      "silent_since": "2026-09-10",
       "content": "not_ics:unknown"
     },
     {
       "feed": "ucdavis_arts",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-09",
+      "silent_since": "2026-09-10",
+      "content": "quiet"
+    },
+    {
+      "feed": "ucdavis_athletics",
+      "was": 164,
+      "was_date": "2026-12-08",
+      "silent_since": "2026-12-09",
       "content": "quiet"
     }
   ],
@@ -138,16 +157,10 @@
   "tz_anomalies": [
     {
       "source": "Hate-Free Together",
-      "count": 14,
+      "count": 15,
       "total": 26,
       "offset": -7,
       "samples": [
-        {
-          "start_time": "2026-12-08T00:00",
-          "shows": "00:00",
-          "likely": "07:00",
-          "title": "Bodhi Day"
-        },
         {
           "start_time": "2026-12-09T10:00",
           "shows": "02:00",
@@ -171,11 +184,26 @@
           "shows": "02:00",
           "likely": "09:00",
           "title": "Manetti Shrem Museum: Together Again, 1960\u20132026, Perspective"
+        },
+        {
+          "start_time": "2026-12-12T10:00",
+          "shows": "02:00",
+          "likely": "09:00",
+          "title": "Manetti Shrem Museum: Together Again, 1960\u20132026, Perspective"
         }
       ]
     }
   ],
-  "recent_anomalies": [],
+  "recent_anomalies": [
+    {
+      "type": "zero_events",
+      "message": "Feed returned 0 events (was 164)",
+      "severity": "info",
+      "date": "2026-12-09",
+      "city": "davis",
+      "feed": "ucdavis_athletics"
+    }
+  ],
   "detail": {
     "feeds": {
       "davis_downtown": {
@@ -183,10 +211,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-08",
-            "count": 30
-          },
           {
             "date": "2026-11-09",
             "count": 30
@@ -302,6 +326,10 @@
           {
             "date": "2026-12-08",
             "count": 24
+          },
+          {
+            "date": "2026-12-09",
+            "count": 24
           }
         ]
       },
@@ -310,10 +338,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-08",
-            "count": 3
-          },
           {
             "date": "2026-11-09",
             "count": 3
@@ -428,6 +452,10 @@
           },
           {
             "date": "2026-12-08",
+            "count": 1
+          },
+          {
+            "date": "2026-12-09",
             "count": 1
           }
         ]
@@ -438,10 +466,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-08",
-            "count": 27
-          },
-          {
             "date": "2026-11-09",
             "count": 27
           },
@@ -555,6 +579,10 @@
           },
           {
             "date": "2026-12-08",
+            "count": 29
+          },
+          {
+            "date": "2026-12-09",
             "count": 29
           }
         ]
@@ -565,10 +593,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-08",
-            "count": 10
-          },
-          {
             "date": "2026-11-09",
             "count": 10
           },
@@ -682,6 +706,10 @@
           },
           {
             "date": "2026-12-08",
+            "count": 6
+          },
+          {
+            "date": "2026-12-09",
             "count": 6
           }
         ]
@@ -692,10 +720,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-08",
-            "count": 10
-          },
-          {
             "date": "2026-11-09",
             "count": 10
           },
@@ -809,6 +833,10 @@
           },
           {
             "date": "2026-12-08",
+            "count": 10
+          },
+          {
+            "date": "2026-12-09",
             "count": 10
           }
         ]
@@ -819,10 +847,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-08",
-            "count": 10
-          },
-          {
             "date": "2026-11-09",
             "count": 10
           },
@@ -936,6 +960,10 @@
           },
           {
             "date": "2026-12-08",
+            "count": 10
+          },
+          {
+            "date": "2026-12-09",
             "count": 10
           }
         ]
@@ -946,10 +974,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-08",
-            "count": 0
-          },
-          {
             "date": "2026-11-09",
             "count": 0
           },
@@ -1063,6 +1087,10 @@
           },
           {
             "date": "2026-12-08",
+            "count": 0
+          },
+          {
+            "date": "2026-12-09",
             "count": 0
           }
         ]
@@ -1073,10 +1101,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-08",
-            "count": 0
-          },
-          {
             "date": "2026-11-09",
             "count": 0
           },
@@ -1190,6 +1214,10 @@
           },
           {
             "date": "2026-12-08",
+            "count": 0
+          },
+          {
+            "date": "2026-12-09",
             "count": 0
           }
         ]
@@ -1200,10 +1228,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-08",
-            "count": 10
-          },
-          {
             "date": "2026-11-09",
             "count": 10
           },
@@ -1318,18 +1342,18 @@
           {
             "date": "2026-12-08",
             "count": 10
+          },
+          {
+            "date": "2026-12-09",
+            "count": 10
           }
         ]
       },
       "mobilize_indivisible_yolo": {
-        "count": 39,
+        "count": 40,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-08",
-            "count": 46
-          },
           {
             "date": "2026-11-09",
             "count": 81
@@ -1445,6 +1469,10 @@
           {
             "date": "2026-12-08",
             "count": 39
+          },
+          {
+            "date": "2026-12-09",
+            "count": 40
           }
         ]
       },
@@ -1453,10 +1481,6 @@
         "error": null,
         "content": "not_ics:unknown",
         "history": [
-          {
-            "date": "2026-11-08",
-            "count": 0
-          },
           {
             "date": "2026-11-09",
             "count": 0
@@ -1572,6 +1596,10 @@
           {
             "date": "2026-12-08",
             "count": 0
+          },
+          {
+            "date": "2026-12-09",
+            "count": 0
           }
         ]
       },
@@ -1580,10 +1608,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-08",
-            "count": 18
-          },
           {
             "date": "2026-11-09",
             "count": 19
@@ -1699,6 +1723,10 @@
           {
             "date": "2026-12-08",
             "count": 20
+          },
+          {
+            "date": "2026-12-09",
+            "count": 20
           }
         ]
       },
@@ -1707,10 +1735,6 @@
         "error": null,
         "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-08",
-            "count": 0
-          },
           {
             "date": "2026-11-09",
             "count": 0
@@ -1826,18 +1850,18 @@
           {
             "date": "2026-12-08",
             "count": 0
+          },
+          {
+            "date": "2026-12-09",
+            "count": 0
           }
         ]
       },
       "ucdavis_athletics": {
-        "count": 164,
+        "count": 0,
         "error": null,
-        "content": null,
+        "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-08",
-            "count": 115
-          },
           {
             "date": "2026-11-09",
             "count": 111
@@ -1953,18 +1977,18 @@
           {
             "date": "2026-12-08",
             "count": 164
+          },
+          {
+            "date": "2026-12-09",
+            "count": 0
           }
         ]
       },
       "ucdavis_campusgroups": {
-        "count": 68,
+        "count": 69,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-08",
-            "count": 164
-          },
           {
             "date": "2026-11-09",
             "count": 163
@@ -2080,18 +2104,18 @@
           {
             "date": "2026-12-08",
             "count": 68
+          },
+          {
+            "date": "2026-12-09",
+            "count": 69
           }
         ]
       },
       "ucdavis_library": {
-        "count": 22,
+        "count": 21,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-08",
-            "count": 26
-          },
           {
             "date": "2026-11-09",
             "count": 27
@@ -2207,6 +2231,10 @@
           {
             "date": "2026-12-08",
             "count": 22
+          },
+          {
+            "date": "2026-12-09",
+            "count": 21
           }
         ]
       },
@@ -2215,10 +2243,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-08",
-            "count": 15
-          },
           {
             "date": "2026-11-09",
             "count": 15
@@ -2334,18 +2358,18 @@
           {
             "date": "2026-12-08",
             "count": 20
+          },
+          {
+            "date": "2026-12-09",
+            "count": 20
           }
         ]
       },
       "yolo_library": {
-        "count": 119,
+        "count": 113,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-08",
-            "count": 116
-          },
           {
             "date": "2026-11-09",
             "count": 119
@@ -2461,14 +2485,18 @@
           {
             "date": "2026-12-08",
             "count": 119
+          },
+          {
+            "date": "2026-12-09",
+            "count": 113
           }
         ]
       }
     },
     "url_quality": {
-      "total_with_url": 625,
-      "total_events": 625,
-      "unique_urls": 429,
+      "total_with_url": 478,
+      "total_events": 478,
+      "unique_urls": 282,
       "generic_count": 149,
       "generic_domains": [
         {
@@ -2486,12 +2514,6 @@
       "http_domains": 0,
       "source_specificity": [
         {
-          "source": "UC Davis Athletics",
-          "events": 143,
-          "unique_urls": 143,
-          "specificity_pct": 100
-        },
-        {
           "source": "Davis Bike Club",
           "events": 129,
           "unique_urls": 1,
@@ -2499,19 +2521,19 @@
         },
         {
           "source": "Yolo Library",
-          "events": 119,
-          "unique_urls": 119,
+          "events": 113,
+          "unique_urls": 113,
           "specificity_pct": 100
         },
         {
           "source": "UC Davis CampusGroups",
-          "events": 54,
-          "unique_urls": 54,
+          "events": 56,
+          "unique_urls": 56,
           "specificity_pct": 100
         },
         {
           "source": "Indivisible Yolo (Mobilize)",
-          "events": 36,
+          "events": 37,
           "unique_urls": 5,
           "specificity_pct": 14
         },
@@ -2529,9 +2551,9 @@
         },
         {
           "source": "UC Davis Library",
-          "events": 22,
+          "events": 21,
           "unique_urls": 4,
-          "specificity_pct": 18
+          "specificity_pct": 19
         },
         {
           "source": "UU Davis",
@@ -2546,13 +2568,13 @@
           "specificity_pct": 100
         },
         {
-          "source": "Meetup: Mindful Embodied Spirituality",
+          "source": "Meetup: Yolo Board Game Gathering",
           "events": 10,
           "unique_urls": 10,
           "specificity_pct": 100
         },
         {
-          "source": "Meetup: Yolo Board Game Gathering",
+          "source": "Meetup: Mindful Embodied Spirituality",
           "events": 10,
           "unique_urls": 10,
           "specificity_pct": 100
@@ -2574,6 +2596,12 @@
           "events": 2,
           "unique_urls": 2,
           "specificity_pct": 100
+        },
+        {
+          "source": "Davis Downtown, The Dirt",
+          "events": 1,
+          "unique_urls": 1,
+          "specificity_pct": 100
         }
       ]
     },
@@ -2583,8 +2611,8 @@
       "tzids": [
         {
           "tzid": "America/Los_Angeles",
-          "count": 2757,
-          "files": 13,
+          "count": 2611,
+          "files": 12,
           "matches_city": true,
           "sample_files": [
             "davis_downtown.ics",
@@ -2629,17 +2657,6 @@
     },
     "geo_filtered": [
       {
-        "source": "UC Davis Athletics",
-        "source_id": "ucdavis_athletics",
-        "location": "Colorado Springs, CO",
-        "count": 6,
-        "titles": [
-          "University of California\\, Davis  Women's Track & Field (Indoor) v",
-          "University of California\\, Davis  Women's Track & Field (Indoor) v",
-          "University of California\\, Davis  Women's Track & Field (Indoor) v"
-        ]
-      },
-      {
         "source": "Hatefreetogether",
         "source_id": "hatefreetogether",
         "location": "Knights Landing Branch Library, 42351 3rd St, Knights Landing, CA, 95645, United States",
@@ -2662,40 +2679,26 @@
         ]
       },
       {
-        "source": "UC Davis Athletics",
-        "source_id": "ucdavis_athletics",
-        "location": "Berkeley, CA",
-        "count": 2,
-        "titles": [
-          "University of California\\, Davis  Swimming & Diving at California ",
-          "University of California\\, Davis  Swimming & Diving at California "
-        ]
-      },
-      {
         "source": "Thedirt",
         "source_id": "thedirt",
         "location": "Watermelon Music, 1970 Lake Blvd., Suite 1",
         "count": 1,
         "titles": [
-          "Guitar Circle"
+          "Open Jam Session"
         ]
       }
     ],
     "categories": [
       {
         "category": "Sports / Fitness",
-        "count": 232
+        "count": 89
       },
       {
         "category": "Education / Workshops",
-        "count": 65
+        "count": 61
       },
       {
         "category": "Community / Social",
-        "count": 42
-      },
-      {
-        "category": "Family / Kids",
         "count": 41
       },
       {
@@ -2703,8 +2706,8 @@
         "count": 40
       },
       {
-        "category": "Craft / Maker",
-        "count": 36
+        "category": "Family / Kids",
+        "count": 39
       },
       {
         "category": "Government / Civic",
@@ -2712,11 +2715,15 @@
       },
       {
         "category": "Arts / Culture",
-        "count": 26
+        "count": 30
+      },
+      {
+        "category": "Craft / Maker",
+        "count": 30
       },
       {
         "category": "Dance / Performance",
-        "count": 22
+        "count": 23
       },
       {
         "category": "Religion / Spirituality",
@@ -2724,19 +2731,19 @@
       },
       {
         "category": "Games / Trivia",
-        "count": 19
-      },
-      {
-        "category": "Technology / Careers",
-        "count": 14
+        "count": 20
       },
       {
         "category": "Health / Wellness",
+        "count": 13
+      },
+      {
+        "category": "Technology / Careers",
         "count": 12
       },
       {
         "category": "Food / Drink",
-        "count": 10
+        "count": 11
       },
       {
         "category": "Film / Cinema",
@@ -2748,21 +2755,29 @@
       },
       {
         "category": "Books / Literature / Poetry",
-        "count": 2
+        "count": 3
       },
       {
         "category": "Schools / K-12",
         "count": 2
+      },
+      {
+        "category": "Comedy / Improv",
+        "count": 1
+      },
+      {
+        "category": "History / Heritage",
+        "count": 1
       }
     ],
     "images": {
-      "total": 625,
-      "with_image": 74,
+      "total": 478,
+      "with_image": 76,
       "by_source": [
         {
           "source": "Indivisible Yolo (Mobilize)",
-          "total": 36,
-          "with_image": 36
+          "total": 37,
+          "with_image": 37
         },
         {
           "source": "Hate-Free Together",
@@ -2772,7 +2787,7 @@
         {
           "source": "The Dirt",
           "total": 18,
-          "with_image": 12
+          "with_image": 13
         }
       ]
     }
