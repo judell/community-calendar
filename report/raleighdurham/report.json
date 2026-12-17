@@ -1,11 +1,11 @@
 {
   "city": "raleighdurham",
-  "generated": "2026-12-16T12:10:54.852813",
+  "generated": "2026-12-17T05:41:41.175917",
   "build": {
-    "generated": "2026-12-16T12:10:54.852813",
-    "total_events": 3217,
+    "generated": "2026-12-17T05:41:41.175917",
+    "total_events": 3194,
     "prev_total_events": 3217,
-    "delta": 0
+    "delta": -23
   },
   "problems": [
     {
@@ -30,6 +30,18 @@
         "display": "City of Durham (Community)",
         "source": "https://www.durhamnc.gov/common/modules/iCalendar/iCalendar.aspx?catID=29&feed=calendar",
         "command": "curl -sL -A 'Mozilla/5.0' 'https://www.durhamnc.gov/common/modules/iCalendar/iCalendar.aspx?catID=29&feed=calendar' | grep -c 'BEGIN:VEVENT'"
+      }
+    },
+    {
+      "severity": 1,
+      "kind": "broken_feed",
+      "title": "downtowndurham is serving html, not ICS",
+      "detail": "was 29 events on 2026-12-16; broken since 2026-12-17",
+      "feed": "downtowndurham",
+      "repro": {
+        "display": "Downtown Durham Inc",
+        "source": "https://downtowndurham.com/events/?ical=1",
+        "command": "curl -sL -A 'Mozilla/5.0' 'https://downtowndurham.com/events/?ical=1' | grep -c 'BEGIN:VEVENT'"
       }
     },
     {
@@ -66,6 +78,18 @@
         "display": "Transitions LifeCare",
         "source": "https://www.transitionslifecare.org/events/?ical=1",
         "command": "curl -sL -A 'Mozilla/5.0' 'https://www.transitionslifecare.org/events/?ical=1' | grep -c 'BEGIN:VEVENT'"
+      }
+    },
+    {
+      "severity": 2,
+      "kind": "newly_silent",
+      "title": "carolina_theatre went silent (valid calendar, 0 events)",
+      "detail": "was 63 events on 2026-12-16",
+      "feed": "carolina_theatre",
+      "repro": {
+        "display": "Carolina Theatre",
+        "source": "python scrapers/carolina_theatre.py",
+        "command": "python scrapers/carolina_theatre.py"
       }
     },
     {
@@ -138,6 +162,18 @@
         "display": "Meetup: Triangle TechBreakfast",
         "source": "https://www.meetup.com/triangle-techbreakfast/events/ical/",
         "command": "curl -sL -A 'Mozilla/5.0' 'https://www.meetup.com/triangle-techbreakfast/events/ical/' | grep -c 'BEGIN:VEVENT'"
+      }
+    },
+    {
+      "severity": 2,
+      "kind": "newly_silent",
+      "title": "secondchancenc went silent (valid calendar, 0 events)",
+      "detail": "was 2 events on 2026-12-16",
+      "feed": "secondchancenc",
+      "repro": {
+        "display": "Second Chance Pet Adoptions",
+        "source": "python scrapers/tribe_rest.py --api-base \"https://secondchancenc.org\" --name \"Second Chance Pet Adoptions\" --timezone \"America/New_York\" --output cities/raleighdurham/secondchancenc.ics",
+        "command": "python scrapers/tribe_rest.py --api-base \"https://secondchancenc.org\" --name \"Second Chance Pet Adoptions\" --timezone \"America/New_York\" --output cities/raleighdurham/secondchancenc.ics"
       }
     },
     {
@@ -242,7 +278,7 @@
       "feed": "meetup_blacks_in_tech_bit_rdu_durham_raleigh_meetup",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-17",
+      "silent_since": "2026-09-18",
       "content": "quiet",
       "repro": {
         "display": "Meetup: Blacks in Tech RDU",
@@ -266,7 +302,7 @@
       "feed": "meetup_chicktech_rdu",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-17",
+      "silent_since": "2026-09-18",
       "content": "quiet",
       "repro": {
         "display": "Meetup: ChickTech RDU",
@@ -278,7 +314,7 @@
       "feed": "meetup_futureofdata_triangle",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-17",
+      "silent_since": "2026-09-18",
       "content": "quiet",
       "repro": {
         "display": "Meetup: Future of Data Triangle",
@@ -290,7 +326,7 @@
       "feed": "meetup_pydata_triangle",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-17",
+      "silent_since": "2026-09-18",
       "content": "quiet",
       "repro": {
         "display": "Meetup: PyData Triangle",
@@ -302,7 +338,7 @@
       "feed": "meetup_raleigh_wordpress_meetup_group",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-17",
+      "silent_since": "2026-09-18",
       "content": "quiet",
       "repro": {
         "display": "Meetup: Raleigh WordPress",
@@ -314,7 +350,7 @@
       "feed": "meetup_research_triangle_analysts",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-17",
+      "silent_since": "2026-09-18",
       "content": "quiet",
       "repro": {
         "display": "Meetup: Research Triangle Analysts",
@@ -326,7 +362,7 @@
       "feed": "meetup_triangle_devops",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-17",
+      "silent_since": "2026-09-18",
       "content": "quiet",
       "repro": {
         "display": "Meetup: Triangle DevOps",
@@ -350,7 +386,7 @@
       "feed": "meetup_tripython",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-17",
+      "silent_since": "2026-09-18",
       "content": "quiet",
       "repro": {
         "display": "Meetup: Triangle Python Users",
@@ -368,6 +404,13 @@
       "content": "quiet"
     },
     {
+      "feed": "carolina_theatre",
+      "was": 63,
+      "was_date": "2026-12-16",
+      "silent_since": "2026-12-17",
+      "content": "quiet"
+    },
+    {
       "feed": "civicplus_durhamnc_14",
       "was": 3,
       "was_date": "2026-10-05",
@@ -379,6 +422,13 @@
       "was": 11,
       "was_date": "2026-10-05",
       "silent_since": "2026-10-06",
+      "content": "not_ics:html"
+    },
+    {
+      "feed": "downtowndurham",
+      "was": 29,
+      "was_date": "2026-12-16",
+      "silent_since": "2026-12-17",
       "content": "not_ics:html"
     },
     {
@@ -448,7 +498,7 @@
       "feed": "meetup_blacks_in_tech_bit_rdu_durham_raleigh_meetup",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-17",
+      "silent_since": "2026-09-18",
       "content": "quiet"
     },
     {
@@ -462,7 +512,7 @@
       "feed": "meetup_chicktech_rdu",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-17",
+      "silent_since": "2026-09-18",
       "content": "quiet"
     },
     {
@@ -476,21 +526,21 @@
       "feed": "meetup_futureofdata_triangle",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-17",
+      "silent_since": "2026-09-18",
       "content": "quiet"
     },
     {
       "feed": "meetup_pydata_triangle",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-17",
+      "silent_since": "2026-09-18",
       "content": "quiet"
     },
     {
       "feed": "meetup_raleigh_wordpress_meetup_group",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-17",
+      "silent_since": "2026-09-18",
       "content": "quiet"
     },
     {
@@ -504,7 +554,7 @@
       "feed": "meetup_research_triangle_analysts",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-17",
+      "silent_since": "2026-09-18",
       "content": "quiet"
     },
     {
@@ -518,7 +568,7 @@
       "feed": "meetup_triangle_devops",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-17",
+      "silent_since": "2026-09-18",
       "content": "quiet"
     },
     {
@@ -539,7 +589,7 @@
       "feed": "meetup_tripython",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-09-17",
+      "silent_since": "2026-09-18",
       "content": "quiet"
     },
     {
@@ -548,6 +598,13 @@
       "was_date": "2026-11-23",
       "silent_since": "2026-11-24",
       "content": "not_ics:html"
+    },
+    {
+      "feed": "secondchancenc",
+      "was": 2,
+      "was_date": "2026-12-16",
+      "silent_since": "2026-12-17",
+      "content": "quiet"
     },
     {
       "feed": "transitionslifecare",
@@ -656,19 +713,39 @@
       "date": "2026-12-16",
       "city": "raleighdurham",
       "feed": "meetup_rdu_artificial_intelligence_meetup_group"
+    },
+    {
+      "type": "zero_events",
+      "message": "Feed returned 0 events (was 63)",
+      "severity": "info",
+      "date": "2026-12-17",
+      "city": "raleighdurham",
+      "feed": "carolina_theatre"
+    },
+    {
+      "type": "zero_events",
+      "message": "Feed returned 0 events (was 29)",
+      "severity": "info",
+      "date": "2026-12-17",
+      "city": "raleighdurham",
+      "feed": "downtowndurham"
+    },
+    {
+      "type": "zero_events",
+      "message": "Feed returned 0 events (was 2)",
+      "severity": "info",
+      "date": "2026-12-17",
+      "city": "raleighdurham",
+      "feed": "secondchancenc"
     }
   ],
   "detail": {
     "feeds": {
       "americantobaccocampus": {
-        "count": 87,
+        "count": 86,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 83
-          },
           {
             "date": "2026-11-17",
             "count": 81
@@ -784,6 +861,10 @@
           {
             "date": "2026-12-16",
             "count": 87
+          },
+          {
+            "date": "2026-12-17",
+            "count": 86
           }
         ]
       },
@@ -792,10 +873,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 2
-          },
           {
             "date": "2026-11-17",
             "count": 2
@@ -910,6 +987,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 3
+          },
+          {
+            "date": "2026-12-17",
             "count": 3
           }
         ]
@@ -920,10 +1001,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 0
-          },
-          {
             "date": "2026-11-17",
             "count": 0
           },
@@ -1038,18 +1115,18 @@
           {
             "date": "2026-12-16",
             "count": 0
+          },
+          {
+            "date": "2026-12-17",
+            "count": 0
           }
         ]
       },
       "calendar_1_ics": {
-        "count": 132,
+        "count": 141,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 173
-          },
           {
             "date": "2026-11-17",
             "count": 179
@@ -1165,18 +1242,18 @@
           {
             "date": "2026-12-16",
             "count": 132
+          },
+          {
+            "date": "2026-12-17",
+            "count": 141
           }
         ]
       },
       "calendar_group_african_american_cultural_center": {
-        "count": 55,
+        "count": 54,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 88
-          },
           {
             "date": "2026-11-17",
             "count": 88
@@ -1292,6 +1369,10 @@
           {
             "date": "2026-12-16",
             "count": 55
+          },
+          {
+            "date": "2026-12-17",
+            "count": 54
           }
         ]
       },
@@ -1300,10 +1381,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 7
-          },
           {
             "date": "2026-11-17",
             "count": 7
@@ -1419,11 +1496,15 @@
           {
             "date": "2026-12-16",
             "count": 9
+          },
+          {
+            "date": "2026-12-17",
+            "count": 9
           }
         ]
       },
       "calendar_index_ics": {
-        "count": 33,
+        "count": 34,
         "error": null,
         "content": null,
         "history": [
@@ -1526,18 +1607,18 @@
           {
             "date": "2026-12-16",
             "count": 33
+          },
+          {
+            "date": "2026-12-17",
+            "count": 34
           }
         ]
       },
       "carolina_theatre": {
-        "count": 63,
+        "count": 0,
         "error": null,
-        "content": null,
+        "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 78
-          },
           {
             "date": "2026-11-17",
             "count": 75
@@ -1653,18 +1734,18 @@
           {
             "date": "2026-12-16",
             "count": 63
+          },
+          {
+            "date": "2026-12-17",
+            "count": 0
           }
         ]
       },
       "catscradle": {
-        "count": 48,
+        "count": 50,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 50
-          },
           {
             "date": "2026-11-17",
             "count": 48
@@ -1780,6 +1861,10 @@
           {
             "date": "2026-12-16",
             "count": 48
+          },
+          {
+            "date": "2026-12-17",
+            "count": 50
           }
         ]
       },
@@ -1788,10 +1873,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 8
-          },
           {
             "date": "2026-11-17",
             "count": 8
@@ -1907,6 +1988,10 @@
           {
             "date": "2026-12-16",
             "count": 13
+          },
+          {
+            "date": "2026-12-17",
+            "count": 13
           }
         ]
       },
@@ -1915,10 +2000,6 @@
         "error": null,
         "content": "not_ics:html",
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 0
-          },
           {
             "date": "2026-11-17",
             "count": 0
@@ -2033,6 +2114,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 0
+          },
+          {
+            "date": "2026-12-17",
             "count": 0
           }
         ]
@@ -2043,10 +2128,6 @@
         "content": "not_ics:html",
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 0
-          },
-          {
             "date": "2026-11-17",
             "count": 0
           },
@@ -2161,18 +2242,18 @@
           {
             "date": "2026-12-16",
             "count": 0
+          },
+          {
+            "date": "2026-12-17",
+            "count": 0
           }
         ]
       },
       "downtowndurham": {
-        "count": 29,
+        "count": 0,
         "error": null,
-        "content": null,
+        "content": "not_ics:html",
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 27
-          },
           {
             "date": "2026-11-17",
             "count": 27
@@ -2288,6 +2369,10 @@
           {
             "date": "2026-12-16",
             "count": 29
+          },
+          {
+            "date": "2026-12-17",
+            "count": 0
           }
         ]
       },
@@ -2296,10 +2381,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 61
-          },
           {
             "date": "2026-11-17",
             "count": 61
@@ -2415,11 +2496,15 @@
           {
             "date": "2026-12-16",
             "count": 54
+          },
+          {
+            "date": "2026-12-17",
+            "count": 54
           }
         ]
       },
       "duke_arts": {
-        "count": 32,
+        "count": 33,
         "error": null,
         "content": null,
         "history": [
@@ -2522,6 +2607,10 @@
           {
             "date": "2026-12-16",
             "count": 32
+          },
+          {
+            "date": "2026-12-17",
+            "count": 33
           }
         ]
       },
@@ -2530,10 +2619,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 5
-          },
           {
             "date": "2026-11-17",
             "count": 3
@@ -2649,6 +2734,10 @@
           {
             "date": "2026-12-16",
             "count": 1
+          },
+          {
+            "date": "2026-12-17",
+            "count": 1
           }
         ]
       },
@@ -2658,10 +2747,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 0
-          },
-          {
             "date": "2026-11-17",
             "count": 0
           },
@@ -2775,19 +2860,19 @@
           },
           {
             "date": "2026-12-16",
+            "count": 0
+          },
+          {
+            "date": "2026-12-17",
             "count": 0
           }
         ]
       },
       "eventbrite_quail_ridge": {
-        "count": 5,
+        "count": 6,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 3
-          },
           {
             "date": "2026-11-17",
             "count": 4
@@ -2903,6 +2988,10 @@
           {
             "date": "2026-12-16",
             "count": 5
+          },
+          {
+            "date": "2026-12-17",
+            "count": 6
           }
         ]
       },
@@ -2911,10 +3000,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 12
-          },
           {
             "date": "2026-11-17",
             "count": 12
@@ -3030,18 +3115,18 @@
           {
             "date": "2026-12-16",
             "count": 30
+          },
+          {
+            "date": "2026-12-17",
+            "count": 30
           }
         ]
       },
       "events_1_ics": {
-        "count": 856,
+        "count": 845,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 1003
-          },
           {
             "date": "2026-11-17",
             "count": 995
@@ -3157,6 +3242,10 @@
           {
             "date": "2026-12-16",
             "count": 856
+          },
+          {
+            "date": "2026-12-17",
+            "count": 845
           }
         ]
       },
@@ -3264,6 +3353,10 @@
           {
             "date": "2026-12-16",
             "count": 30
+          },
+          {
+            "date": "2026-12-17",
+            "count": 30
           }
         ]
       },
@@ -3272,10 +3365,6 @@
         "error": null,
         "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 0
-          },
           {
             "date": "2026-11-17",
             "count": 0
@@ -3391,18 +3480,18 @@
           {
             "date": "2026-12-16",
             "count": 0
+          },
+          {
+            "date": "2026-12-17",
+            "count": 0
           }
         ]
       },
       "gcal_b32e7018b18e1a8650f0d178e5d8314fd6664c368233eead570b44e368f882c9": {
-        "count": 4,
+        "count": 3,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 15
-          },
           {
             "date": "2026-11-17",
             "count": 15
@@ -3518,6 +3607,10 @@
           {
             "date": "2026-12-16",
             "count": 4
+          },
+          {
+            "date": "2026-12-17",
+            "count": 3
           }
         ]
       },
@@ -3526,10 +3619,6 @@
         "error": null,
         "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 1
-          },
           {
             "date": "2026-11-17",
             "count": 1
@@ -3644,6 +3733,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 0
+          },
+          {
+            "date": "2026-12-17",
             "count": 0
           }
         ]
@@ -3654,10 +3747,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 4
-          },
-          {
             "date": "2026-11-17",
             "count": 4
           },
@@ -3772,18 +3861,18 @@
           {
             "date": "2026-12-16",
             "count": 0
+          },
+          {
+            "date": "2026-12-17",
+            "count": 0
           }
         ]
       },
       "gcal_cb2ajgfjpk6bf9gifg6kg2hn1s": {
-        "count": 5,
+        "count": 3,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 0
-          },
           {
             "date": "2026-11-17",
             "count": 0
@@ -3899,6 +3988,10 @@
           {
             "date": "2026-12-16",
             "count": 5
+          },
+          {
+            "date": "2026-12-17",
+            "count": 3
           }
         ]
       },
@@ -3907,10 +4000,6 @@
         "error": null,
         "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 0
-          },
           {
             "date": "2026-11-17",
             "count": 0
@@ -4025,6 +4114,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 0
+          },
+          {
+            "date": "2026-12-17",
             "count": 0
           }
         ]
@@ -4035,10 +4128,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 15
-          },
-          {
             "date": "2026-11-17",
             "count": 15
           },
@@ -4152,6 +4241,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 27
+          },
+          {
+            "date": "2026-12-17",
             "count": 27
           }
         ]
@@ -4162,10 +4255,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 0
-          },
-          {
             "date": "2026-11-17",
             "count": 0
           },
@@ -4280,18 +4369,18 @@
           {
             "date": "2026-12-16",
             "count": 0
+          },
+          {
+            "date": "2026-12-17",
+            "count": 0
           }
         ]
       },
       "gcal_lgbtqcenterofdurham_org_qb71v8n48d0a304sq7dtm89f84": {
-        "count": 11,
+        "count": 9,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 18
-          },
           {
             "date": "2026-11-17",
             "count": 18
@@ -4407,6 +4496,10 @@
           {
             "date": "2026-12-16",
             "count": 11
+          },
+          {
+            "date": "2026-12-17",
+            "count": 9
           }
         ]
       },
@@ -4415,10 +4508,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 13
-          },
           {
             "date": "2026-11-17",
             "count": 13
@@ -4533,6 +4622,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 19
+          },
+          {
+            "date": "2026-12-17",
             "count": 19
           }
         ]
@@ -4543,10 +4636,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 24
-          },
-          {
             "date": "2026-11-17",
             "count": 24
           },
@@ -4660,6 +4749,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 19
+          },
+          {
+            "date": "2026-12-17",
             "count": 19
           }
         ]
@@ -4670,10 +4763,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 9
-          },
-          {
             "date": "2026-11-17",
             "count": 9
           },
@@ -4788,18 +4877,18 @@
           {
             "date": "2026-12-16",
             "count": 9
+          },
+          {
+            "date": "2026-12-17",
+            "count": 9
           }
         ]
       },
       "goduke_api_v2": {
-        "count": 295,
+        "count": 294,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 169
-          },
           {
             "date": "2026-11-17",
             "count": 167
@@ -4915,18 +5004,18 @@
           {
             "date": "2026-12-16",
             "count": 295
+          },
+          {
+            "date": "2026-12-17",
+            "count": 294
           }
         ]
       },
       "goheels_api_v2": {
-        "count": 344,
+        "count": 343,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 318
-          },
           {
             "date": "2026-11-17",
             "count": 314
@@ -5042,18 +5131,18 @@
           {
             "date": "2026-12-16",
             "count": 344
+          },
+          {
+            "date": "2026-12-17",
+            "count": 343
           }
         ]
       },
       "gopack_api_v2": {
-        "count": 270,
+        "count": 296,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 257
-          },
           {
             "date": "2026-11-17",
             "count": 256
@@ -5169,6 +5258,10 @@
           {
             "date": "2026-12-16",
             "count": 270
+          },
+          {
+            "date": "2026-12-17",
+            "count": 296
           }
         ]
       },
@@ -5177,10 +5270,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 1
-          },
           {
             "date": "2026-11-17",
             "count": 1
@@ -5295,6 +5384,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 6
+          },
+          {
+            "date": "2026-12-17",
             "count": 6
           }
         ]
@@ -5305,10 +5398,6 @@
         "content": "not_ics:empty",
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 4
-          },
-          {
             "date": "2026-11-17",
             "count": 4
           },
@@ -5422,6 +5511,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 0
+          },
+          {
+            "date": "2026-12-17",
             "count": 0
           }
         ]
@@ -5432,10 +5525,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 0
-          },
-          {
             "date": "2026-11-17",
             "count": 0
           },
@@ -5550,18 +5639,18 @@
           {
             "date": "2026-12-16",
             "count": 0
+          },
+          {
+            "date": "2026-12-17",
+            "count": 0
           }
         ]
       },
       "keep_durham_beautiful": {
-        "count": 7,
+        "count": 10,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 7
-          },
           {
             "date": "2026-11-17",
             "count": 7
@@ -5677,18 +5766,18 @@
           {
             "date": "2026-12-16",
             "count": 7
+          },
+          {
+            "date": "2026-12-17",
+            "count": 10
           }
         ]
       },
       "libcal_durhamcountylibrary_14288": {
-        "count": 20,
+        "count": 23,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 0
-          },
           {
             "date": "2026-11-17",
             "count": 0
@@ -5804,18 +5893,18 @@
           {
             "date": "2026-12-16",
             "count": 20
+          },
+          {
+            "date": "2026-12-17",
+            "count": 23
           }
         ]
       },
       "martin_marietta": {
-        "count": 105,
+        "count": 106,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 108
-          },
           {
             "date": "2026-11-17",
             "count": 108
@@ -5931,6 +6020,10 @@
           {
             "date": "2026-12-16",
             "count": 105
+          },
+          {
+            "date": "2026-12-17",
+            "count": 106
           }
         ]
       },
@@ -5939,10 +6032,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 2
-          },
           {
             "date": "2026-11-17",
             "count": 2
@@ -6057,6 +6146,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 1
+          },
+          {
+            "date": "2026-12-17",
             "count": 1
           }
         ]
@@ -6067,10 +6160,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 0
-          },
-          {
             "date": "2026-11-17",
             "count": 1
           },
@@ -6184,6 +6273,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 0
+          },
+          {
+            "date": "2026-12-17",
             "count": 0
           }
         ]
@@ -6194,10 +6287,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 0
-          },
-          {
             "date": "2026-11-17",
             "count": 0
           },
@@ -6311,6 +6400,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 0
+          },
+          {
+            "date": "2026-12-17",
             "count": 0
           }
         ]
@@ -6321,10 +6414,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 0
-          },
-          {
             "date": "2026-11-17",
             "count": 0
           },
@@ -6438,6 +6527,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 0
+          },
+          {
+            "date": "2026-12-17",
             "count": 0
           }
         ]
@@ -6448,10 +6541,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 0
-          },
-          {
             "date": "2026-11-17",
             "count": 0
           },
@@ -6565,6 +6654,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 0
+          },
+          {
+            "date": "2026-12-17",
             "count": 0
           }
         ]
@@ -6575,10 +6668,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 1
-          },
-          {
             "date": "2026-11-17",
             "count": 1
           },
@@ -6692,6 +6781,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 1
+          },
+          {
+            "date": "2026-12-17",
             "count": 1
           }
         ]
@@ -6702,10 +6795,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 3
-          },
-          {
             "date": "2026-11-17",
             "count": 3
           },
@@ -6819,6 +6908,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 0
+          },
+          {
+            "date": "2026-12-17",
             "count": 0
           }
         ]
@@ -6829,10 +6922,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 3
-          },
-          {
             "date": "2026-11-17",
             "count": 3
           },
@@ -6946,6 +7035,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 3
+          },
+          {
+            "date": "2026-12-17",
             "count": 3
           }
         ]
@@ -6956,10 +7049,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 10
-          },
-          {
             "date": "2026-11-17",
             "count": 10
           },
@@ -7073,6 +7162,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 10
+          },
+          {
+            "date": "2026-12-17",
             "count": 10
           }
         ]
@@ -7083,10 +7176,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 10
-          },
-          {
             "date": "2026-11-17",
             "count": 10
           },
@@ -7200,6 +7289,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 10
+          },
+          {
+            "date": "2026-12-17",
             "count": 10
           }
         ]
@@ -7210,10 +7303,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 3
-          },
-          {
             "date": "2026-11-17",
             "count": 3
           },
@@ -7327,6 +7416,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 10
+          },
+          {
+            "date": "2026-12-17",
             "count": 10
           }
         ]
@@ -7337,10 +7430,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 7
-          },
-          {
             "date": "2026-11-17",
             "count": 7
           },
@@ -7454,6 +7543,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 10
+          },
+          {
+            "date": "2026-12-17",
             "count": 10
           }
         ]
@@ -7464,10 +7557,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 0
-          },
-          {
             "date": "2026-11-17",
             "count": 0
           },
@@ -7582,6 +7671,10 @@
           {
             "date": "2026-12-16",
             "count": 0
+          },
+          {
+            "date": "2026-12-17",
+            "count": 0
           }
         ]
       },
@@ -7590,10 +7683,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 7
-          },
           {
             "date": "2026-11-17",
             "count": 7
@@ -7709,6 +7798,10 @@
           {
             "date": "2026-12-16",
             "count": 10
+          },
+          {
+            "date": "2026-12-17",
+            "count": 10
           }
         ]
       },
@@ -7717,10 +7810,6 @@
         "error": null,
         "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 0
-          },
           {
             "date": "2026-11-17",
             "count": 0
@@ -7836,6 +7925,10 @@
           {
             "date": "2026-12-16",
             "count": 0
+          },
+          {
+            "date": "2026-12-17",
+            "count": 0
           }
         ]
       },
@@ -7844,10 +7937,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 4
-          },
           {
             "date": "2026-11-17",
             "count": 4
@@ -7963,6 +8052,10 @@
           {
             "date": "2026-12-16",
             "count": 10
+          },
+          {
+            "date": "2026-12-17",
+            "count": 10
           }
         ]
       },
@@ -7971,10 +8064,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 10
-          },
           {
             "date": "2026-11-17",
             "count": 10
@@ -8089,6 +8178,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 10
+          },
+          {
+            "date": "2026-12-17",
             "count": 10
           }
         ]
@@ -8099,10 +8192,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 0
-          },
-          {
             "date": "2026-11-17",
             "count": 0
           },
@@ -8216,6 +8305,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 0
+          },
+          {
+            "date": "2026-12-17",
             "count": 0
           }
         ]
@@ -8226,10 +8319,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 1
-          },
-          {
             "date": "2026-11-17",
             "count": 1
           },
@@ -8343,6 +8432,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 0
+          },
+          {
+            "date": "2026-12-17",
             "count": 0
           }
         ]
@@ -8353,10 +8446,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 0
-          },
-          {
             "date": "2026-11-17",
             "count": 0
           },
@@ -8470,6 +8559,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 0
+          },
+          {
+            "date": "2026-12-17",
             "count": 0
           }
         ]
@@ -8480,10 +8573,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 0
-          },
-          {
             "date": "2026-11-17",
             "count": 1
           },
@@ -8597,6 +8686,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 0
+          },
+          {
+            "date": "2026-12-17",
             "count": 0
           }
         ]
@@ -8607,10 +8700,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 10
-          },
-          {
             "date": "2026-11-17",
             "count": 10
           },
@@ -8724,6 +8813,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 10
+          },
+          {
+            "date": "2026-12-17",
             "count": 10
           }
         ]
@@ -8734,10 +8827,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 10
-          },
-          {
             "date": "2026-11-17",
             "count": 10
           },
@@ -8851,6 +8940,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 10
+          },
+          {
+            "date": "2026-12-17",
             "count": 10
           }
         ]
@@ -8861,10 +8954,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 2
-          },
-          {
             "date": "2026-11-17",
             "count": 2
           },
@@ -8978,6 +9067,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 1
+          },
+          {
+            "date": "2026-12-17",
             "count": 1
           }
         ]
@@ -8988,10 +9081,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 0
-          },
-          {
             "date": "2026-11-17",
             "count": 0
           },
@@ -9105,6 +9194,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 0
+          },
+          {
+            "date": "2026-12-17",
             "count": 0
           }
         ]
@@ -9115,10 +9208,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 4
-          },
-          {
             "date": "2026-11-17",
             "count": 4
           },
@@ -9232,6 +9321,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 2
+          },
+          {
+            "date": "2026-12-17",
             "count": 2
           }
         ]
@@ -9242,10 +9335,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 0
-          },
-          {
             "date": "2026-11-17",
             "count": 1
           },
@@ -9359,6 +9448,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 0
+          },
+          {
+            "date": "2026-12-17",
             "count": 0
           }
         ]
@@ -9369,10 +9462,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 1
-          },
-          {
             "date": "2026-11-17",
             "count": 1
           },
@@ -9486,6 +9575,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 1
+          },
+          {
+            "date": "2026-12-17",
             "count": 1
           }
         ]
@@ -9496,10 +9589,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 0
-          },
-          {
             "date": "2026-11-17",
             "count": 0
           },
@@ -9613,6 +9702,10 @@
           },
           {
             "date": "2026-12-16",
+            "count": 0
+          },
+          {
+            "date": "2026-12-17",
             "count": 0
           }
         ]
@@ -9623,10 +9716,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 0
-          },
-          {
             "date": "2026-11-17",
             "count": 0
           },
@@ -9741,6 +9830,10 @@
           {
             "date": "2026-12-16",
             "count": 0
+          },
+          {
+            "date": "2026-12-17",
+            "count": 0
           }
         ]
       },
@@ -9749,10 +9842,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 3
-          },
           {
             "date": "2026-11-17",
             "count": 3
@@ -9868,6 +9957,10 @@
           {
             "date": "2026-12-16",
             "count": 2
+          },
+          {
+            "date": "2026-12-17",
+            "count": 2
           }
         ]
       },
@@ -9876,10 +9969,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 12
-          },
           {
             "date": "2026-11-17",
             "count": 12
@@ -9995,18 +10084,18 @@
           {
             "date": "2026-12-16",
             "count": 10
+          },
+          {
+            "date": "2026-12-17",
+            "count": 10
           }
         ]
       },
       "motorco": {
-        "count": 27,
+        "count": 29,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 23
-          },
           {
             "date": "2026-11-17",
             "count": 22
@@ -10122,6 +10211,10 @@
           {
             "date": "2026-12-16",
             "count": 27
+          },
+          {
+            "date": "2026-12-17",
+            "count": 29
           }
         ]
       },
@@ -10229,6 +10322,10 @@
           {
             "date": "2026-12-16",
             "count": 20
+          },
+          {
+            "date": "2026-12-17",
+            "count": 20
           }
         ]
       },
@@ -10237,10 +10334,6 @@
         "error": null,
         "content": "not_ics:html",
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 30
-          },
           {
             "date": "2026-11-17",
             "count": 30
@@ -10356,6 +10449,10 @@
           {
             "date": "2026-12-16",
             "count": 0
+          },
+          {
+            "date": "2026-12-17",
+            "count": 0
           }
         ]
       },
@@ -10364,10 +10461,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 1
-          },
           {
             "date": "2026-11-17",
             "count": 1
@@ -10483,6 +10576,10 @@
           {
             "date": "2026-12-16",
             "count": 27
+          },
+          {
+            "date": "2026-12-17",
+            "count": 27
           }
         ]
       },
@@ -10491,10 +10588,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 18
-          },
           {
             "date": "2026-11-17",
             "count": 18
@@ -10610,6 +10703,10 @@
           {
             "date": "2026-12-16",
             "count": 16
+          },
+          {
+            "date": "2026-12-17",
+            "count": 16
           }
         ]
       },
@@ -10618,10 +10715,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 12
-          },
           {
             "date": "2026-11-17",
             "count": 11
@@ -10737,18 +10830,18 @@
           {
             "date": "2026-12-16",
             "count": 5
+          },
+          {
+            "date": "2026-12-17",
+            "count": 5
           }
         ]
       },
       "ponysaurus": {
-        "count": 8,
+        "count": 7,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 23
-          },
           {
             "date": "2026-11-17",
             "count": 23
@@ -10864,6 +10957,10 @@
           {
             "date": "2026-12-16",
             "count": 8
+          },
+          {
+            "date": "2026-12-17",
+            "count": 7
           }
         ]
       },
@@ -10872,10 +10969,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 69
-          },
           {
             "date": "2026-11-17",
             "count": 69
@@ -10991,6 +11084,10 @@
           {
             "date": "2026-12-16",
             "count": 51
+          },
+          {
+            "date": "2026-12-17",
+            "count": 51
           }
         ]
       },
@@ -10999,10 +11096,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 1
-          },
           {
             "date": "2026-11-17",
             "count": 1
@@ -11118,6 +11211,10 @@
           {
             "date": "2026-12-16",
             "count": 1
+          },
+          {
+            "date": "2026-12-17",
+            "count": 1
           }
         ]
       },
@@ -11126,10 +11223,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 4
-          },
           {
             "date": "2026-11-17",
             "count": 4
@@ -11245,6 +11338,10 @@
           {
             "date": "2026-12-16",
             "count": 4
+          },
+          {
+            "date": "2026-12-17",
+            "count": 4
           }
         ]
       },
@@ -11254,10 +11351,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 3
-          },
-          {
             "date": "2026-11-17",
             "count": 3
           },
@@ -11371,19 +11464,19 @@
           },
           {
             "date": "2026-12-16",
+            "count": 1
+          },
+          {
+            "date": "2026-12-17",
             "count": 1
           }
         ]
       },
       "secondchancenc": {
-        "count": 2,
+        "count": 0,
         "error": null,
-        "content": null,
+        "content": "quiet",
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 5
-          },
           {
             "date": "2026-11-17",
             "count": 5
@@ -11499,6 +11592,10 @@
           {
             "date": "2026-12-16",
             "count": 2
+          },
+          {
+            "date": "2026-12-17",
+            "count": 0
           }
         ]
       },
@@ -11508,10 +11605,6 @@
         "content": "not_ics:html",
         "history": [
           {
-            "date": "2026-11-16",
-            "count": 0
-          },
-          {
             "date": "2026-11-17",
             "count": 0
           },
@@ -11626,6 +11719,10 @@
           {
             "date": "2026-12-16",
             "count": 0
+          },
+          {
+            "date": "2026-12-17",
+            "count": 0
           }
         ]
       },
@@ -11634,10 +11731,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 13
-          },
           {
             "date": "2026-11-17",
             "count": 15
@@ -11753,6 +11846,10 @@
           {
             "date": "2026-12-16",
             "count": 16
+          },
+          {
+            "date": "2026-12-17",
+            "count": 16
           }
         ]
       },
@@ -11761,10 +11858,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 30
-          },
           {
             "date": "2026-11-17",
             "count": 30
@@ -11880,18 +11973,18 @@
           {
             "date": "2026-12-16",
             "count": 30
+          },
+          {
+            "date": "2026-12-17",
+            "count": 30
           }
         ]
       },
       "wakeforest_chamber": {
-        "count": 33,
+        "count": 32,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-11-16",
-            "count": 34
-          },
           {
             "date": "2026-11-17",
             "count": 34
@@ -12007,14 +12100,18 @@
           {
             "date": "2026-12-16",
             "count": 33
+          },
+          {
+            "date": "2026-12-17",
+            "count": 32
           }
         ]
       }
     },
     "url_quality": {
-      "total_with_url": 2401,
-      "total_events": 3217,
-      "unique_urls": 1702,
+      "total_with_url": 2376,
+      "total_events": 3194,
+      "unique_urls": 1683,
       "generic_count": 12,
       "generic_domains": [
         {
@@ -12028,8 +12125,8 @@
       "source_specificity": [
         {
           "source": "NC Cultural Resources",
-          "events": 819,
-          "unique_urls": 216,
+          "events": 808,
+          "unique_urls": 210,
           "specificity_pct": 26
         },
         {
@@ -12040,26 +12137,26 @@
         },
         {
           "source": "Duke Athletics",
-          "events": 236,
-          "unique_urls": 236,
+          "events": 235,
+          "unique_urls": 235,
           "specificity_pct": 100
         },
         {
           "source": "NC State Athletics",
-          "events": 163,
-          "unique_urls": 163,
+          "events": 189,
+          "unique_urls": 189,
           "specificity_pct": 100
         },
         {
           "source": "UNC Chapel Hill",
-          "events": 100,
-          "unique_urls": 90,
-          "specificity_pct": 90
+          "events": 109,
+          "unique_urls": 99,
+          "specificity_pct": 91
         },
         {
           "source": "Martin Marietta Center",
-          "events": 84,
-          "unique_urls": 84,
+          "events": 85,
+          "unique_urls": 85,
           "specificity_pct": 100
         },
         {
@@ -12070,14 +12167,14 @@
         },
         {
           "source": "NC State African American Cultural Center",
-          "events": 55,
+          "events": 54,
           "unique_urls": 8,
           "specificity_pct": 15
         },
         {
           "source": "Cat's Cradle",
-          "events": 46,
-          "unique_urls": 46,
+          "events": 49,
+          "unique_urls": 49,
           "specificity_pct": 100
         },
         {
@@ -12088,8 +12185,14 @@
         },
         {
           "source": "Wake Forest Chamber of Commerce",
-          "events": 33,
-          "unique_urls": 33,
+          "events": 32,
+          "unique_urls": 32,
+          "specificity_pct": 100
+        },
+        {
+          "source": "Duke Arts",
+          "events": 30,
+          "unique_urls": 30,
           "specificity_pct": 100
         },
         {
@@ -12105,15 +12208,9 @@
           "specificity_pct": 100
         },
         {
-          "source": "Downtown Durham Inc",
-          "events": 29,
-          "unique_urls": 29,
-          "specificity_pct": 100
-        },
-        {
-          "source": "Duke Arts",
-          "events": 29,
-          "unique_urls": 29,
+          "source": "Motorco Music Hall",
+          "events": 28,
+          "unique_urls": 28,
           "specificity_pct": 100
         }
       ]
@@ -12124,7 +12221,7 @@
       "tzids": [
         {
           "tzid": "UTC (Z suffix)",
-          "count": 12739,
+          "count": 12759,
           "files": 21,
           "matches_city": false,
           "sample_files": [
@@ -12137,33 +12234,33 @@
         },
         {
           "tzid": "America/New_York",
-          "count": 2242,
-          "files": 47,
+          "count": 2212,
+          "files": 45,
           "matches_city": true,
           "sample_files": [
             "americantobaccocampus.ics",
             "animalrescue.ics",
             "calendar_index_ics.ics",
             "civicplus_dprplaymore_22.ics",
-            "downtowndurham.ics"
+            "dpac.ics"
           ]
         },
         {
           "tzid": "(bare \u2014 assumes city tz)",
-          "count": 385,
-          "files": 48,
+          "count": 317,
+          "files": 46,
           "matches_city": false,
           "sample_files": [
             "americantobaccocampus.ics",
             "animalrescue.ics",
             "calendar_index_ics.ics",
-            "carolina_theatre.ics",
-            "catscradle.ics"
+            "catscradle.ics",
+            "civicplus_dprplaymore_22.ics"
           ]
         },
         {
           "tzid": "America/Los_Angeles",
-          "count": 175,
+          "count": 178,
           "files": 6,
           "matches_city": false,
           "sample_files": [
@@ -12192,11 +12289,11 @@
         "source": "Gcal Lgbtqcenterofdurham Org Qb71V8N48D0A304Sq7Dtm89F84",
         "source_id": "gcal_lgbtqcenterofdurham_org_qb71v8n48d0a304sq7dtm89f84",
         "location": "118 Hunt St\r",
-        "count": 13,
+        "count": 12,
         "titles": [
-          "Youth Drop-in - Youth Center",
           "CANCELLED: Youth Drop-in - Youth Center",
-          "CANCELLED: Youth Drop-in - Youth Center"
+          "CANCELLED: Youth Drop-in - Youth Center",
+          "Youth Drop-in - Youth Center"
         ]
       },
       {
@@ -12255,6 +12352,17 @@
         ]
       },
       {
+        "source": "Gopack Api V2",
+        "source_id": "gopack_api_v2",
+        "location": "Charlottesville, VA",
+        "count": 6,
+        "titles": [
+          "NC State University Swimming at UVA Last Chance ",
+          "NC State University Men's Basketball at Virginia",
+          "NC State University Baseball at Virginia"
+        ]
+      },
+      {
         "source": "Goheels Api V2",
         "source_id": "goheels_api_v2",
         "location": "Greensboro, N.C.",
@@ -12274,17 +12382,6 @@
           "NC State University Track at VT Invitational",
           "NC State University Track at Doc Hale Invitational",
           "NC State University Track at VT- Queen & Kristi Classic"
-        ]
-      },
-      {
-        "source": "Gopack Api V2",
-        "source_id": "gopack_api_v2",
-        "location": "Charlottesville, VA",
-        "count": 5,
-        "titles": [
-          "NC State University Men's Basketball at Virginia",
-          "NC State University Baseball at Virginia",
-          "NC State University Baseball at Virginia"
         ]
       },
       {
@@ -12365,6 +12462,17 @@
         ]
       },
       {
+        "source": "Libcal Durhamcountylibrary 14288",
+        "source_id": "libcal_durhamcountylibrary_14288",
+        "location": "North Meeting Room - Full Room, North Regional Library (221 Milton Rd)",
+        "count": 4,
+        "titles": [
+          "Storytime with Ms. Molly",
+          "Testers & Tasters Cookbook Club",
+          "Food & Fiction"
+        ]
+      },
+      {
         "source": "Nchumanities",
         "source_id": "nchumanities",
         "location": "Carolina Theatre, 230 N Tryon St, Charlotte, NC 28202, Charlotte, NC, 28202, United States",
@@ -12417,17 +12525,6 @@
           "Duke University Baseball at Louisville",
           "Duke University Baseball at Louisville",
           "Duke University Baseball at Louisville"
-        ]
-      },
-      {
-        "source": "Goheels Api V2",
-        "source_id": "goheels_api_v2",
-        "location": "Greensboro, N.C., First Horizon Coliseum",
-        "count": 3,
-        "titles": [
-          "[W] North Carolina Men's Basketball  NC State",
-          "North Carolina Men's Basketball  ACC Tournament",
-          "North Carolina Women's Gymnastics vs ACC Championships"
         ]
       },
       {
@@ -12624,6 +12721,16 @@
       {
         "source": "Goheels Api V2",
         "source_id": "goheels_api_v2",
+        "location": "Greensboro, N.C., First Horizon Coliseum",
+        "count": 2,
+        "titles": [
+          "North Carolina Men's Basketball  ACC Tournament",
+          "North Carolina Women's Gymnastics vs ACC Championships"
+        ]
+      },
+      {
+        "source": "Goheels Api V2",
+        "source_id": "goheels_api_v2",
         "location": "Fayetteville, Ark.",
         "count": 2,
         "titles": [
@@ -12669,16 +12776,6 @@
         "titles": [
           "North Carolina Track & Field at Charlotte Invitational",
           "North Carolina Track & Field at Charlotte Invitational"
-        ]
-      },
-      {
-        "source": "Gopack Api V2",
-        "source_id": "gopack_api_v2",
-        "location": "Greensboro, NC, First Horizon Coliseum",
-        "count": 2,
-        "titles": [
-          "[L] NC State University Men's Basketball vs North Carolina",
-          "NC State University Men's Basketball vs ACC Tournament"
         ]
       },
       {
@@ -12764,11 +12861,21 @@
       {
         "source": "Libcal Durhamcountylibrary 14288",
         "source_id": "libcal_durhamcountylibrary_14288",
-        "location": "North Regional Library (221 Milton Rd)",
+        "location": "North Regional - Adult Programming Space, North Regional Library (221 Milton Rd)",
         "count": 2,
         "titles": [
-          "Children's Scavenger Hunt @ North Regional",
-          "North Regional Children's Programming Break (December 1- 31st)"
+          "North Book Club",
+          "Learn to Play Mahjong"
+        ]
+      },
+      {
+        "source": "Libcal Durhamcountylibrary 14288",
+        "source_id": "libcal_durhamcountylibrary_14288",
+        "location": "Bragtown Branch Library (3200 Dearborn Dr)",
+        "count": 2,
+        "titles": [
+          "Hola\\, Let's Learn Spanish",
+          "DIY Holiday Ornaments @ Bragtown: Part 2"
         ]
       },
       {
@@ -12821,19 +12928,19 @@
       {
         "source": "Gcal Lgbtqcenterofdurham Org Qb71V8N48D0A304Sq7Dtm89F84",
         "source_id": "gcal_lgbtqcenterofdurham_org_qb71v8n48d0a304sq7dtm89f84",
-        "location": "114 Hunt Street\r",
+        "location": "118 hunt street\r",
         "count": 1,
         "titles": [
-          "Queer Book Club "
+          "Food Pantry Donations Drop-off"
         ]
       },
       {
         "source": "Gcal Lgbtqcenterofdurham Org Qb71V8N48D0A304Sq7Dtm89F84",
         "source_id": "gcal_lgbtqcenterofdurham_org_qb71v8n48d0a304sq7dtm89f84",
-        "location": "118 hunt street\r",
+        "location": "114 Hunt Street\r",
         "count": 1,
         "titles": [
-          "Food Pantry Donations Drop-off"
+          "Queer Book Club "
         ]
       },
       {
@@ -13262,6 +13369,15 @@
       {
         "source": "Gopack Api V2",
         "source_id": "gopack_api_v2",
+        "location": "Charlottesville, Va.",
+        "count": 1,
+        "titles": [
+          "NC State University Women's Tennis at Virginia"
+        ]
+      },
+      {
+        "source": "Gopack Api V2",
+        "source_id": "gopack_api_v2",
         "location": "Charlottesville, VA, UVA Aquatics and Fitness Center",
         "count": 1,
         "titles": [
@@ -13370,19 +13486,19 @@
       {
         "source": "Gopack Api V2",
         "source_id": "gopack_api_v2",
-        "location": "Auburn, AL",
+        "location": "Pittsburgh, PA, Fitzgerald Field House",
         "count": 1,
         "titles": [
-          "NC State University Swimming at Auburn Last Chance Invitational"
+          "NC State University Wrestling vs ACC Championships"
         ]
       },
       {
         "source": "Gopack Api V2",
         "source_id": "gopack_api_v2",
-        "location": "Pittsburgh, PA, Fitzgerald Field House",
+        "location": "Greensboro, NC, First Horizon Coliseum",
         "count": 1,
         "titles": [
-          "NC State University Wrestling vs ACC Championships"
+          "NC State University Men's Basketball vs ACC Tournament"
         ]
       },
       {
@@ -13496,28 +13612,19 @@
       {
         "source": "Libcal Durhamcountylibrary 14288",
         "source_id": "libcal_durhamcountylibrary_14288",
-        "location": "North Meeting Room - Full Room, North Regional Library (221 Milton Rd)",
+        "location": "Southwest Meeting Room, Southwest Regional Library (3605 Shannon Rd)",
         "count": 1,
         "titles": [
-          "Morning Crochet"
+          "Restorative Yoga - CANCELLED!"
         ]
       },
       {
         "source": "Libcal Durhamcountylibrary 14288",
         "source_id": "libcal_durhamcountylibrary_14288",
-        "location": "North Regional - Children's Programming Room, North Regional Library (221 Milton Rd)",
+        "location": "SLW Meeting Room - Full Room, Stanford L. Warren Branch Library (1201 Fayetteville St)",
         "count": 1,
         "titles": [
-          "Teen Game Day!"
-        ]
-      },
-      {
-        "source": "Libcal Durhamcountylibrary 14288",
-        "source_id": "libcal_durhamcountylibrary_14288",
-        "location": "SLW Meeting Room - Side 2, Stanford L. Warren Branch Library (1201 Fayetteville St)",
-        "count": 1,
-        "titles": [
-          "Cozy Crafts: Knitting a Cardigan"
+          "Pok\u00e9mon Club"
         ]
       },
       {
@@ -13526,16 +13633,16 @@
         "location": "Southwest Regional - Children's Programming Room, Southwest Regional Library (3605 Shannon Rd)",
         "count": 1,
         "titles": [
-          "Big Kid Storytime"
+          "Evening Social Stitchers"
         ]
       },
       {
         "source": "Libcal Durhamcountylibrary 14288",
         "source_id": "libcal_durhamcountylibrary_14288",
-        "location": "Southwest Regional - Children's Area, Southwest Regional Library (3605 Shannon Rd)",
+        "location": "North Regional - Children's Programming Room, North Regional Library (221 Milton Rd)",
         "count": 1,
         "titles": [
-          "Children's Team Winter Program Break"
+          "Origami Club"
         ]
       },
       {
@@ -13596,96 +13703,96 @@
     "categories": [
       {
         "category": "Sports / Fitness",
-        "count": 876
+        "count": 899
       },
       {
         "category": "History / Heritage",
-        "count": 452
+        "count": 448
       },
       {
         "category": "Government / Civic",
-        "count": 300
+        "count": 299
       },
       {
         "category": "Music / Concerts",
-        "count": 269
+        "count": 262
       },
       {
         "category": "Education / Workshops",
-        "count": 216
+        "count": 215
       },
       {
         "category": "Arts / Culture",
-        "count": 186
-      },
-      {
-        "category": "Dance / Performance",
-        "count": 142
+        "count": 181
       },
       {
         "category": "Food / Drink",
-        "count": 137
+        "count": 136
+      },
+      {
+        "category": "Dance / Performance",
+        "count": 130
       },
       {
         "category": "Community / Social",
-        "count": 121
+        "count": 119
       },
       {
         "category": "Family / Kids",
-        "count": 104
+        "count": 101
       },
       {
         "category": "Nature / Outdoors / Recreation",
-        "count": 97
+        "count": 94
       },
       {
         "category": "Games / Trivia",
-        "count": 85
+        "count": 81
       },
       {
         "category": "Health / Wellness",
-        "count": 33
+        "count": 36
       },
       {
         "category": "Technology / Careers",
         "count": 32
       },
       {
-        "category": "Craft / Maker",
-        "count": 29
-      },
-      {
-        "category": "Comedy / Improv",
+        "category": "Books / Literature / Poetry",
         "count": 27
       },
       {
-        "category": "Books / Literature / Poetry",
-        "count": 26
-      },
-      {
         "category": "Gardening / Horticulture",
-        "count": 22
+        "count": 23
       },
       {
         "category": "(uncategorized)",
+        "count": 23
+      },
+      {
+        "category": "Comedy / Improv",
         "count": 22
       },
       {
+        "category": "Craft / Maker",
+        "count": 21
+      },
+      {
         "category": "LGBTQ+ / Gender",
-        "count": 19
+        "count": 20
       },
       {
         "category": "Religion / Spirituality",
-        "count": 17
+        "count": 19
       },
       {
         "category": "Film / Cinema",
-        "count": 5
+        "count": 6
       }
     ],
     "images": {
-      "total": 3217,
-      "with_image": 237,
+      "total": 3194,
+      "with_image": 204,
       "by_source": [
         {
           "source": "American Tobacco Campus",
@@ -13703,14 +13810,9 @@
           "with_image": 29
         },
         {
-          "source": "Downtown Durham Inc",
-          "total": 29,
-          "with_image": 29
-        },
-        {
           "source": "Duke University",
-          "total": 30,
-          "with_image": 25
+          "total": 27,
+          "with_image": 22
         },
         {
           "source": "NC Botanical Garden",
@@ -13728,16 +13830,6 @@
           "with_image": 2
         },
         {
-          "source": "Duke Arts, Duke University",
-          "total": 1,
-          "with_image": 1
-        },
-        {
-          "source": "American Tobacco Campus, Second Chance Pet Adoptions",
-          "total": 1,
-          "with_image": 1
-        },
-        {
           "source": "Duke Arts, Duke University, Nasher Museum of Art",
           "total": 1,
           "with_image": 1
@@ -13745,6 +13837,11 @@
         {
           "source": "Martin Marietta Center, United Arts Wake County",
           "total": 2,
+          "with_image": 1
+        },
+        {
+          "source": "Duke Arts, Duke University",
+          "total": 1,
           "with_image": 1
         }
       ]
