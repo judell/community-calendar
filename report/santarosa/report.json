@@ -1,11 +1,11 @@
 {
   "city": "santarosa",
-  "generated": "2026-12-31T06:19:16.493575",
+  "generated": "2027-01-01T07:00:02.093666",
   "build": {
-    "generated": "2026-12-31T06:19:16.493575",
-    "total_events": 4469,
-    "prev_total_events": 4885,
-    "delta": -416
+    "generated": "2027-01-01T07:00:02.093666",
+    "total_events": 4866,
+    "prev_total_events": 4469,
+    "delta": 397
   },
   "problems": [
     {
@@ -59,13 +59,37 @@
     {
       "severity": 1,
       "kind": "broken_feed",
-      "title": "russianriverbrewing_the_events_calendar is serving empty, not ICS",
+      "title": "russianriverbrewing_the_events_calendar is serving html, not ICS",
       "detail": "was 1 events on 2026-11-13; broken since 2026-11-14",
       "feed": "russianriverbrewing_the_events_calendar",
       "repro": {
         "display": "Russian River Brewing Company",
         "source": "https://www.russianriverbrewing.com/the-events-calendar/?ical=1",
         "command": "curl -sL -A 'Mozilla/5.0' 'https://www.russianriverbrewing.com/the-events-calendar/?ical=1' | grep -c 'BEGIN:VEVENT'"
+      }
+    },
+    {
+      "severity": 1,
+      "kind": "broken_feed",
+      "title": "schulzmuseum is serving html, not ICS",
+      "detail": "was 29 events on 2026-12-31; broken since 2027-01-01",
+      "feed": "schulzmuseum",
+      "repro": {
+        "display": "Charles M. Schulz Museum",
+        "source": "https://schulzmuseum.org/events/?ical=1",
+        "command": "curl -sL -A 'Mozilla/5.0' 'https://schulzmuseum.org/events/?ical=1' | grep -c 'BEGIN:VEVENT'"
+      }
+    },
+    {
+      "severity": 1,
+      "kind": "broken_feed",
+      "title": "sebastopolcalendar is serving html, not ICS",
+      "detail": "was 30 events on 2026-12-31; broken since 2027-01-01",
+      "feed": "sebastopolcalendar",
+      "repro": {
+        "display": "Sebastopol Calendar",
+        "source": "https://sebastopolcalendar.com/events/?ical=1",
+        "command": "curl -sL -A 'Mozilla/5.0' 'https://sebastopolcalendar.com/events/?ical=1' | grep -c 'BEGIN:VEVENT'"
       }
     },
     {
@@ -83,37 +107,97 @@
     {
       "severity": 2,
       "kind": "newly_silent",
-      "title": "library_intercept went silent (valid calendar, 0 events)",
-      "detail": "was 1127 events on 2026-12-30",
-      "feed": "library_intercept",
+      "title": "cinnabar went silent (valid calendar, 0 events)",
+      "detail": "was 1 events on 2026-12-31",
+      "feed": "cinnabar",
       "repro": {
-        "display": "Sonoma County Library",
-        "source": "python scripts/library_intercept.py --location santarosa",
-        "command": "python scripts/library_intercept.py --location santarosa"
+        "display": "Cinnabar Theater",
+        "source": "python scrapers/cinnabar.py",
+        "command": "python scrapers/cinnabar.py"
       }
     },
     {
       "severity": 2,
-      "kind": "drop",
-      "title": "maxpreps_healdsburg: Events dropped 86% (7 \u2192 1)",
-      "detail": "2026-12-24",
-      "feed": "maxpreps_healdsburg",
+      "kind": "newly_silent",
+      "title": "eventbrite_elephant went silent (valid calendar, 0 events)",
+      "detail": "was 1 events on 2026-12-31",
+      "feed": "eventbrite_elephant",
       "repro": {
-        "display": "Healdsburg High School Athletics",
-        "source": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/ca/healdsburg/healdsburg-greyhounds/events/\" --name \"Healdsburg High School Athletics\" --timezone America/Los_Angeles",
-        "command": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/ca/healdsburg/healdsburg-greyhounds/events/\" --name \"Healdsburg High School Athletics\" --timezone America/Los_Angeles"
+        "display": "Elephant in the Room (Eventbrite)",
+        "source": "python scrapers/eventbrite.py --url \"https://www.eventbrite.com/o/elephant-in-the-room-45984150493\" --name \"Elephant in the Room (Eventbrite)\"",
+        "command": "python scrapers/eventbrite.py --url \"https://www.eventbrite.com/o/elephant-in-the-room-45984150493\" --name \"Elephant in the Room (Eventbrite)\""
       }
     },
     {
       "severity": 2,
-      "kind": "drop",
-      "title": "maxpreps_rancho_cotate: Events dropped 60% (5 \u2192 2)",
-      "detail": "2026-12-24",
+      "kind": "newly_silent",
+      "title": "lutherburbankcenter went silent (valid calendar, 0 events)",
+      "detail": "was 17 events on 2026-12-31",
+      "feed": "lutherburbankcenter",
+      "repro": {
+        "display": "Luther Burbank Center",
+        "source": "python scrapers/tribe_rest.py --api-base \"https://lutherburbankcenter.org\" --name \"Luther Burbank Center\" --timezone America/Los_Angeles --user-agent \"Mozilla/5.0\" --output cities/santarosa/lutherburbankcenter.ics",
+        "command": "python scrapers/tribe_rest.py --api-base \"https://lutherburbankcenter.org\" --name \"Luther Burbank Center\" --timezone America/Los_Angeles --user-agent \"Mozilla/5.0\" --output cities/santarosa/lutherburbankcenter.ics"
+      }
+    },
+    {
+      "severity": 2,
+      "kind": "newly_silent",
+      "title": "maxpreps_elsie_allen went silent (valid calendar, 0 events)",
+      "detail": "was 1 events on 2026-12-31",
+      "feed": "maxpreps_elsie_allen",
+      "repro": {
+        "display": "Elsie Allen High School Athletics",
+        "source": "python scrapers/maxpreps.py --school elsie-allen-lobos --name \"Elsie Allen High School Athletics\" --output cities/santarosa/maxpreps_elsie_allen.ics",
+        "command": "python scrapers/maxpreps.py --school elsie-allen-lobos --name \"Elsie Allen High School Athletics\" --output cities/santarosa/maxpreps_elsie_allen.ics"
+      }
+    },
+    {
+      "severity": 2,
+      "kind": "newly_silent",
+      "title": "maxpreps_montgomery_high went silent (valid calendar, 0 events)",
+      "detail": "was 2 events on 2026-12-31",
+      "feed": "maxpreps_montgomery_high",
+      "repro": {
+        "display": "Montgomery High School Athletics",
+        "source": "python scrapers/maxpreps.py --school montgomery-vikings --name \"Montgomery High School Athletics\" --output cities/santarosa/maxpreps_montgomery_high.ics",
+        "command": "python scrapers/maxpreps.py --school montgomery-vikings --name \"Montgomery High School Athletics\" --output cities/santarosa/maxpreps_montgomery_high.ics"
+      }
+    },
+    {
+      "severity": 2,
+      "kind": "newly_silent",
+      "title": "maxpreps_piner_high went silent (valid calendar, 0 events)",
+      "detail": "was 1 events on 2026-12-31",
+      "feed": "maxpreps_piner_high",
+      "repro": {
+        "display": "Piner High School Athletics",
+        "source": "python scrapers/maxpreps.py --school piner-prospectors --name \"Piner High School Athletics\" --output cities/santarosa/maxpreps_piner_high.ics",
+        "command": "python scrapers/maxpreps.py --school piner-prospectors --name \"Piner High School Athletics\" --output cities/santarosa/maxpreps_piner_high.ics"
+      }
+    },
+    {
+      "severity": 2,
+      "kind": "newly_silent",
+      "title": "maxpreps_rancho_cotate went silent (valid calendar, 0 events)",
+      "detail": "was 1 events on 2026-12-31",
       "feed": "maxpreps_rancho_cotate",
       "repro": {
         "display": "Rancho Cotate High School Athletics",
         "source": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/ca/rohnert-park/rancho-cotate-cougars/events/\" --name \"Rancho Cotate High School Athletics\" --timezone America/Los_Angeles",
         "command": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/ca/rohnert-park/rancho-cotate-cougars/events/\" --name \"Rancho Cotate High School Athletics\" --timezone America/Los_Angeles"
+      }
+    },
+    {
+      "severity": 2,
+      "kind": "newly_silent",
+      "title": "santa_rosa_arts_center went silent (valid calendar, 0 events)",
+      "detail": "was 1 events on 2026-12-31",
+      "feed": "santa_rosa_arts_center",
+      "repro": {
+        "display": "Santa Rosa Arts Center",
+        "source": "python scrapers/santa_rosa_arts_center.py",
+        "command": "python scrapers/santa_rosa_arts_center.py"
       }
     },
     {
@@ -126,6 +210,18 @@
         "display": "Montgomery High School Athletics",
         "source": "python scrapers/maxpreps.py --school montgomery-vikings --name \"Montgomery High School Athletics\" --output cities/santarosa/maxpreps_montgomery_high.ics",
         "command": "python scrapers/maxpreps.py --school montgomery-vikings --name \"Montgomery High School Athletics\" --output cities/santarosa/maxpreps_montgomery_high.ics"
+      }
+    },
+    {
+      "severity": 2,
+      "kind": "drop",
+      "title": "maxpreps_windsor: Events dropped 71% (7 \u2192 2)",
+      "detail": "2027-01-01",
+      "feed": "maxpreps_windsor",
+      "repro": {
+        "display": "Windsor High School Athletics",
+        "source": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/ca/windsor/windsor-jaguars/events/\" --name \"Windsor High School Athletics\" --timezone America/Los_Angeles",
+        "command": "python scrapers/maxpreps.py --url \"https://www.maxpreps.com/ca/windsor/windsor-jaguars/events/\" --name \"Windsor High School Athletics\" --timezone America/Los_Angeles"
       }
     },
     {
@@ -168,7 +264,7 @@
       "feed": "dzpdualvwspgqghrysyz_functions_v1",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-10-02",
+      "silent_since": "2026-10-03",
       "content": "quiet",
       "repro": {
         "display": "Jon",
@@ -192,7 +288,7 @@
       "feed": "meetup_north_bay_contra_dance",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-10-02",
+      "silent_since": "2026-10-03",
       "content": "quiet",
       "repro": {
         "display": "North Bay Contra Dance",
@@ -240,7 +336,7 @@
       "feed": "peacetown_summer_series",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-10-02",
+      "silent_since": "2026-10-03",
       "content": "quiet",
       "repro": {
         "display": "Peacetown Summer Series",
@@ -264,7 +360,7 @@
       "feed": "santa_rosa_symphony",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-10-02",
+      "silent_since": "2026-10-03",
       "content": "quiet",
       "repro": {
         "display": "Santa Rosa Symphony",
@@ -310,8 +406,8 @@
     },
     {
       "feed": "songkick_elephant",
-      "was": 1,
-      "was_date": "2026-10-02",
+      "was": null,
+      "was_date": null,
       "silent_since": "2026-10-03",
       "content": "quiet",
       "repro": {
@@ -324,7 +420,7 @@
       "feed": "songkick_fern_bar",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-10-02",
+      "silent_since": "2026-10-03",
       "content": "quiet",
       "repro": {
         "display": "The Fern Bar",
@@ -336,7 +432,7 @@
       "feed": "songkick_henhouse",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-10-02",
+      "silent_since": "2026-10-03",
       "content": "quiet",
       "repro": {
         "display": "HenHouse Brewing",
@@ -360,7 +456,7 @@
       "feed": "songkick_shady_oak",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-10-02",
+      "silent_since": "2026-10-03",
       "content": "quiet",
       "repro": {
         "display": "Shady Oak Barrel House",
@@ -372,7 +468,7 @@
       "feed": "songkick_twin_oaks",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-10-02",
+      "silent_since": "2026-10-03",
       "content": "quiet",
       "repro": {
         "display": "Twin Oaks Roadhouse",
@@ -384,7 +480,7 @@
       "feed": "songkick_will_call",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-10-02",
+      "silent_since": "2026-10-03",
       "content": "quiet",
       "repro": {
         "display": "The Will Call",
@@ -396,7 +492,7 @@
       "feed": "sportsbasement",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-10-02",
+      "silent_since": "2026-10-03",
       "content": "quiet",
       "repro": {
         "display": "Sports Basement",
@@ -432,7 +528,7 @@
       "feed": "uptowntheatrenapa",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-10-02",
+      "silent_since": "2026-10-03",
       "content": "quiet",
       "repro": {
         "display": "Uptown Theatre Napa",
@@ -447,6 +543,13 @@
       "was": 48,
       "was_date": "2026-12-29",
       "silent_since": "2026-12-30",
+      "content": "quiet"
+    },
+    {
+      "feed": "cinnabar",
+      "was": 1,
+      "was_date": "2026-12-31",
+      "silent_since": "2027-01-01",
       "content": "quiet"
     },
     {
@@ -474,7 +577,14 @@
       "feed": "dzpdualvwspgqghrysyz_functions_v1",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-10-02",
+      "silent_since": "2026-10-03",
+      "content": "quiet"
+    },
+    {
+      "feed": "eventbrite_elephant",
+      "was": 1,
+      "was_date": "2026-12-31",
+      "silent_since": "2027-01-01",
       "content": "quiet"
     },
     {
@@ -485,10 +595,10 @@
       "content": "not_ics:html"
     },
     {
-      "feed": "library_intercept",
-      "was": 1127,
-      "was_date": "2026-12-30",
-      "silent_since": "2026-12-31",
+      "feed": "lutherburbankcenter",
+      "was": 17,
+      "was_date": "2026-12-31",
+      "silent_since": "2027-01-01",
       "content": "quiet"
     },
     {
@@ -497,6 +607,34 @@
       "was_date": "2026-12-21",
       "silent_since": "2026-12-22",
       "content": "not_ics:empty"
+    },
+    {
+      "feed": "maxpreps_elsie_allen",
+      "was": 1,
+      "was_date": "2026-12-31",
+      "silent_since": "2027-01-01",
+      "content": "quiet"
+    },
+    {
+      "feed": "maxpreps_montgomery_high",
+      "was": 2,
+      "was_date": "2026-12-31",
+      "silent_since": "2027-01-01",
+      "content": "quiet"
+    },
+    {
+      "feed": "maxpreps_piner_high",
+      "was": 1,
+      "was_date": "2026-12-31",
+      "silent_since": "2027-01-01",
+      "content": "quiet"
+    },
+    {
+      "feed": "maxpreps_rancho_cotate",
+      "was": 1,
+      "was_date": "2026-12-31",
+      "silent_since": "2027-01-01",
+      "content": "quiet"
     },
     {
       "feed": "meetup_nataraja_school_of_traditional_yoga",
@@ -509,7 +647,7 @@
       "feed": "meetup_north_bay_contra_dance",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-10-02",
+      "silent_since": "2026-10-03",
       "content": "quiet"
     },
     {
@@ -537,7 +675,7 @@
       "feed": "peacetown_summer_series",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-10-02",
+      "silent_since": "2026-10-03",
       "content": "quiet"
     },
     {
@@ -552,14 +690,35 @@
       "was": 1,
       "was_date": "2026-11-13",
       "silent_since": "2026-11-14",
-      "content": "not_ics:empty"
+      "content": "not_ics:html"
+    },
+    {
+      "feed": "santa_rosa_arts_center",
+      "was": 1,
+      "was_date": "2026-12-31",
+      "silent_since": "2027-01-01",
+      "content": "quiet"
     },
     {
       "feed": "santa_rosa_symphony",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-10-02",
+      "silent_since": "2026-10-03",
       "content": "quiet"
+    },
+    {
+      "feed": "schulzmuseum",
+      "was": 29,
+      "was_date": "2026-12-31",
+      "silent_since": "2027-01-01",
+      "content": "not_ics:html"
+    },
+    {
+      "feed": "sebastopolcalendar",
+      "was": 30,
+      "was_date": "2026-12-31",
+      "silent_since": "2027-01-01",
+      "content": "not_ics:html"
     },
     {
       "feed": "songkick_222",
@@ -584,8 +743,8 @@
     },
     {
       "feed": "songkick_elephant",
-      "was": 1,
-      "was_date": "2026-10-02",
+      "was": null,
+      "was_date": null,
       "silent_since": "2026-10-03",
       "content": "quiet"
     },
@@ -593,14 +752,14 @@
       "feed": "songkick_fern_bar",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-10-02",
+      "silent_since": "2026-10-03",
       "content": "quiet"
     },
     {
       "feed": "songkick_henhouse",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-10-02",
+      "silent_since": "2026-10-03",
       "content": "quiet"
     },
     {
@@ -614,28 +773,28 @@
       "feed": "songkick_shady_oak",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-10-02",
+      "silent_since": "2026-10-03",
       "content": "quiet"
     },
     {
       "feed": "songkick_twin_oaks",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-10-02",
+      "silent_since": "2026-10-03",
       "content": "quiet"
     },
     {
       "feed": "songkick_will_call",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-10-02",
+      "silent_since": "2026-10-03",
       "content": "quiet"
     },
     {
       "feed": "sportsbasement",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-10-02",
+      "silent_since": "2026-10-03",
       "content": "quiet"
     },
     {
@@ -656,7 +815,7 @@
       "feed": "uptowntheatrenapa",
       "was": null,
       "was_date": null,
-      "silent_since": "2026-10-02",
+      "silent_since": "2026-10-03",
       "content": "quiet"
     }
   ],
@@ -685,30 +844,6 @@
     }
   ],
   "recent_anomalies": [
-    {
-      "type": "zero_events",
-      "message": "Feed returned 0 events (was 3)",
-      "severity": "info",
-      "date": "2026-12-24",
-      "city": "santarosa",
-      "feed": "maxpreps_elsie_allen"
-    },
-    {
-      "type": "significant_drop",
-      "message": "Events dropped 86% (7 \u2192 1)",
-      "severity": "medium",
-      "date": "2026-12-24",
-      "city": "santarosa",
-      "feed": "maxpreps_healdsburg"
-    },
-    {
-      "type": "significant_drop",
-      "message": "Events dropped 60% (5 \u2192 2)",
-      "severity": "medium",
-      "date": "2026-12-24",
-      "city": "santarosa",
-      "feed": "maxpreps_rancho_cotate"
-    },
     {
       "type": "zero_events",
       "message": "Feed returned 0 events (was 2)",
@@ -860,6 +995,94 @@
       "date": "2026-12-31",
       "city": "santarosa",
       "feed": "library_intercept"
+    },
+    {
+      "type": "zero_events",
+      "message": "Feed returned 0 events (was 1)",
+      "severity": "info",
+      "date": "2027-01-01",
+      "city": "santarosa",
+      "feed": "cinnabar"
+    },
+    {
+      "type": "zero_events",
+      "message": "Feed returned 0 events (was 1)",
+      "severity": "info",
+      "date": "2027-01-01",
+      "city": "santarosa",
+      "feed": "eventbrite_elephant"
+    },
+    {
+      "type": "zero_events",
+      "message": "Feed returned 0 events (was 17)",
+      "severity": "info",
+      "date": "2027-01-01",
+      "city": "santarosa",
+      "feed": "lutherburbankcenter"
+    },
+    {
+      "type": "zero_events",
+      "message": "Feed returned 0 events (was 1)",
+      "severity": "info",
+      "date": "2027-01-01",
+      "city": "santarosa",
+      "feed": "maxpreps_elsie_allen"
+    },
+    {
+      "type": "zero_events",
+      "message": "Feed returned 0 events (was 2)",
+      "severity": "info",
+      "date": "2027-01-01",
+      "city": "santarosa",
+      "feed": "maxpreps_montgomery_high"
+    },
+    {
+      "type": "zero_events",
+      "message": "Feed returned 0 events (was 1)",
+      "severity": "info",
+      "date": "2027-01-01",
+      "city": "santarosa",
+      "feed": "maxpreps_piner_high"
+    },
+    {
+      "type": "zero_events",
+      "message": "Feed returned 0 events (was 1)",
+      "severity": "info",
+      "date": "2027-01-01",
+      "city": "santarosa",
+      "feed": "maxpreps_rancho_cotate"
+    },
+    {
+      "type": "significant_drop",
+      "message": "Events dropped 71% (7 \u2192 2)",
+      "severity": "medium",
+      "date": "2027-01-01",
+      "city": "santarosa",
+      "feed": "maxpreps_windsor"
+    },
+    {
+      "type": "zero_events",
+      "message": "Feed returned 0 events (was 1)",
+      "severity": "info",
+      "date": "2027-01-01",
+      "city": "santarosa",
+      "feed": "santa_rosa_arts_center"
+    },
+    {
+      "type": "zero_events",
+      "message": "Feed returned 0 events (was 29)",
+      "severity": "info",
+      "date": "2027-01-01",
+      "city": "santarosa",
+      "feed": "schulzmuseum"
+    },
+    {
+      "type": "zero_events",
+      "message": "Feed returned 0 events (was 30)",
+      "severity": "info",
+      "date": "2027-01-01",
+      "city": "santarosa",
+      "feed": "sebastopolcalendar"
     }
   ],
   "detail": {
@@ -956,6 +1179,10 @@
           {
             "date": "2026-12-31",
             "count": 0
+          },
+          {
+            "date": "2027-01-01",
+            "count": 0
           }
         ]
       },
@@ -964,10 +1191,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 2100
-          },
           {
             "date": "2026-12-02",
             "count": 2100
@@ -1083,18 +1306,18 @@
           {
             "date": "2026-12-31",
             "count": 2100
+          },
+          {
+            "date": "2027-01-01",
+            "count": 2100
           }
         ]
       },
       "cal_theatre": {
-        "count": 10,
+        "count": 9,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 21
-          },
           {
             "date": "2026-12-02",
             "count": 22
@@ -1210,6 +1433,10 @@
           {
             "date": "2026-12-31",
             "count": 10
+          },
+          {
+            "date": "2027-01-01",
+            "count": 9
           }
         ]
       },
@@ -1219,10 +1446,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 30
-          },
-          {
             "date": "2026-12-02",
             "count": 30
           },
@@ -1336,19 +1559,19 @@
           },
           {
             "date": "2026-12-31",
+            "count": 30
+          },
+          {
+            "date": "2027-01-01",
             "count": 30
           }
         ]
       },
       "cinnabar": {
-        "count": 1,
+        "count": 0,
         "error": null,
-        "content": null,
+        "content": "quiet",
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 1
-          },
           {
             "date": "2026-12-02",
             "count": 1
@@ -1464,6 +1687,10 @@
           {
             "date": "2026-12-31",
             "count": 1
+          },
+          {
+            "date": "2027-01-01",
+            "count": 0
           }
         ]
       },
@@ -1472,10 +1699,6 @@
         "error": null,
         "content": "quiet",
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 4
-          },
           {
             "date": "2026-12-02",
             "count": 4
@@ -1591,6 +1814,10 @@
           {
             "date": "2026-12-31",
             "count": 0
+          },
+          {
+            "date": "2027-01-01",
+            "count": 0
           }
         ]
       },
@@ -1599,10 +1826,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 1
-          },
           {
             "date": "2026-12-02",
             "count": 2
@@ -1717,6 +1940,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 1
+          },
+          {
+            "date": "2027-01-01",
             "count": 1
           }
         ]
@@ -1727,10 +1954,6 @@
         "content": "not_ics:html",
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 0
-          },
-          {
             "date": "2026-12-02",
             "count": 0
           },
@@ -1844,6 +2067,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 0
+          },
+          {
+            "date": "2027-01-01",
             "count": 0
           }
         ]
@@ -1854,10 +2081,6 @@
         "content": "not_ics:html",
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 0
-          },
-          {
             "date": "2026-12-02",
             "count": 0
           },
@@ -1971,6 +2194,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 0
+          },
+          {
+            "date": "2027-01-01",
             "count": 0
           }
         ]
@@ -2047,6 +2274,10 @@
           {
             "date": "2026-12-31",
             "count": 25
+          },
+          {
+            "date": "2027-01-01",
+            "count": 25
           }
         ]
       },
@@ -2055,10 +2286,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 24
-          },
           {
             "date": "2026-12-02",
             "count": 26
@@ -2174,133 +2401,10 @@
           {
             "date": "2026-12-31",
             "count": 1
-          }
-        ]
-      },
-      "creative_sonoma": {
-        "count": 62,
-        "error": null,
-        "content": null,
-        "history": [
-          {
-            "date": "2026-12-01",
-            "count": 103
           },
           {
-            "date": "2026-12-02",
-            "count": 103
-          },
-          {
-            "date": "2026-12-04",
-            "count": 105
-          },
-          {
-            "date": "2026-12-05",
-            "count": 0
-          },
-          {
-            "date": "2026-12-06",
-            "count": 106
-          },
-          {
-            "date": "2026-12-07",
-            "count": 97
-          },
-          {
-            "date": "2026-12-08",
-            "count": 79
-          },
-          {
-            "date": "2026-12-09",
-            "count": 82
-          },
-          {
-            "date": "2026-12-10",
-            "count": 84
-          },
-          {
-            "date": "2026-12-11",
-            "count": 0
-          },
-          {
-            "date": "2026-12-12",
-            "count": 81
-          },
-          {
-            "date": "2026-12-13",
-            "count": 72
-          },
-          {
-            "date": "2026-12-14",
-            "count": 0
-          },
-          {
-            "date": "2026-12-15",
-            "count": 63
-          },
-          {
-            "date": "2026-12-16",
-            "count": 63
-          },
-          {
-            "date": "2026-12-17",
-            "count": 0
-          },
-          {
-            "date": "2026-12-18",
-            "count": 64
-          },
-          {
-            "date": "2026-12-19",
-            "count": 65
-          },
-          {
-            "date": "2026-12-20",
-            "count": 0
-          },
-          {
-            "date": "2026-12-21",
-            "count": 57
-          },
-          {
-            "date": "2026-12-22",
-            "count": 59
-          },
-          {
-            "date": "2026-12-23",
-            "count": 58
-          },
-          {
-            "date": "2026-12-24",
-            "count": 59
-          },
-          {
-            "date": "2026-12-25",
-            "count": 58
-          },
-          {
-            "date": "2026-12-26",
-            "count": 57
-          },
-          {
-            "date": "2026-12-27",
-            "count": 57
-          },
-          {
-            "date": "2026-12-28",
-            "count": 57
-          },
-          {
-            "date": "2026-12-29",
-            "count": 57
-          },
-          {
-            "date": "2026-12-30",
-            "count": 0
-          },
-          {
-            "date": "2026-12-31",
-            "count": 62
+            "date": "2027-01-01",
+            "count": 1
           }
         ]
       },
@@ -2310,10 +2414,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 30
-          },
-          {
             "date": "2026-12-02",
             "count": 30
           },
@@ -2427,6 +2527,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 30
+          },
+          {
+            "date": "2027-01-01",
             "count": 30
           }
         ]
@@ -2437,10 +2541,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 10
-          },
-          {
             "date": "2026-12-02",
             "count": 11
           },
@@ -2554,6 +2654,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 11
+          },
+          {
+            "date": "2027-01-01",
             "count": 11
           }
         ]
@@ -2564,10 +2668,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 0
-          },
-          {
             "date": "2026-12-02",
             "count": 0
           },
@@ -2681,19 +2781,19 @@
           },
           {
             "date": "2026-12-31",
+            "count": 0
+          },
+          {
+            "date": "2027-01-01",
             "count": 0
           }
         ]
       },
       "eventbrite_elephant": {
-        "count": 1,
+        "count": 0,
         "error": null,
-        "content": null,
+        "content": "quiet",
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 0
-          },
           {
             "date": "2026-12-02",
             "count": 0
@@ -2809,6 +2909,10 @@
           {
             "date": "2026-12-31",
             "count": 1
+          },
+          {
+            "date": "2027-01-01",
+            "count": 0
           }
         ]
       },
@@ -2818,10 +2922,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 5
-          },
-          {
             "date": "2026-12-02",
             "count": 5
           },
@@ -2936,6 +3036,10 @@
           {
             "date": "2026-12-31",
             "count": 8
+          },
+          {
+            "date": "2027-01-01",
+            "count": 8
           }
         ]
       },
@@ -2944,10 +3048,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 16
-          },
           {
             "date": "2026-12-02",
             "count": 16
@@ -3063,18 +3163,18 @@
           {
             "date": "2026-12-31",
             "count": 15
+          },
+          {
+            "date": "2027-01-01",
+            "count": 15
           }
         ]
       },
       "gcal_15c2778ff1500632209a3609f5dea164325b8db50375c24ebea8e22e3ab8dca8": {
-        "count": 32,
+        "count": 31,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 36
-          },
           {
             "date": "2026-12-02",
             "count": 37
@@ -3190,18 +3290,18 @@
           {
             "date": "2026-12-31",
             "count": 32
+          },
+          {
+            "date": "2027-01-01",
+            "count": 31
           }
         ]
       },
       "gcal_bethamisr_org_v50j67g9fgt6vqsurvuhl62vi0": {
-        "count": 569,
+        "count": 579,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 569
-          },
           {
             "date": "2026-12-02",
             "count": 570
@@ -3317,6 +3417,10 @@
           {
             "date": "2026-12-31",
             "count": 569
+          },
+          {
+            "date": "2027-01-01",
+            "count": 579
           }
         ]
       },
@@ -3325,10 +3429,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 53
-          },
           {
             "date": "2026-12-02",
             "count": 53
@@ -3443,6 +3543,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 64
+          },
+          {
+            "date": "2027-01-01",
             "count": 64
           }
         ]
@@ -3453,10 +3557,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 31
-          },
-          {
             "date": "2026-12-02",
             "count": 32
           },
@@ -3570,6 +3670,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 31
+          },
+          {
+            "date": "2027-01-01",
             "count": 31
           }
         ]
@@ -3580,10 +3684,6 @@
         "content": "not_ics:html",
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 0
-          },
-          {
             "date": "2026-12-02",
             "count": 0
           },
@@ -3697,6 +3797,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 0
+          },
+          {
+            "date": "2027-01-01",
             "count": 0
           }
         ]
@@ -3707,10 +3811,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 10
-          },
-          {
             "date": "2026-12-02",
             "count": 10
           },
@@ -3825,6 +3925,10 @@
           {
             "date": "2026-12-31",
             "count": 8
+          },
+          {
+            "date": "2027-01-01",
+            "count": 8
           }
         ]
       },
@@ -3833,10 +3937,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 16
-          },
           {
             "date": "2026-12-02",
             "count": 18
@@ -3952,6 +4052,10 @@
           {
             "date": "2026-12-31",
             "count": 18
+          },
+          {
+            "date": "2027-01-01",
+            "count": 18
           }
         ]
       },
@@ -3960,10 +4064,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 3
-          },
           {
             "date": "2026-12-02",
             "count": 3
@@ -4078,6 +4178,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 2
+          },
+          {
+            "date": "2027-01-01",
             "count": 2
           }
         ]
@@ -4088,10 +4192,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 7
-          },
-          {
             "date": "2026-12-02",
             "count": 7
           },
@@ -4206,18 +4306,18 @@
           {
             "date": "2026-12-31",
             "count": 7
+          },
+          {
+            "date": "2027-01-01",
+            "count": 7
           }
         ]
       },
       "library_intercept": {
-        "count": 0,
+        "count": 1131,
         "error": null,
-        "content": "quiet",
+        "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 900
-          },
           {
             "date": "2026-12-02",
             "count": 900
@@ -4333,18 +4433,18 @@
           {
             "date": "2026-12-31",
             "count": 0
+          },
+          {
+            "date": "2027-01-01",
+            "count": 1131
           }
         ]
       },
       "lutherburbankcenter": {
-        "count": 17,
+        "count": 0,
         "error": null,
-        "content": null,
+        "content": "quiet",
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 21
-          },
           {
             "date": "2026-12-02",
             "count": 22
@@ -4460,6 +4560,10 @@
           {
             "date": "2026-12-31",
             "count": 17
+          },
+          {
+            "date": "2027-01-01",
+            "count": 0
           }
         ]
       },
@@ -4515,18 +4619,18 @@
           {
             "date": "2026-12-31",
             "count": 0
+          },
+          {
+            "date": "2027-01-01",
+            "count": 0
           }
         ]
       },
       "maxpreps_analy": {
-        "count": 7,
+        "count": 6,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 12
-          },
           {
             "date": "2026-12-02",
             "count": 10
@@ -4642,18 +4746,18 @@
           {
             "date": "2026-12-31",
             "count": 7
+          },
+          {
+            "date": "2027-01-01",
+            "count": 6
           }
         ]
       },
       "maxpreps_cardinal_newman": {
-        "count": 4,
+        "count": 2,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 15
-          },
           {
             "date": "2026-12-02",
             "count": 15
@@ -4769,18 +4873,18 @@
           {
             "date": "2026-12-31",
             "count": 4
+          },
+          {
+            "date": "2027-01-01",
+            "count": 2
           }
         ]
       },
       "maxpreps_elsie_allen": {
-        "count": 1,
+        "count": 0,
         "error": null,
-        "content": null,
+        "content": "quiet",
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 8
-          },
           {
             "date": "2026-12-02",
             "count": 4
@@ -4896,18 +5000,18 @@
           {
             "date": "2026-12-31",
             "count": 1
+          },
+          {
+            "date": "2027-01-01",
+            "count": 0
           }
         ]
       },
       "maxpreps_healdsburg": {
-        "count": 5,
+        "count": 4,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 15
-          },
           {
             "date": "2026-12-02",
             "count": 12
@@ -5023,18 +5127,18 @@
           {
             "date": "2026-12-31",
             "count": 5
+          },
+          {
+            "date": "2027-01-01",
+            "count": 4
           }
         ]
       },
       "maxpreps_maria_carrillo": {
-        "count": 3,
+        "count": 1,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 16
-          },
           {
             "date": "2026-12-02",
             "count": 11
@@ -5150,18 +5254,18 @@
           {
             "date": "2026-12-31",
             "count": 3
+          },
+          {
+            "date": "2027-01-01",
+            "count": 1
           }
         ]
       },
       "maxpreps_montgomery_high": {
-        "count": 2,
+        "count": 0,
         "error": null,
-        "content": null,
+        "content": "quiet",
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 12
-          },
           {
             "date": "2026-12-02",
             "count": 10
@@ -5277,18 +5381,18 @@
           {
             "date": "2026-12-31",
             "count": 2
+          },
+          {
+            "date": "2027-01-01",
+            "count": 0
           }
         ]
       },
       "maxpreps_piner_high": {
-        "count": 1,
+        "count": 0,
         "error": null,
-        "content": null,
+        "content": "quiet",
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 18
-          },
           {
             "date": "2026-12-02",
             "count": 16
@@ -5404,18 +5508,18 @@
           {
             "date": "2026-12-31",
             "count": 1
+          },
+          {
+            "date": "2027-01-01",
+            "count": 0
           }
         ]
       },
       "maxpreps_rancho_cotate": {
-        "count": 1,
+        "count": 0,
         "error": null,
-        "content": null,
+        "content": "quiet",
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 15
-          },
           {
             "date": "2026-12-02",
             "count": 8
@@ -5531,18 +5635,18 @@
           {
             "date": "2026-12-31",
             "count": 1
+          },
+          {
+            "date": "2027-01-01",
+            "count": 0
           }
         ]
       },
       "maxpreps_santa_rosa_high": {
-        "count": 4,
+        "count": 2,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 15
-          },
           {
             "date": "2026-12-02",
             "count": 10
@@ -5658,18 +5762,18 @@
           {
             "date": "2026-12-31",
             "count": 4
+          },
+          {
+            "date": "2027-01-01",
+            "count": 2
           }
         ]
       },
       "maxpreps_windsor": {
-        "count": 7,
+        "count": 2,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 16
-          },
           {
             "date": "2026-12-02",
             "count": 11
@@ -5785,6 +5889,10 @@
           {
             "date": "2026-12-31",
             "count": 7
+          },
+          {
+            "date": "2027-01-01",
+            "count": 2
           }
         ]
       },
@@ -5793,10 +5901,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 10
-          },
           {
             "date": "2026-12-02",
             "count": 10
@@ -5911,6 +6015,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 10
+          },
+          {
+            "date": "2027-01-01",
             "count": 10
           }
         ]
@@ -5921,10 +6029,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 10
-          },
-          {
             "date": "2026-12-02",
             "count": 10
           },
@@ -6038,6 +6142,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 10
+          },
+          {
+            "date": "2027-01-01",
             "count": 10
           }
         ]
@@ -6048,10 +6156,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 10
-          },
-          {
             "date": "2026-12-02",
             "count": 10
           },
@@ -6165,6 +6269,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 10
+          },
+          {
+            "date": "2027-01-01",
             "count": 10
           }
         ]
@@ -6175,10 +6283,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 6
-          },
-          {
             "date": "2026-12-02",
             "count": 6
           },
@@ -6292,6 +6396,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 10
+          },
+          {
+            "date": "2027-01-01",
             "count": 10
           }
         ]
@@ -6302,10 +6410,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 0
-          },
-          {
             "date": "2026-12-02",
             "count": 0
           },
@@ -6419,6 +6523,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 2
+          },
+          {
+            "date": "2027-01-01",
             "count": 2
           }
         ]
@@ -6429,10 +6537,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 0
-          },
-          {
             "date": "2026-12-02",
             "count": 0
           },
@@ -6546,6 +6650,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 0
+          },
+          {
+            "date": "2027-01-01",
             "count": 0
           }
         ]
@@ -6556,10 +6664,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 0
-          },
-          {
             "date": "2026-12-02",
             "count": 0
           },
@@ -6673,6 +6777,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 0
+          },
+          {
+            "date": "2027-01-01",
             "count": 0
           }
         ]
@@ -6683,10 +6791,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 10
-          },
-          {
             "date": "2026-12-02",
             "count": 10
           },
@@ -6800,6 +6904,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 10
+          },
+          {
+            "date": "2027-01-01",
             "count": 10
           }
         ]
@@ -6810,10 +6918,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 8
-          },
-          {
             "date": "2026-12-02",
             "count": 8
           },
@@ -6927,6 +7031,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 10
+          },
+          {
+            "date": "2027-01-01",
             "count": 10
           }
         ]
@@ -6937,10 +7045,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 10
-          },
-          {
             "date": "2026-12-02",
             "count": 10
           },
@@ -7054,6 +7158,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 10
+          },
+          {
+            "date": "2027-01-01",
             "count": 10
           }
         ]
@@ -7064,10 +7172,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 2
-          },
-          {
             "date": "2026-12-02",
             "count": 2
           },
@@ -7181,6 +7285,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 0
+          },
+          {
+            "date": "2027-01-01",
             "count": 0
           }
         ]
@@ -7191,10 +7299,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 1
-          },
-          {
             "date": "2026-12-02",
             "count": 1
           },
@@ -7308,6 +7412,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 0
+          },
+          {
+            "date": "2027-01-01",
             "count": 0
           }
         ]
@@ -7318,10 +7426,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 8
-          },
-          {
             "date": "2026-12-02",
             "count": 8
           },
@@ -7435,6 +7539,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 8
+          },
+          {
+            "date": "2027-01-01",
             "count": 8
           }
         ]
@@ -7445,10 +7553,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 10
-          },
-          {
             "date": "2026-12-02",
             "count": 10
           },
@@ -7562,6 +7666,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 10
+          },
+          {
+            "date": "2027-01-01",
             "count": 10
           }
         ]
@@ -7572,10 +7680,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 10
-          },
-          {
             "date": "2026-12-02",
             "count": 10
           },
@@ -7689,6 +7793,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 10
+          },
+          {
+            "date": "2027-01-01",
             "count": 10
           }
         ]
@@ -7699,10 +7807,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 8
-          },
-          {
             "date": "2026-12-02",
             "count": 8
           },
@@ -7817,6 +7921,10 @@
           {
             "date": "2026-12-31",
             "count": 7
+          },
+          {
+            "date": "2027-01-01",
+            "count": 7
           }
         ]
       },
@@ -7825,10 +7933,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 8
-          },
           {
             "date": "2026-12-02",
             "count": 7
@@ -7944,6 +8048,10 @@
           {
             "date": "2026-12-31",
             "count": 5
+          },
+          {
+            "date": "2027-01-01",
+            "count": 5
           }
         ]
       },
@@ -7952,10 +8060,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 7
-          },
           {
             "date": "2026-12-02",
             "count": 7
@@ -8070,6 +8174,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 6
+          },
+          {
+            "date": "2027-01-01",
             "count": 6
           }
         ]
@@ -8080,10 +8188,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 1
-          },
-          {
             "date": "2026-12-02",
             "count": 1
           },
@@ -8198,18 +8302,18 @@
           {
             "date": "2026-12-31",
             "count": 0
+          },
+          {
+            "date": "2027-01-01",
+            "count": 0
           }
         ]
       },
       "mobilize_indivisible_sonoma": {
-        "count": 97,
+        "count": 98,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 61
-          },
           {
             "date": "2026-12-02",
             "count": 64
@@ -8325,18 +8429,18 @@
           {
             "date": "2026-12-31",
             "count": 97
+          },
+          {
+            "date": "2027-01-01",
+            "count": 98
           }
         ]
       },
       "movingwriting": {
-        "count": 1,
+        "count": 2,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 3
-          },
           {
             "date": "2026-12-02",
             "count": 3
@@ -8452,18 +8556,18 @@
           {
             "date": "2026-12-31",
             "count": 1
+          },
+          {
+            "date": "2027-01-01",
+            "count": 2
           }
         ]
       },
       "occidental_arts": {
-        "count": 46,
+        "count": 47,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 25
-          },
           {
             "date": "2026-12-02",
             "count": 24
@@ -8579,6 +8683,10 @@
           {
             "date": "2026-12-31",
             "count": 46
+          },
+          {
+            "date": "2027-01-01",
+            "count": 47
           }
         ]
       },
@@ -8587,10 +8695,6 @@
         "error": null,
         "content": "quiet",
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 0
-          },
           {
             "date": "2026-12-02",
             "count": 0
@@ -8706,6 +8810,10 @@
           {
             "date": "2026-12-31",
             "count": 0
+          },
+          {
+            "date": "2027-01-01",
+            "count": 0
           }
         ]
       },
@@ -8714,10 +8822,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 32
-          },
           {
             "date": "2026-12-02",
             "count": 33
@@ -8833,6 +8937,10 @@
           {
             "date": "2026-12-31",
             "count": 19
+          },
+          {
+            "date": "2027-01-01",
+            "count": 19
           }
         ]
       },
@@ -8841,10 +8949,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 2100
-          },
           {
             "date": "2026-12-02",
             "count": 2100
@@ -8960,6 +9064,10 @@
           {
             "date": "2026-12-31",
             "count": 2100
+          },
+          {
+            "date": "2027-01-01",
+            "count": 2100
           }
         ]
       },
@@ -8968,10 +9076,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 30
-          },
           {
             "date": "2026-12-02",
             "count": 30
@@ -9087,18 +9191,18 @@
           {
             "date": "2026-12-31",
             "count": 29
+          },
+          {
+            "date": "2027-01-01",
+            "count": 29
           }
         ]
       },
       "raven_theater": {
-        "count": 6,
+        "count": 5,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 6
-          },
           {
             "date": "2026-12-02",
             "count": 6
@@ -9214,6 +9318,10 @@
           {
             "date": "2026-12-31",
             "count": 6
+          },
+          {
+            "date": "2027-01-01",
+            "count": 5
           }
         ]
       },
@@ -9223,10 +9331,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 0
-          },
-          {
             "date": "2026-12-02",
             "count": 0
           },
@@ -9340,6 +9444,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 0
+          },
+          {
+            "date": "2027-01-01",
             "count": 0
           }
         ]
@@ -9347,12 +9455,8 @@
       "russianriverbrewing_the_events_calendar": {
         "count": 0,
         "error": null,
-        "content": "not_ics:empty",
+        "content": "not_ics:html",
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 0
-          },
           {
             "date": "2026-12-02",
             "count": 0
@@ -9467,19 +9571,19 @@
           },
           {
             "date": "2026-12-31",
+            "count": 0
+          },
+          {
+            "date": "2027-01-01",
             "count": 0
           }
         ]
       },
       "santa_rosa_arts_center": {
-        "count": 1,
+        "count": 0,
         "error": null,
-        "content": null,
+        "content": "quiet",
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 1
-          },
           {
             "date": "2026-12-02",
             "count": 1
@@ -9595,6 +9699,10 @@
           {
             "date": "2026-12-31",
             "count": 1
+          },
+          {
+            "date": "2027-01-01",
+            "count": 0
           }
         ]
       },
@@ -9604,10 +9712,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 0
-          },
-          {
             "date": "2026-12-02",
             "count": 0
           },
@@ -9721,19 +9825,19 @@
           },
           {
             "date": "2026-12-31",
+            "count": 0
+          },
+          {
+            "date": "2027-01-01",
             "count": 0
           }
         ]
       },
       "schulzmuseum": {
-        "count": 29,
+        "count": 0,
         "error": null,
-        "content": null,
+        "content": "not_ics:html",
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 29
-          },
           {
             "date": "2026-12-02",
             "count": 30
@@ -9849,13 +9953,17 @@
           {
             "date": "2026-12-31",
             "count": 29
+          },
+          {
+            "date": "2027-01-01",
+            "count": 0
           }
         ]
       },
       "sebastopolcalendar": {
-        "count": 30,
+        "count": 0,
         "error": null,
-        "content": null,
+        "content": "not_ics:html",
         "history": [
           {
             "date": "2026-12-21",
@@ -9900,6 +10008,10 @@
           {
             "date": "2026-12-31",
             "count": 30
+          },
+          {
+            "date": "2027-01-01",
+            "count": 0
           }
         ]
       },
@@ -9909,10 +10021,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 0
-          },
-          {
             "date": "2026-12-02",
             "count": 0
           },
@@ -10026,6 +10134,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 0
+          },
+          {
+            "date": "2027-01-01",
             "count": 0
           }
         ]
@@ -10036,10 +10148,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 0
-          },
-          {
             "date": "2026-12-02",
             "count": 0
           },
@@ -10153,6 +10261,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 0
+          },
+          {
+            "date": "2027-01-01",
             "count": 0
           }
         ]
@@ -10163,10 +10275,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 0
-          },
-          {
             "date": "2026-12-02",
             "count": 0
           },
@@ -10280,6 +10388,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 0
+          },
+          {
+            "date": "2027-01-01",
             "count": 0
           }
         ]
@@ -10290,10 +10402,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 0
-          },
-          {
             "date": "2026-12-02",
             "count": 0
           },
@@ -10407,6 +10515,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 0
+          },
+          {
+            "date": "2027-01-01",
             "count": 0
           }
         ]
@@ -10417,10 +10529,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 0
-          },
-          {
             "date": "2026-12-02",
             "count": 0
           },
@@ -10534,6 +10642,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 0
+          },
+          {
+            "date": "2027-01-01",
             "count": 0
           }
         ]
@@ -10544,10 +10656,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 0
-          },
-          {
             "date": "2026-12-02",
             "count": 0
           },
@@ -10661,6 +10769,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 0
+          },
+          {
+            "date": "2027-01-01",
             "count": 0
           }
         ]
@@ -10671,10 +10783,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 5
-          },
-          {
             "date": "2026-12-02",
             "count": 4
           },
@@ -10788,6 +10896,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 5
+          },
+          {
+            "date": "2027-01-01",
             "count": 5
           }
         ]
@@ -10798,10 +10910,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 0
-          },
-          {
             "date": "2026-12-02",
             "count": 0
           },
@@ -10916,18 +11024,18 @@
           {
             "date": "2026-12-31",
             "count": 2
+          },
+          {
+            "date": "2027-01-01",
+            "count": 2
           }
         ]
       },
       "songkick_mystic": {
-        "count": 5,
+        "count": 4,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 5
-          },
           {
             "date": "2026-12-02",
             "count": 5
@@ -11043,6 +11151,10 @@
           {
             "date": "2026-12-31",
             "count": 5
+          },
+          {
+            "date": "2027-01-01",
+            "count": 4
           }
         ]
       },
@@ -11052,10 +11164,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 4
-          },
-          {
             "date": "2026-12-02",
             "count": 4
           },
@@ -11169,6 +11277,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 5
+          },
+          {
+            "date": "2027-01-01",
             "count": 5
           }
         ]
@@ -11179,10 +11291,6 @@
         "content": null,
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 1
-          },
-          {
             "date": "2026-12-02",
             "count": 1
           },
@@ -11296,6 +11404,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 1
+          },
+          {
+            "date": "2027-01-01",
             "count": 1
           }
         ]
@@ -11306,10 +11418,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 0
-          },
-          {
             "date": "2026-12-02",
             "count": 0
           },
@@ -11423,6 +11531,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 0
+          },
+          {
+            "date": "2027-01-01",
             "count": 0
           }
         ]
@@ -11433,10 +11545,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 0
-          },
-          {
             "date": "2026-12-02",
             "count": 0
           },
@@ -11551,18 +11659,18 @@
           {
             "date": "2026-12-31",
             "count": 0
+          },
+          {
+            "date": "2027-01-01",
+            "count": 0
           }
         ]
       },
       "songkick_sweetwater": {
-        "count": 5,
+        "count": 4,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 5
-          },
           {
             "date": "2026-12-02",
             "count": 5
@@ -11678,6 +11786,10 @@
           {
             "date": "2026-12-31",
             "count": 5
+          },
+          {
+            "date": "2027-01-01",
+            "count": 4
           }
         ]
       },
@@ -11686,10 +11798,6 @@
         "error": null,
         "content": "quiet",
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 0
-          },
           {
             "date": "2026-12-02",
             "count": 0
@@ -11804,6 +11912,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 0
+          },
+          {
+            "date": "2027-01-01",
             "count": 0
           }
         ]
@@ -11814,10 +11926,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 0
-          },
-          {
             "date": "2026-12-02",
             "count": 0
           },
@@ -11932,6 +12040,10 @@
           {
             "date": "2026-12-31",
             "count": 0
+          },
+          {
+            "date": "2027-01-01",
+            "count": 0
           }
         ]
       },
@@ -11940,10 +12052,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 5
-          },
           {
             "date": "2026-12-02",
             "count": 5
@@ -12059,18 +12167,18 @@
           {
             "date": "2026-12-31",
             "count": 8
+          },
+          {
+            "date": "2027-01-01",
+            "count": 8
           }
         ]
       },
       "sonoma_community_center": {
-        "count": 288,
+        "count": 289,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 244
-          },
           {
             "date": "2026-12-02",
             "count": 247
@@ -12186,6 +12294,10 @@
           {
             "date": "2026-12-31",
             "count": 288
+          },
+          {
+            "date": "2027-01-01",
+            "count": 289
           }
         ]
       },
@@ -12194,10 +12306,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 127
-          },
           {
             "date": "2026-12-02",
             "count": 126
@@ -12313,6 +12421,10 @@
           {
             "date": "2026-12-31",
             "count": 126
+          },
+          {
+            "date": "2027-01-01",
+            "count": 126
           }
         ]
       },
@@ -12321,10 +12433,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 65
-          },
           {
             "date": "2026-12-02",
             "count": 63
@@ -12440,6 +12548,10 @@
           {
             "date": "2026-12-31",
             "count": 44
+          },
+          {
+            "date": "2027-01-01",
+            "count": 44
           }
         ]
       },
@@ -12448,10 +12560,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 4
-          },
           {
             "date": "2026-12-02",
             "count": 4
@@ -12567,6 +12675,10 @@
           {
             "date": "2026-12-31",
             "count": 3
+          },
+          {
+            "date": "2027-01-01",
+            "count": 3
           }
         ]
       },
@@ -12575,10 +12687,6 @@
         "error": null,
         "content": "quiet",
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 0
-          },
           {
             "date": "2026-12-02",
             "count": 0
@@ -12693,6 +12801,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 0
+          },
+          {
+            "date": "2027-01-01",
             "count": 0
           }
         ]
@@ -12703,10 +12815,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 0
-          },
-          {
             "date": "2026-12-02",
             "count": 0
           },
@@ -12820,6 +12928,10 @@
           },
           {
             "date": "2026-12-31",
+            "count": 0
+          },
+          {
+            "date": "2027-01-01",
             "count": 0
           }
         ]
@@ -12830,10 +12942,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 0
-          },
-          {
             "date": "2026-12-02",
             "count": 0
           },
@@ -12948,18 +13056,18 @@
           {
             "date": "2026-12-31",
             "count": 0
+          },
+          {
+            "date": "2027-01-01",
+            "count": 0
           }
         ]
       },
       "srcc": {
-        "count": 24,
+        "count": 23,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 30
-          },
           {
             "date": "2026-12-02",
             "count": 29
@@ -13075,6 +13183,10 @@
           {
             "date": "2026-12-31",
             "count": 24
+          },
+          {
+            "date": "2027-01-01",
+            "count": 23
           }
         ]
       },
@@ -13083,10 +13195,6 @@
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 20
-          },
           {
             "date": "2026-12-02",
             "count": 24
@@ -13202,18 +13310,18 @@
           {
             "date": "2026-12-31",
             "count": 42
+          },
+          {
+            "date": "2027-01-01",
+            "count": 42
           }
         ]
       },
       "tockify_rileystreet.art.com": {
-        "count": 502,
+        "count": 501,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 500
-          },
           {
             "date": "2026-12-02",
             "count": 502
@@ -13329,6 +13437,10 @@
           {
             "date": "2026-12-31",
             "count": 502
+          },
+          {
+            "date": "2027-01-01",
+            "count": 501
           }
         ]
       },
@@ -13338,10 +13450,6 @@
         "content": "quiet",
         "history": [
           {
-            "date": "2026-12-01",
-            "count": 0
-          },
-          {
             "date": "2026-12-02",
             "count": 0
           },
@@ -13456,18 +13564,18 @@
           {
             "date": "2026-12-31",
             "count": 0
+          },
+          {
+            "date": "2027-01-01",
+            "count": 0
           }
         ]
       },
       "visit_santa_rosa": {
-        "count": 223,
+        "count": 215,
         "error": null,
         "content": null,
         "history": [
-          {
-            "date": "2026-12-01",
-            "count": 132
-          },
           {
             "date": "2026-12-02",
             "count": 130
@@ -13583,24 +13691,28 @@
           {
             "date": "2026-12-31",
             "count": 223
+          },
+          {
+            "date": "2027-01-01",
+            "count": 215
           }
         ]
       }
     },
     "url_quality": {
-      "total_with_url": 3987,
-      "total_events": 4469,
-      "unique_urls": 2846,
-      "generic_count": 575,
+      "total_with_url": 4382,
+      "total_events": 4866,
+      "unique_urls": 3230,
+      "generic_count": 586,
       "generic_domains": [
         {
           "domain": "www.lakecountyca.gov",
-          "events": 164,
+          "events": 162,
           "url": "https://www.lakecountyca.gov/calendar.aspx?CID=24&showPastEvents=false"
         },
         {
           "domain": "napavalleymuseum.org",
-          "events": 61,
+          "events": 60,
           "url": "https://napavalleymuseum.org/blogs/upcoming-exhibitions/eames-eames"
         },
         {
@@ -13609,24 +13721,29 @@
           "url": "https://lakeportmainstreet.com/events/"
         },
         {
-          "domain": "www.goldengatemarinart.org",
-          "events": 26,
-          "url": "https://www.goldengatemarinart.org/copy-of-contact"
-        },
-        {
-          "domain": "cmvineyard.com",
-          "events": 26,
-          "url": "https://cmvineyard.com/visit/"
-        },
-        {
-          "domain": "www.upstairsartgallery.net",
-          "events": 25,
-          "url": "http://www.upstairsartgallery.net"
+          "domain": "gratongallery.net",
+          "events": 31,
+          "url": "http://gratongallery.net"
         },
         {
           "domain": "/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14",
           "events": 25,
           "url": "/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
+        },
+        {
+          "domain": "www.goldengatemarinart.org",
+          "events": 25,
+          "url": "https://www.goldengatemarinart.org/copy-of-contact"
+        },
+        {
+          "domain": "cmvineyard.com",
+          "events": 25,
+          "url": "https://cmvineyard.com/visit/"
+        },
+        {
+          "domain": "www.upstairsartgallery.net",
+          "events": 24,
+          "url": "http://www.upstairsartgallery.net"
         },
         {
           "domain": "artgallery.sonoma.edu",
@@ -13635,28 +13752,18 @@
         },
         {
           "domain": "www.visitepicenter.com",
-          "events": 17,
+          "events": 15,
           "url": "http://www.visitepicenter.com"
         },
         {
           "domain": "www.marincounty.gov",
-          "events": 15,
+          "events": 14,
           "url": "https://www.marincounty.gov/county-marin-calendar"
         },
         {
           "domain": "www.middletownartcenter.org",
-          "events": 11,
-          "url": "https://www.middletownartcenter.org/events.html"
-        },
-        {
-          "domain": "cinnabartheater.org",
           "events": 10,
-          "url": "https://cinnabartheater.org/show/wizardofoz/"
-        },
-        {
-          "domain": "lilysoutpost.com",
-          "events": 9,
-          "url": "http://lilysoutpost.com"
+          "url": "https://www.middletownartcenter.org/events.html"
         },
         {
           "domain": "www.marincounty.org",
@@ -13679,19 +13786,19 @@
           "url": "https://wl.seetickets.us/HopMonkNovato"
         },
         {
-          "domain": "gratongallery.net",
-          "events": 8,
-          "url": "http://gratongallery.net"
+          "domain": "cinnabartheater.org",
+          "events": 9,
+          "url": "https://cinnabartheater.org/show/wizardofoz/"
         },
         {
-          "domain": "singnapavalley.org",
+          "domain": "band.us",
           "events": 8,
-          "url": "https://singnapavalley.org"
+          "url": "https://band.us/n/aea8b3w5P4S14"
         },
         {
-          "domain": "cuverbrewing.com",
+          "domain": "www.healdsburgfarmersmarket.org",
           "events": 8,
-          "url": "http://cuverbrewing.com"
+          "url": "https://www.healdsburgfarmersmarket.org/"
         },
         {
           "domain": "events.napalibrary.org",
@@ -13709,24 +13816,29 @@
           "url": "https://www.ilovefarmersmarkets.org/"
         },
         {
+          "domain": "lilysoutpost.com",
+          "events": 8,
+          "url": "http://lilysoutpost.com"
+        },
+        {
+          "domain": "singnapavalley.org",
+          "events": 7,
+          "url": "https://singnapavalley.org"
+        },
+        {
+          "domain": "cuverbrewing.com",
+          "events": 7,
+          "url": "http://cuverbrewing.com"
+        },
+        {
+          "domain": "raventheater.org",
+          "events": 7,
+          "url": "https://raventheater.org/events/who-will-dance-with-pancho-villa/"
+        },
+        {
           "domain": "marinopenstudios.org",
-          "events": 7,
-          "url": "https://marinopenstudios.org/"
-        },
-        {
-          "domain": "band.us",
-          "events": 7,
-          "url": "https://band.us/n/aea8b3w5P4S14"
-        },
-        {
-          "domain": "www.healdsburgfarmersmarket.org",
-          "events": 7,
-          "url": "https://www.healdsburgfarmersmarket.org/"
-        },
-        {
-          "domain": "www.garretthardware.com",
           "events": 6,
-          "url": "https://www.garretthardware.com/"
+          "url": "https://marinopenstudios.org/"
         },
         {
           "domain": "kickwheelsonoma.com",
@@ -13739,48 +13851,60 @@
           "url": "https://www.longboardvineyards.com"
         }
       ],
-      "http_count": 221,
-      "http_domains": 25,
+      "http_count": 234,
+      "http_domains": 23,
       "source_specificity": [
         {
           "source": "North Bay Bohemian",
-          "events": 1431,
-          "unique_urls": 1031,
-          "specificity_pct": 72
+          "events": 949,
+          "unique_urls": 562,
+          "specificity_pct": 59
         },
         {
           "source": "Riley Street Art Supply",
-          "events": 502,
-          "unique_urls": 502,
+          "events": 501,
+          "unique_urls": 501,
+          "specificity_pct": 100
+        },
+        {
+          "source": "Sonoma County Library",
+          "events": 499,
+          "unique_urls": 499,
+          "specificity_pct": 100
+        },
+        {
+          "source": "Sonoma County Library, North Bay Bohemian",
+          "events": 483,
+          "unique_urls": 483,
           "specificity_pct": 100
         },
         {
           "source": "North Bay Bohemian, Press Democrat",
-          "events": 396,
-          "unique_urls": 171,
-          "specificity_pct": 43
+          "events": 401,
+          "unique_urls": 159,
+          "specificity_pct": 40
         },
         {
           "source": "Press Democrat",
-          "events": 344,
-          "unique_urls": 126,
-          "specificity_pct": 37
+          "events": 311,
+          "unique_urls": 90,
+          "specificity_pct": 29
         },
         {
           "source": "Sonoma Community Center",
-          "events": 266,
-          "unique_urls": 266,
+          "events": 267,
+          "unique_urls": 267,
           "specificity_pct": 100
         },
         {
           "source": "Visit Santa Rosa",
-          "events": 156,
-          "unique_urls": 59,
-          "specificity_pct": 38
+          "events": 162,
+          "unique_urls": 63,
+          "specificity_pct": 39
         },
         {
           "source": "Indivisible Sonoma County (Mobilize)",
-          "events": 97,
+          "events": 98,
           "unique_urls": 15,
           "specificity_pct": 15
         },
@@ -13792,8 +13916,8 @@
         },
         {
           "source": "Sweetwater Music Hall",
-          "events": 47,
-          "unique_urls": 47,
+          "events": 46,
+          "unique_urls": 46,
           "specificity_pct": 100
         },
         {
@@ -13804,8 +13928,8 @@
         },
         {
           "source": "Occidental Center for the Arts",
-          "events": 38,
-          "unique_urls": 38,
+          "events": 39,
+          "unique_urls": 39,
           "specificity_pct": 100
         },
         {
@@ -13815,22 +13939,10 @@
           "specificity_pct": 100
         },
         {
-          "source": "Charles M. Schulz Museum",
-          "events": 28,
-          "unique_urls": 28,
-          "specificity_pct": 100
-        },
-        {
           "source": "Town of Windsor",
           "events": 25,
           "unique_urls": 1,
           "specificity_pct": 4
-        },
-        {
-          "source": "Rancho Nicasio",
-          "events": 24,
-          "unique_urls": 24,
-          "specificity_pct": 100
         }
       ]
     },
@@ -13840,7 +13952,7 @@
       "tzids": [
         {
           "tzid": "UTC (Z suffix)",
-          "count": 10643,
+          "count": 10648,
           "files": 5,
           "matches_city": false,
           "sample_files": [
@@ -13853,8 +13965,8 @@
         },
         {
           "tzid": "America/Los_Angeles",
-          "count": 6853,
-          "files": 55,
+          "count": 7887,
+          "files": 48,
           "matches_city": true,
           "sample_files": [
             "bohemian.ics",
@@ -13866,24 +13978,23 @@
         },
         {
           "tzid": "(bare \u2014 assumes city tz)",
-          "count": 409,
-          "files": 40,
+          "count": 294,
+          "files": 36,
           "matches_city": false,
           "sample_files": [
             "californiabluegrass.ics",
-            "cinnabar.ics",
             "civicplus_ci_33.ics",
             "civicplus_rpcity_29.ics",
-            "civicplus_townofwindsor_14.ics"
+            "civicplus_townofwindsor_14.ics",
+            "cmosc.ics"
           ]
         },
         {
           "tzid": "America/New_York",
-          "count": 9,
-          "files": 2,
+          "count": 8,
+          "files": 1,
           "matches_city": false,
           "sample_files": [
-            "eventbrite_elephant.ics",
             "eventbrite_phoenix.ics"
           ]
         },
@@ -13912,43 +14023,22 @@
         "source": "North Bay Bohemian",
         "source_id": "bohemian",
         "location": "Fairfield Cordelia Library",
-        "count": 17,
+        "count": 21,
         "titles": [
+          "Write On!",
           "Homework Help",
-          "Reiki-Infused Sound Healing",
-          "Curious Kids"
+          "Reiki-Infused Sound Healing"
         ]
       },
       {
         "source": "Cslsr",
         "source_id": "cslsr",
         "location": "Center for Spiritual Living, CA",
-        "count": 13,
+        "count": 14,
         "titles": [
           "Life Visioning Practice",
           "Cancer Thrivers Support Group",
           "Wednesday Evening Meditation: Inviting the Sacred"
-        ]
-      },
-      {
-        "source": "Sebastopolcalendar",
-        "source_id": "sebastopolcalendar",
-        "location": "Bohemian Flowers Farm, 121 Bohemian Hwy, Freestone, CA, 95472, United States",
-        "count": 3,
-        "titles": [
-          "Flora & Fauna - Watercolor Course with Hannah Day at Bohemian Flowers Farm",
-          "Flora & Fauna - Watercolor Course with Hannah Day at Bohemian Flowers Farm",
-          "Flora & Fauna - Watercolor Course with Hannah Day at Bohemian Flowers Farm"
-        ]
-      },
-      {
-        "source": "Gcal 15C2778Ff1500632209A3609F5Dea164325B8Db50375C24Ebea8E22E3Ab8Dca8",
-        "source_id": "gcal_15c2778ff1500632209a3609f5dea164325b8db50375c24ebea8e22e3ab8dca8",
-        "location": "655 Kings Ct, Ukiah, CA 95482, USA",
-        "count": 2,
-        "titles": [
-          "\ud83c\udf32 Mendo-Lake Branch - Business Meeting\u00ad\u00ad\u00ad\u00ad",
-          "\ud83c\udf32 Mendo-Lake Branch - Business Meeting\u00ad\u00ad\u00ad\u00ad"
         ]
       },
       {
@@ -13959,6 +14049,16 @@
         "titles": [
           "\ud83c\udf32 Mendo-Lake Branch - Cold Ones with Comrades \ud83c\udf7b\u00ad\u00ad\u00ad\u00ad",
           "\ud83c\udf32 Mendo-Lake Branch - Cold Ones with Comrades \ud83c\udf7b\u00ad\u00ad\u00ad\u00ad"
+        ]
+      },
+      {
+        "source": "Gcal 15C2778Ff1500632209A3609F5Dea164325B8Db50375C24Ebea8E22E3Ab8Dca8",
+        "source_id": "gcal_15c2778ff1500632209a3609f5dea164325b8db50375c24ebea8e22e3ab8dca8",
+        "location": "655 Kings Ct, Ukiah, CA 95482, USA",
+        "count": 2,
+        "titles": [
+          "\ud83c\udf32 Mendo-Lake Branch - Business Meeting\u00ad\u00ad\u00ad\u00ad",
+          "\ud83c\udf32 Mendo-Lake Branch - Business Meeting\u00ad\u00ad\u00ad\u00ad"
         ]
       },
       {
@@ -13984,15 +14084,19 @@
     "categories": [
       {
         "category": "Music / Concerts",
-        "count": 604
+        "count": 579
       },
       {
         "category": "Craft / Maker",
-        "count": 492
+        "count": 518
       },
       {
         "category": "Education / Workshops",
-        "count": 466
+        "count": 518
+      },
+      {
+        "category": "Family / Kids",
+        "count": 456
       },
       {
         "category": "Arts / Culture",
@@ -14000,11 +14104,11 @@
       },
       {
         "category": "Religion / Spirituality",
-        "count": 311
+        "count": 310
       },
       {
-        "category": "Family / Kids",
-        "count": 266
+        "category": "Community / Social",
+        "count": 286
       },
       {
         "category": "Health / Wellness",
@@ -14012,63 +14116,59 @@
       },
       {
         "category": "Government / Civic",
-        "count": 237
-      },
-      {
-        "category": "Community / Social",
-        "count": 231
-      },
-      {
-        "category": "Food / Drink",
-        "count": 207
+        "count": 239
       },
       {
         "category": "Games / Trivia",
-        "count": 201
+        "count": 239
       },
       {
         "category": "Books / Literature / Poetry",
-        "count": 142
+        "count": 205
       },
       {
-        "category": "Sports / Fitness",
-        "count": 126
+        "category": "Food / Drink",
+        "count": 194
       },
       {
         "category": "Dance / Performance",
-        "count": 124
+        "count": 116
+      },
+      {
+        "category": "Sports / Fitness",
+        "count": 111
       },
       {
         "category": "(uncategorized)",
-        "count": 93
-      },
-      {
-        "category": "Comedy / Improv",
-        "count": 64
+        "count": 86
       },
       {
         "category": "Nature / Outdoors / Recreation",
+        "count": 64
+      },
+      {
+        "category": "Comedy / Improv",
         "count": 63
       },
       {
         "category": "Technology / Careers",
-        "count": 43
+        "count": 51
+      },
+      {
+        "category": "Film / Cinema",
+        "count": 39
+      },
+      {
+        "category": "Gardening / Horticulture",
+        "count": 27
       },
       {
         "category": "History / Heritage",
         "count": 26
       },
       {
-        "category": "Gardening / Horticulture",
-        "count": 25
-      },
-      {
-        "category": "Film / Cinema",
-        "count": 23
-      },
-      {
         "category": "Schools / K-12",
-        "count": 11
+        "count": 25
       },
       {
         "category": "LGBTQ+ / Gender",
@@ -14076,18 +14176,18 @@
       }
     ],
     "images": {
-      "total": 4469,
-      "with_image": 707,
+      "total": 4866,
+      "with_image": 689,
       "by_source": [
         {
           "source": "Riley Street Art Supply",
-          "total": 502,
-          "with_image": 502
+          "total": 501,
+          "with_image": 501
         },
         {
           "source": "Indivisible Sonoma County (Mobilize)",
-          "total": 97,
-          "with_image": 97
+          "total": 98,
+          "with_image": 98
         },
         {
           "source": "Rancho Nicasio",
@@ -14100,14 +14200,14 @@
           "with_image": 22
         },
         {
-          "source": "Sebastopol Calendar",
-          "total": 19,
-          "with_image": 19
+          "source": "Center for Spiritual Living Santa Rosa",
+          "total": 16,
+          "with_image": 16
         },
         {
-          "source": "Center for Spiritual Living Santa Rosa",
-          "total": 17,
-          "with_image": 17
+          "source": "Sonoma.com",
+          "total": 8,
+          "with_image": 8
         },
         {
           "source": "Little Saint",
@@ -14125,16 +14225,6 @@
           "with_image": 4
         },
         {
-          "source": "Sonoma.com, North Bay Bohemian",
-          "total": 3,
-          "with_image": 3
-        },
-        {
-          "source": "Sonoma.com, North Bay Bohemian, Press Democrat",
-          "total": 2,
-          "with_image": 2
-        },
-        {
           "source": "Sonoma County AA",
           "total": 3,
           "with_image": 2
@@ -14143,11 +14233,6 @@
           "source": "Gundlach Bundschu Winery",
           "total": 2,
           "with_image": 2
-        },
-        {
-          "source": "Sonoma.com",
-          "total": 1,
-          "with_image": 1
         },
         {
           "source": "Rancho Nicasio, North Bay Bohemian, Press Democrat",
